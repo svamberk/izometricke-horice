@@ -6,14 +6,14 @@
   "text": "Podle fotek z Wikimedia Commons (2006–2020) a laseru ČÚZK: okrová loď s bílými lizénami a terakotovou střechou (římsa 16,5 m, hřeben 23 m), hranolová věž 8,8 m vestavěná do severní strany lodi s hodinami, římsou ve 31 m a tmavě šedou cibulovou bání s lucernou do 51 m, na východním konci hřebene malý sanktusník.",
   "spec": {
    "wc": [
-    226,
-    190,
-    130
+    238,
+    207,
+    160
    ],
    "rc": [
-    166,
-    84,
-    60
+    162,
+    100,
+    79
    ],
    "r": "gabled",
    "h": 16.5,
@@ -23,14 +23,19 @@
      "at": "pt",
      "w": 8.8,
      "h": 31,
-     "top": "helm",
+     "top": "onion",
      "to": 51,
      "tc": [
       78,
       82,
       88
      ],
-     "clock": 1
+     "clock": 1,
+     "wc": [
+      232,
+      218,
+      190
+     ]
     },
     {
      "at": "along",
@@ -40,6 +45,11 @@
      "top": "helm",
      "to": 30,
      "tc": [
+      78,
+      82,
+      88
+     ],
+     "wc": [
       78,
       82,
       88
@@ -55,9 +65,9 @@
   "text": "Podle fotek z Wikimedia Commons (2011–2020) a laseru ČÚZK: novogotická radnice (1872, F. Poličanský), 7 os, okrové pískovcové přízemí a světlejší patra s hrotitými okny, lizény zakončené fiálami nad římsou, balkon nad vchodem, tmavá břidlicová valbová střecha (římsa ~14 m). Ze středního rizalitu vyrůstá tmavá kamenná věž s hodinami, zvonovými okny a ochozem s kamenným zábradlím a čtyřmi nárožními fiálami (~21 m, fiály ~23,5 m).",
   "spec": {
    "wc": [
-    222,
+    212,
     198,
-    158
+    172
    ],
    "rc": [
     70,
@@ -75,13 +85,13 @@
    "towers": [
     {
      "at": "front",
-     "w": 3.4,
+     "w": 3.2,
      "h": 21,
      "to": 23.6,
      "top": "gotic",
      "stone": 1,
      "clock": 1,
-     "in": 0.0,
+     "in": 0.4,
      "tc": [
       128,
       120,
@@ -94,52 +104,36 @@
      "front"
     ],
     "sides": [
-     -7.75,
-     -5.3,
-     -1.95,
-     1.95,
-     5.3,
-     7.75
+     -7.9,
+     -5.6,
+     -3.5,
+     3.5,
+     5.6,
+     7.9
     ],
-    "w": 0.7,
+    "w": 0.5,
     "d": 0.3,
+    "z0": 14.0,
     "top": "pinnacle",
-    "th": 4.0,
+    "th": 3.2,
     "dz": 0.4,
     "col": [
-     206,
-     182,
-     138
+     176,
+     164,
+     144
     ]
    },
    "balconies": [
     {
      "side": 0.0,
-     "w": 2.4,
-     "z": 5.3,
-     "d": 0.8
-    }
-   ]
-  }
- },
- {
-  "name": "Radnice – věžička",
-  "lat": 50.367672,
-  "lon": 15.632145,
-  "text": "Podle fotky z Wikimedia Commons: štíhlá tmavá věžička se špičkou na střeše radnice západně za hlavní věží.",
-  "spec": {
-   "only": 1,
-   "towers": [
-    {
-     "at": "c",
-     "w": 1.8,
-     "h": 19.5,
-     "top": "spire",
-     "to": 24.5,
-     "tc": [
-      70,
-      72,
-      78
+     "w": 2.6,
+     "z": 5.0,
+     "d": 0.7,
+     "rail": "solid",
+     "col": [
+      190,
+      170,
+      146
      ]
     }
    ]
@@ -171,34 +165,34 @@
    ],
    "lisenes": {
     "on": [
-     "front",
-     "e"
+     "s"
     ],
     "sp": 2.7,
     "w": 0.4,
     "d": 0.08,
-    "z0": 5.2,
+    "z0": 12.8,
     "top": "vase",
     "th": 1.15,
     "dz": 0.3,
     "col": [
-     210,
-     186,
-     142
+     189,
+     168,
+     143
     ]
    },
    "balconies": [
     {
-     "side": -8.1,
-     "w": 2.6,
-     "z": 5.5
+     "side": -5.9,
+     "w": 3.7,
+     "z": 5.3
     },
     {
-     "side": 8.1,
-     "w": 2.6,
-     "z": 5.5
+     "side": 4.8,
+     "w": 3.7,
+     "z": 5.3
     }
-   ]
+   ],
+   "simp": 0.3
   }
  },
  {
@@ -208,66 +202,297 @@
   "text": "Podle fotek z Wikimedia Commons a laseru ČÚZK (DMP 1G): pískovcová stavba se západním a východním křídlem se segmentovými střechami (okap 6 m, vrchol 8 m), uprostřed hranolový blok (~10 m), na něm válcový tambur s ochozem (14,2 m), válcová věž s terasou (20,3 m) a stříbrná kupole hvězdárny (~23 m).",
   "spec": {
    "wc": [
-    188,
-    174,
-    140
+    224,
+    204,
+    173
    ],
    "rc": [
-    138,
-    136,
-    130
+    124,
+    119,
+    106
    ],
    "r": "gabled",
-   "h": 6.0,
-   "rh": 2.0,
+   "h": 6.3,
+   "rh": 1.9,
    "win": 5,
    "towers": [
     {
      "at": "c",
-     "w": 10,
-     "h": 10,
+     "w": 9.4,
+     "h": 10.6,
      "top": "pyramid",
-     "to": 10.6,
+     "to": 10.8,
      "tc": [
-      166,
-      158,
-      140
+      180,
+      178,
+      172
+     ],
+     "wc": [
+      230,
+      210,
+      178
+     ],
+     "win": 5,
+     "spike": 0
+    },
+    {
+     "at": "front",
+     "side": -3.85,
+     "in": 0.35,
+     "w": 1.7,
+     "h": 15.8,
+     "top": "none",
+     "ruin": 1,
+     "wc": [
+      211,
+      196,
+      173
+     ]
+    },
+    {
+     "at": "front",
+     "side": 3.85,
+     "in": 0.35,
+     "w": 1.7,
+     "h": 15.8,
+     "top": "none",
+     "ruin": 1,
+     "wc": [
+      211,
+      196,
+      173
+     ]
+    },
+    {
+     "at": "back",
+     "side": -3.85,
+     "in": 0.35,
+     "w": 1.7,
+     "h": 15.8,
+     "top": "none",
+     "ruin": 1,
+     "wc": [
+      211,
+      196,
+      173
+     ]
+    },
+    {
+     "at": "back",
+     "side": 3.85,
+     "in": 0.35,
+     "w": 1.7,
+     "h": 15.8,
+     "top": "none",
+     "ruin": 1,
+     "wc": [
+      211,
+      196,
+      173
      ]
     },
     {
      "at": "c",
-     "w": 7,
-     "h": 14.2,
-     "top": "none",
-     "round": 1
-    },
-    {
-     "at": "c",
-     "w": 5.8,
-     "h": 20.3,
+     "w": 8.2,
+     "h": 15.3,
      "top": "pyramid",
-     "to": 20.5,
+     "to": 15.3,
      "round": 1,
      "tc": [
-      170,
-      166,
-      156
-     ]
+      180,
+      178,
+      172
+     ],
+     "wc": [
+      211,
+      196,
+      173
+     ],
+     "nr": 18,
+     "bands": [
+      [
+       12.1,
+       13.6,
+       1
+      ]
+     ],
+     "spike": 0
     },
     {
      "at": "c",
-     "w": 4.4,
-     "h": 20.7,
+     "w": 5.6,
+     "h": 20.3,
+     "top": "pyramid",
+     "to": 20.4,
+     "round": 1,
+     "tc": [
+      180,
+      178,
+      172
+     ],
+     "wc": [
+      211,
+      196,
+      173
+     ],
+     "nr": 12,
+     "bands": [
+      [
+       16.5,
+       17.8,
+       3
+      ]
+     ],
+     "spike": 0
+    },
+    {
+     "at": "c",
+     "w": 4.2,
+     "h": 20.6,
      "top": "dome",
-     "to": 23.5,
+     "to": 23.3,
      "round": 1,
      "tc": [
       196,
       200,
       204
+     ],
+     "wc": [
+      168,
+      140,
+      120
+     ],
+     "spike": 0
+    },
+    {
+     "at": "front",
+     "side": -11.3,
+     "in": 0.95,
+     "w": 1.3,
+     "h": 7.6,
+     "top": "none",
+     "ruin": 1,
+     "wc": [
+      211,
+      196,
+      173
+     ]
+    },
+    {
+     "at": "front",
+     "side": 11.3,
+     "in": 0.95,
+     "w": 1.3,
+     "h": 7.6,
+     "top": "none",
+     "ruin": 1,
+     "wc": [
+      211,
+      196,
+      173
+     ]
+    },
+    {
+     "at": "back",
+     "side": -11.3,
+     "in": 0.95,
+     "w": 1.3,
+     "h": 7.6,
+     "top": "none",
+     "ruin": 1,
+     "wc": [
+      211,
+      196,
+      173
+     ]
+    },
+    {
+     "at": "back",
+     "side": 11.3,
+     "in": 0.95,
+     "w": 1.3,
+     "h": 7.6,
+     "top": "none",
+     "ruin": 1,
+     "wc": [
+      211,
+      196,
+      173
      ]
     }
-   ]
+   ],
+   "zones": [
+    {
+     "poly": [
+      [
+       50.3774579,
+       15.6387659
+      ],
+      [
+       50.3774532,
+       15.6388104
+      ],
+      [
+       50.3774915,
+       15.6388202
+      ],
+      [
+       50.3774963,
+       15.6387758
+      ]
+     ],
+     "h": 1.2,
+     "wc": [
+      224,
+      204,
+      173
+     ],
+     "rc": [
+      176,
+      172,
+      162
+     ],
+     "win": 5
+    },
+    {
+     "poly": [
+      [
+       50.3775896,
+       15.6387941
+      ],
+      [
+       50.3775837,
+       15.6388497
+      ],
+      [
+       50.3776069,
+       15.6388556
+      ],
+      [
+       50.3776128,
+       15.6388001
+      ]
+     ],
+     "h": 4.0,
+     "win": 5
+    }
+   ],
+   "lisenes": {
+    "on": [
+     "w"
+    ],
+    "sp": 12,
+    "w": 2.6,
+    "d": 0.06,
+    "z0": 3.2,
+    "dz": 0.3,
+    "top": "none",
+    "col": [
+     96,
+     88,
+     80
+    ]
+   }
   }
  },
  {
@@ -499,12 +724,12 @@
   "name": "Pivovar – varna a komín",
   "lat": 50.36968,
   "lon": 15.63847,
-  "text": "Podle fotek z Wikimedia Commons (2012–2020), ortofota a laseru ČÚZK: novorenesanční pivovar (1885–1895) z okrově hnědého hořického pískovce s červenohnědými střechami (římsa ~10 m, hřeben ~14,5 m), u jehož severovýchodního rohu provozní budovy stojí štíhlý okrový cihlový komín s tmavou hlavou vysoký asi 29 m (stín na ortofotu dává 26–29 m, OSM uvádí 31 m).",
+  "text": "Podle fotek z Wikimedia Commons (2012–2020), fotky z roku 2026, ortofota a laseru ČÚZK: provozní budova pivovaru s varnou (Riegrova 619) z pískovcových kvádrů; areál vznikl v letech 1885–1895 v novorenesančním stylu. Do Riegrovy ulice se obrací okapovou stranou: přízemí a patro v šesti osách, pod římsou kruhová okénka, v pravých dvou osách vysoká okna ze skleněných tvárnic. Za ní stojí nižší provozní haly. Severovýchodně od ní stojí okrový cihlový komín s tmavou hlavou, vysoký asi 28–29 m (stín na ortofotu 26–29 m, OSM uvádí 31 m).",
   "spec": {
    "wc": [
-    190,
-    164,
-    124
+    212,
+    186,
+    148
    ],
    "rc": [
     140,
@@ -513,18 +738,127 @@
    ],
    "r": "gabled",
    "h": 10,
-   "rh": 4.5,
-   "win": 8,
+   "rh": 4.9,
+   "win": 17,
    "chimneys": [
     {
      "at": "pt",
      "r": 0.8,
      "h": 29,
      "col": [
-      180,
-      152,
-      110
+      214,
+      184,
+      136
      ]
+    }
+   ],
+   "zones": [
+    {
+     "poly": [
+      [
+       50.3697348,
+       15.6381584
+      ],
+      [
+       50.3696733,
+       15.6385987
+      ],
+      [
+       50.3698474,
+       15.6386576
+      ],
+      [
+       50.3699089,
+       15.6382173
+      ]
+     ],
+     "h": 8.0,
+     "rc": [
+      108,
+      100,
+      105
+     ],
+     "win": 4
+    },
+    {
+     "poly": [
+      [
+       50.369642,
+       15.6383719
+      ],
+      [
+       50.3696132,
+       15.6385783
+      ],
+      [
+       50.3696397,
+       15.6385873
+      ],
+      [
+       50.3696685,
+       15.6383809
+      ]
+     ],
+     "h": 12.5,
+     "rc": [
+      142,
+      81,
+      72
+     ]
+    },
+    {
+     "poly": [
+      [
+       50.3696685,
+       15.6383809
+      ],
+      [
+       50.3696397,
+       15.6385873
+      ],
+      [
+       50.3696733,
+       15.6385987
+      ],
+      [
+       50.3697021,
+       15.6383923
+      ]
+     ],
+     "h": 7.0,
+     "rc": [
+      142,
+      81,
+      72
+     ],
+     "win": 15
+    },
+    {
+     "poly": [
+      [
+       50.3696747,
+       15.638138
+      ],
+      [
+       50.369642,
+       15.6383719
+      ],
+      [
+       50.3697021,
+       15.6383923
+      ],
+      [
+       50.3697348,
+       15.6381584
+      ]
+     ],
+     "h": 6.0,
+     "rc": [
+      160,
+      58,
+      62
+     ],
+     "win": 15
     }
    ]
   }
@@ -685,7 +1019,7 @@
   "name": "Kašna",
   "lat": 50.3688855,
   "lon": 15.6328104,
-  "text": "Podle fotek z Wikimedia Commons (2007–2020) a půdorysu z OpenStreetMap/Overture: kašna v parkové části náměstí – šestiboká pískovcová nádrž (průměr asi 7,6 m), hranolový podstavec a sousoší tří postav nesoucích mísu (asi 3,6 m).",
+  "text": "Podle fotek z Wikimedia Commons (2012–2026), fotek z webu a půdorysu z OpenStreetMap/Overture: kašna Čtvero ročních dob (Josef Kalfus, 1957) v parkové části náměstí – šestiboká pískovcová nádrž (průměr asi 7,7 m), šestiboký podstavec se šesti kovovými chrliči a sousoší čtyř sedících postav zády k sobě s nízkou mísou (asi 3 m). V noci je voda nasvícená tyrkysově.",
   "spec": {
    "only": 1,
    "model": "kasna",
@@ -1233,6 +1567,268 @@
      ]
     }
    ]
+  }
+ },
+ {
+  "name": "Pivovar – budova s letopočtem 1895",
+  "lat": 50.3695502,
+  "lon": 15.6378741,
+  "text": "Podle fotek z Wikimedia Commons (Petr1888, 2012) a z roku 2026, ortofota a laseru ČÚZK: nejvyšší budova pivovaru u Riegrovy ulice z pískovcových kvádrů. Do ulice se obrací okapovou stranou se třemi osami oken s mohutnými kamennými nadokenními římsami a s bosovanými nárožími. Ve východním štítu nad vjezdem do dvora je letopočet 1895. Římsa je asi 15–16 m, hřeben asi 20,6 m nad terénem. Název souboru fotky na Commons uvádí soubor staveb ‚stará a nová lednice, provozní budovy s varnou a chladírna‘; která budova je která, z podkladů ověřit nejde.",
+  "spec": {
+   "wc": [
+    206,
+    183,
+    152
+   ],
+   "rc": [
+    164,
+    89,
+    61
+   ],
+   "r": "gabled",
+   "h": 16.2,
+   "rh": 4.4,
+   "win": 18,
+   "zones": [
+    {
+     "poly": [
+      [
+       50.3695415,
+       15.638007
+      ],
+      [
+       50.3695282,
+       15.6381113
+      ],
+      [
+       50.3695957,
+       15.6381322
+      ],
+      [
+       50.369609,
+       15.6380279
+      ]
+     ],
+     "h": 14.0,
+     "r": "gabled",
+     "rh": 3.0,
+     "osa": "napric",
+     "win": 15
+    },
+    {
+     "poly": [
+      [
+       50.3696298,
+       15.6376833
+      ],
+      [
+       50.3695735,
+       15.6381253
+      ],
+      [
+       50.3697154,
+       15.6381692
+      ],
+      [
+       50.3697717,
+       15.6377272
+      ]
+     ],
+     "h": 15.0,
+     "r": "gabled",
+     "rh": 5.6,
+     "osa": "napric"
+    },
+    {
+     "poly": [
+      [
+       50.3697717,
+       15.6377272
+      ],
+      [
+       50.3697154,
+       15.6381692
+      ],
+      [
+       50.3698041,
+       15.6381966
+      ],
+      [
+       50.3698605,
+       15.6377546
+      ]
+     ],
+     "h": 13.5,
+     "r": "gabled",
+     "rh": 3.6,
+     "rc": [
+      141,
+      62,
+      76
+     ],
+     "win": 15
+    },
+    {
+     "poly": [
+      [
+       50.3698605,
+       15.6377546
+      ],
+      [
+       50.3698041,
+       15.6381966
+      ],
+      [
+       50.3699061,
+       15.6382281
+      ],
+      [
+       50.3699625,
+       15.6377861
+      ]
+     ],
+     "h": 7.8,
+     "r": "gabled",
+     "rh": 5.2,
+     "osa": "napric",
+     "rc": [
+      141,
+      62,
+      76
+     ],
+     "win": 15
+    }
+   ]
+  }
+ },
+ {
+  "name": "Vstupní portál nového hřbitova",
+  "lat": 50.364932,
+  "lon": 15.6449372,
+  "text": "Podle fotky z webu (2026), laseru a ortofota ČÚZK: pískovcový vstupní portál nového hřbitova ve tvaru vítězného oblouku, široký i vysoký asi 14 m, průčelím k západu na pískové prostranství. Půlkruhový průchod asi 2,9 m široký lemují dva páry kanelovaných sloupů na soklech, ve vlysu kladí je nápis POKOJ VÁM. Na atice sedí socha anděla s rozpřaženýma rukama, na rozích nad sloupy jsou dvě sochařské skupiny s erbovními štíty. Nižší boční křídla s průchody nesou balustrádu, na krajních pilířích stojí dvě sochy; z obou stran navazuje hřbitovní zeď z lomového kamene. Zadní líc není vyfocený, model ho zrcadlí.",
+  "spec": {
+   "only": 1,
+   "model": "brana",
+   "replace": 1,
+   "hz": 13.8,
+   "a": 175.5,
+   "wc": [
+    202,
+    185,
+    153
+   ],
+   "clear": 8,
+   "orez": [
+    7.05,
+    2.7
+   ]
+  }
+ },
+ {
+  "name": "Dům čp. 343",
+  "lat": 50.367593,
+  "lon": 15.631981,
+  "text": "Podle fotek z náměstí (z webu 2026, Wikimedia Commons 2012 a 2020): lososově růžový dům s obchodem v přízemí, jedním patrem, pásem se čtyřmi zapuštěnými poli pod římsou a červenohnědou střechou se střešními okny.",
+  "spec": {
+   "wc": [
+    227,
+    184,
+    167
+   ],
+   "rc": [
+    145,
+    58,
+    62
+   ],
+   "r": "hipped",
+   "h": 10.4,
+   "rh": 3.5,
+   "win": 11,
+   "fh": 4.6
+  }
+ },
+ {
+  "name": "Dům čp. 344 (atika se sloupky)",
+  "lat": 50.367612,
+  "lon": 15.63188,
+  "text": "Podle fotek z náměstí (z webu 2026, Wikimedia Commons 2012 a 2020) a dat (půdorys, výška z laseru DMP, ortofoto ČÚZK): úzký třípodlažní světle šedý dům s prodejnou v přízemí a plochou střechou za atikou se sloupky.",
+  "spec": {
+   "wc": [
+    203,
+    199,
+    203
+   ],
+   "rc": [
+    144,
+    79,
+    75
+   ],
+   "r": "flat",
+   "h": 12.3,
+   "win": 11,
+   "fh": 4.0,
+   "face": [
+    50.368,
+    15.63188
+   ],
+   "balconies": [
+    {
+     "side": 0.0,
+     "w": 5.8,
+     "z": 12.3,
+     "d": 0.3,
+     "rail": "solid",
+     "col": [
+      208,
+      205,
+      208
+     ]
+    }
+   ],
+   "lisenes": {
+    "on": [
+     "front"
+    ],
+    "sides": [
+     -2.65,
+     -0.9,
+     0.9,
+     2.65
+    ],
+    "w": 0.5,
+    "d": 0.4,
+    "z0": 12.3,
+    "dz": 1.15,
+    "top": "none",
+    "col": [
+     208,
+     205,
+     208
+    ]
+   }
+  }
+ },
+ {
+  "name": "Nárožní dům čp. 345",
+  "lat": 50.367632,
+  "lon": 15.631761,
+  "text": "Podle fotek z náměstí (z webu 2026, Wikimedia Commons 2020) a ortofota ČÚZK: nárožní dům na jihozápadním rohu náměstí se světlou narůžovělou omítkou, obloukovými otvory v přízemí a červenou valbovou střechou s okapem do náměstí.",
+  "spec": {
+   "wc": [
+    217,
+    201,
+    204
+   ],
+   "rc": [
+    185,
+    111,
+    109
+   ],
+   "r": "hipped",
+   "h": 8.25,
+   "rh": 4.25,
+   "win": 11,
+   "fh": 4.3
   }
  }
 ]

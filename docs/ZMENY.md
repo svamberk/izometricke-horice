@@ -66,6 +66,36 @@ Obecně užitečné opravy (bezpečnost, Windows, dálnice) stojí za to nabídn
   `model` pro samostatné objekty, odsazení a barva věže; upřesnění `shop` v `assets/upresneni.json`.
 - `postav_ctverec.sh i,j`: přestaví jeden čtverec ve všech čtyřech pohledech.
 
+## Úpravy podle fotek z webu (13. 11. 2026)
+
+Předloha: sedm fotek z webu od správce mapy ([ZDROJE-FOTEK.md](ZDROJE-FOTEK.md), oddíl uzivatel_2026-11-13; licence neznámá, do PR
+pro původní izomapu nepatří). Rozbor a návrhy dělali agenti, každý návrh nezávisle zkontroloval druhý agent (laser, ortofoto, měření
+barev nástrojem `fasada_barva.py`, výpočty ve scéně).
+- **Vstupní portál nového hřbitova**: nový model `brana` (vítězný oblouk, 2 páry sloupů, kladí, atika s andělem, skupiny s erby,
+  boční křídla s balustrádou a sochami; rozměry z fotky, výška z laseru 14 m). Zeď Nového hřbitova je z lomového kamene 1,9 m
+  (`upresneni.json` `zdi_kamenne`), v portálu se nekreslí (`orez`), před ním pískové prostranství a alej (`pisek`), stromy aleje
+  z ortofota (`assets/oblasti.json`).
+- **Radnice**: „věžička“ na střeše nebyla (na fotce z Commons je to lucerna věže kostela), smazána. Věž ustoupená za rizalit (dřív
+  pilíř od země), fiály jen nad římsou na skutečných místech, okrové pískovcové přízemí a rizalit, krémová patra, 7 okenních os,
+  hodiny pod zvonovými okny, kamenná balustráda balkonu.
+- **Spořitelna**: šedohnědý pískovec bosáže a šambrán, pilastry s vázami jen na jižním průčelí (jinde visely ve vzduchu), severní
+  průčelí bez zubu v půdorysu (`simp`), balkony v osách 2 a 6.
+- **Kostel Narození Panny Marie**: bílá věž (dřív okrová jako loď) s cibulovou bání, tmavou lucernou a cibulkou (`top: onion`, profil
+  z laseru), hodiny ve štítcích nad římsou, tmavý sanktusník, světlejší loď a střecha podle ortofota.
+- **Domy čp. 343, 344, 345** na jihozápadě náměstí: lososově růžový, světle šedý s atikou se sloupky, narůžovělé nároží (valby
+  k náměstí místo štítů); čp. 155 šedozelený.
+- **Náměstí**: parkovací ulička a dlážděné průjezdy jako plocha parkoviště (bez obrubníků a chodníků, `upresneni.json` `namesti`),
+  stání s čarami i na malých parkovištích (od 60 m², čáry jen kde se vejde kolmé stání), stromy v parku a na chodnících z ortofota.
+- **Kašna**: šestiboký podstavec se šesti chrliči (Památkový katalog), 4 postavy, mísa, obruba, světlejší voda, v noci tyrkysově
+  nasvícená (`aw.w` v materiálu), v zimě vypuštěná bez trysek.
+- **Pivovar**: budova s letopočtem 1895 jako nová dominanta (pískovec, okapem do ulice, 3 osy oken, styl oken 18, zóny se šikmými
+  střechami podle laseru), varna okapem do ulice s nižšími halami vzadu, styl 17, světlý cihlový komín.
+- **Masarykova věž samostatnosti**: čtyři nárožní pylony, buben s pásem oken kolonády (`bands`), užší válec s terasou, kupole bez
+  zlaté špice, světlejší pískovec, schodiště místo 6 m kvádru, pilíře na nárožích křídel, okno v západním čele.
+- Nové klíče: dominanta `replace` + `hz` (vlastní model místo budovy z dat, karta zůstane), `orez`, `simp`; věž `win`, `nr`, `spike`,
+  `bands`, `top: onion`; zóna `r`, `rh`, `osa` (šikmá střecha zóny); styly oken 18 (sýpka, lednice) a 19 (pás oken věže);
+  `upresneni.json` `zdi_kamenne`, `pisek`, `namesti`. Změřené stromy z `assets/oblasti.json` se kontrolují jen proti budovám.
+
 ## Barvy střech a fasád
 
 - **Střechy** (`nastroje/strechy.py`): barva každé budovy změřená z ortofota ČÚZK (0,25 m/px; osvětlená část

@@ -106,3 +106,15 @@ Do mapy ani do repozitáře se nevkládají. Autor a licence každé fotky:
 - 15.jpg – Noe, CC0 – https://commons.wikimedia.org/wiki/File:Pran%C3%BD%C5%99_p%C5%99ed_radnic%C3%AD_v_Ho%C5%99ic%C3%ADch_(Q94444588)_02.jpg
 - výlohy Potravin a pekárny Švamberk (čp. 153–154) – dvě fotky od majitele obchodu, předloha pro štít, výlohy a lodžie (nezveřejňují se)
 - (fotky ulic z docs/ZDROJE-FASAD.md: Hořice - náměstí Jiřího z Poděbrad 01–06, Kašna na náměstí Jiřího z Poděbrad v Hořicích – Petr1888, CC BY-SA 4.0)
+
+## uzivatel_2026-11-13
+Sedm fotek z webu, které 13. 11. 2026 poslal správce mapy jako předlohu. Autor a licence nejsou známé, proto se fotky do mapy
+ani do repozitáře nevkládají a nesplňují pravidlo z CONTRIBUTING.md (vlastní nebo volně licencované fotky). Úpravy podle nich proto
+nepatří do pull requestu do původní izomapy. Kde stejnou věc ukazují fotky z Commons výše, mají přednost.
+- 01_hrbitovni_brana.jpg – vstupní portál nového hřbitova (nový model 'brana', zeď a prostranství před ním)
+- 02_kasna_noc.jpg – kašna na náměstí v noci (tyrkysově nasvícená voda, chrliče)
+- 03_namesti_webkamera.jpg – snímek z webkamery na náměstí (parkoviště, dlažba, stromy, barva domu čp. 155)
+- 04_sporitelna_radnice_soumrak.jpg – spořitelna a radnice za soumraku (jen tvary, ne barvy)
+- 05_namesti_sever.jpg – spořitelna, radnice, věž kostela a domy čp. 343–345
+- 06_pivovar.jpg – pivovar z Riegrovy ulice (budova s letopočtem 1895, varna, komín)
+- 07_masarykova_vez.jpg – Masarykova věž samostatnosti od jihu

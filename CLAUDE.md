@@ -50,6 +50,12 @@ Automaticky z dat vyjde celé město. Ručně je potřeba:
     `lisenes` {`on` [front/left/right/n/s/e/w], `sides` nebo `sp` (rozteč os), `w`, `d`, `z0`, `top` pinnacle/vase, `th`, `col`},
     `balconies` [{`side`, `w`, `z`, `d`, `rail` iron/solid, `col`}] na průčelí, `signs` [{`side`, `w`, `z`, `h`, `d`, `col`, `col2` spodní pruh,
     `text` ('@' = logo), `panels` [[barva, šířka]…] výlohy pod štítem, `frame` barva rámů, `pz` výška výloh}] vývěsní štít, `nastavba` {`inset`, `h`, `wc`, `rc`} ustoupené horní patro, `shop` výlohy, `fh` výška patra. Po úpravě dominant v jednom čtverci: `./postav_ctverec.sh i,j` (všechny pohledy).
+  - `win` 18 sýpka/lednice (řídké osy oken s nadokenními římsami, nárožní bosáž); věž `win` (styl oken dříku, 5 = bez oken), `nr` počet stěn kulaté
+    věže, `bands` [[z0, z1, k]] pás oken kolonády (okno na každé k-té stěně), `spike` 0 bez zlaté špice, `top` `onion` (cibulová báň s lucernou,
+    s `clock` hodiny ve štítcích); zóna `r`, `rh`, `osa` 'napric' = zóna se šikmou střechou; `simp` zjednodušení půdorysu dominanty (výchozí 0,2 m);
+    `only` + `model` + `replace` 1: model nahradí budovu z dat (nekreslí se, karta a obrys zůstanou, `hz` výška obrysu), `orez` [půldélka, půlhloubka]
+    = v obdélníku modelu se nekreslí zdi a ploty (`brana` portál hřbitova). `upresneni.json`: `zdi_kamenne` [id zdi], `pisek` [polygony
+    [lat, lon]] pískové plochy, `namesti` [polygony] dlážděné průjezdy jako plocha parkoviště; `assets/oblasti.json` změřené stromy z ortofota.
   Napárování na budovu: bod uvnitř půdorysu, jinak největší budova do 25 m (`match_doms` v `prep.py`).
   Ukázka je v `priklady/dominanty.json`.
 - **Příběhy míst** → `mista.json`: `[{"nazev", "lat", "lon", "text"}]`. Texty piš jen z ověřených zdrojů (web obce,

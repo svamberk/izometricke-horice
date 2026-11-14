@@ -12,7 +12,7 @@ Q = 'build/qa'; os.makedirs(Q, exist_ok=True)
 
 
 def tiles_dir(c, season):
-    return os.path.join(geo.chunk_dir(c), f'tiles_{season}')
+    return os.path.join(geo.chunk_dir(c), f'tiles_{season}{geo.SFX}')       # IZO_POHLED=1..3: otočené pohledy
 
 
 def mosaic(c, season, scale):
@@ -77,5 +77,5 @@ if __name__ == '__main__':
             for j in range(j0, j1 + 1):
                 f = os.path.join(d, f'{i}_{j}.png')
                 if os.path.exists(f): big.alpha_composite(Image.open(f).convert('RGBA'), ((i - i0) * T, (j - j0) * T))
-        out = f'{Q}/vyrez_{lat:.5f}_{lon:.5f}_{season}.png'
+        out = f'{Q}/vyrez_{lat:.5f}_{lon:.5f}_{season}{geo.SFX}.png'
         big.crop((x0 - i0 * T, y0 - j0 * T, x0 - i0 * T + w, y0 - j0 * T + h)).save(out); print(out)

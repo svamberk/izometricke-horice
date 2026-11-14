@@ -240,20 +240,21 @@ const wallMat = mat(/* glsl */`
     float cell = 0.0;
     if (v > 0.0) {
       if (st > 15.5 && st < 17.5) {   // 16 novogotika (radnice), 17 novorenesance (spořitelna): okna v osách, lizény, římsy
-        float sp = st < 16.5 ? 2.2 : 2.7, nn = floor((len - 0.6) / sp), q = (u - (len - nn * sp) * 0.5) / sp;
+        float sp = st < 16.5 ? 1.95 : 2.7, nn = floor((len - 0.6) / sp), q = (u - (len - nn * sp) * 0.5) / sp;   // radnice 7 os na průčelí
         bool inA = q >= 0.0 && q < nn; float du = abs(fract(q) - 0.5) * sp;          // vzdálenost od osy okna v m
-        if (st < 16.5) {              // přízemí z tmavšího pískovce, hrotitá okna se světlejší šambránou, lizény, kordonové římsy
-          float z0 = 5.9, z1 = 8.9, hw = 0.55;
-          if (v < 5.0) { z0 = 0.9; z1 = 4.2; hw = 0.62; col *= 0.88; if (v < 0.6) col = vec3(0.50, 0.47, 0.42); }
-          else if (v > 9.6) { z0 = 10.4; z1 = 13.1; hw = 0.5; }
+        if (st < 16.5) {              // okrové pískovcové přízemí, hrotitá okna se světlejší šambránou, lizény, kordonové římsy (výšky podle fotek)
+          if (len > 2.6 && len < 3.4 && v >= 4.6) col = vec3(0.74, 0.65, 0.54);     // pískovcový střední rizalit pod věží (čelo 2,95 m)
+          float z0 = 5.35, z1 = 8.35, hw = 0.55;
+          if (v < 4.6) { z0 = 0.85; z1 = 3.7; hw = 0.62; col = vec3(0.76, 0.65, 0.52); if (v < 0.6) col = vec3(0.50, 0.47, 0.42); }
+          else if (v > 9.3) { z0 = 10.0; z1 = 12.6; hw = 0.5; }
           float tp = z1 - hw;
           w = inA && v > z0 && v < z1 && du < hw && (v < tp || du < z1 - v);
           if (!w && inA && v > z0 - 0.25 && v < z1 + 0.3 && du < hw + 0.2 && (v < tp + 0.2 || du < z1 + 0.3 - v)) col *= 1.13;
           if (inA && du > sp * 0.5 - 0.16) col *= 0.88;
-          if (abs(v - 5.0) < 0.18 || abs(v - 9.6) < 0.14) col *= 0.8;
-          cell = v < 5.0 ? 0.0 : v < 9.6 ? 1.0 : 2.0;
+          if (abs(v - 4.6) < 0.18 || abs(v - 9.3) < 0.14) col *= 0.8;
+          cell = v < 4.6 ? 0.0 : v < 9.3 ? 1.0 : 2.0;
         } else {                      // bosované pískovcové přízemí s okny v obloucích, šambrány a frontony, pilastry, volská oka pod římsou
-          vec3 SAND = vec3(0.82, 0.72, 0.55);
+          vec3 SAND = vec3(0.74, 0.66, 0.56);                                         // zvětralý šedohnědý pískovec
           if (v < 5.2) {
             col = SAND * (fract(v / 0.55) < 0.12 ? 0.8 : 1.0);
             w = inA && v > 1.0 && du < 0.6 && (v < 3.6 || length(vec2(du, v - 3.6)) < 0.6);
@@ -274,6 +275,16 @@ const wallMat = mat(/* glsl */`
             cell = 3.0;
           }
         }
+      } else if (st > 17.5 && st < 18.5) {   // 18 sýpka, lednice: kvádrové zdivo, okna v několika osách, segmentový záklenek, nadokenní římsa, nárožní bosáž
+        float sp = 6.4, nn = max(1.0, floor((len + 1.0) / sp)), q = (u - (len - nn * sp) * 0.5) / sp;
+        bool inA = q >= 0.0 && q < nn; float du = abs(fract(q) - 0.5) * sp;
+        float ff = mod(v - 2.75, 3.9); bool row = v > 2.75 && v < 12.5;            // řady 2,75–4,55 / 6,65–8,45 / 10,55–12,35 m
+        w = inA && row && du < 0.55 && ff < 1.8 && (ff < 1.25 || length(vec2(du, ff - 1.25)) < 0.55);
+        if (!w && inA && row && du < 0.9 && ff > 1.85 && ff < 2.3) col *= 0.8;      // nadokenní římsa
+        if ((u < 0.8 || u > len - 0.8) && fract(v / 0.9) < 0.5) col *= 0.82;        // nárožní kvádry
+        cell = floor((v - 2.75) / 3.9);
+      } else if (st > 18.5 && st < 19.5) {   // 19 pás oken na stěně válcové věže (kolonáda): jedno okno uprostřed stěny
+        w = abs(u / len - 0.5) < 0.32;
       } else if (st > 14.5) {                // velká hala: skoro plná zeď, jen pár malých okének
         float a = floor(u / 6.4), r = floor(v / 5.2);
         w = fract(u / 6.4) > 0.72 && fract(v / 5.2) > 0.55 && fract(v / 5.2) < 0.78 && hash(vec2(a, r) + len) > 0.5;
@@ -374,11 +385,12 @@ const roofMat = mat(/* glsl */`
     }
     gl_FragColor = vec4(shade(col, n, vW), 1.0);
   }`, {}, THREE.DoubleSide);
-// obecný materiál pro mobiliář, auta, komíny...  aw.x = svítí, aw.y = nebarvit instancí, aw.z = v zimě sníh nahoře
+// obecný materiál pro mobiliář, auta, komíny...  aw.x = svítí, aw.y = nebarvit instancí, aw.z = v zimě sníh nahoře,
+// aw.w = barva světla: 0 teplá (lampy, okna), 1 tyrkysová (nasvícená voda kašny)
 const solidMat = mat(/* glsl */`
   varying vec3 vC; varying vec3 vN; varying vec3 vW; varying vec4 vA;
   void main(){
-    if (uLights > 0.5) { gl_FragColor = vec4(vA.x > 0.5 ? vec3(1.0, 0.86, 0.6) * vA.x : vec3(0.0), 1.0); return; }
+    if (uLights > 0.5) { gl_FragColor = vec4(vA.x > 0.5 ? mix(vec3(1.0, 0.86, 0.6), vec3(0.40, 0.86, 0.84), vA.w) * vA.x : vec3(0.0), 1.0); return; }
     vec3 n = fn(normalize(vN));
     vec3 col = vC;
     if (winter() && vA.z > 0.5 && n.y > 0.6) col = SNOW;
@@ -427,6 +439,7 @@ function roofDeco(b, X, eave, rc) {
   const deg = THREE.MathUtils.degToRad;
   for (const b of scene.buildings) {
     if (b.only) continue;            // samostatná věž dominanty (kreslí se níž)
+    if (b.hide) continue;            // budova nahrazená vlastním modelem dominanty ("replace" ve spec)
     if (b.s === 12) {               // přístřešek: deska střechy na sloupech, bez stěn
       const ring = b.p, rc = C255(b.rc), e = b.e, th = 0.35;
       const pts = ring.map(([x, y]) => new THREE.Vector2(x, y));
@@ -642,8 +655,8 @@ function roofDeco(b, X, eave, rc) {
   };
   const GOLDC = [0.85, 0.72, 0.30];
   // vlastní modely samostatných objektů dominant ('model' ve spec), natočené k bodu 'face' (b.ma); rozměry podle fotek
-  const figure = (f, x, y, z, h, c, a = 0) => {                         // socha: roucho (komolý kužel), ramena, hlava
-    const g = (s_, u_, zz) => f(x + s_, y + u_, zz), aw = [0, 1, 1, 0];
+  const figure = (f, x, y, z, h, c, a = 0, aw = [0, 1, 1, 0]) => {      // socha: roucho (komolý kužel), ramena, hlava
+    const g = (s_, u_, zz) => f(x + s_, y + u_, zz);
     ring(X, g, h * 0.17, h * 0.12, z, z + h * 0.62, 8, c, aw, a);
     ring(X, g, h * 0.12, h * 0.09, z + h * 0.62, z + h * 0.82, 8, c, aw, a);
     ring(X, g, h * 0.07, h * 0.065, z + h * 0.84, z + h, 8, c.map((q) => q * 1.04), aw, a);
@@ -667,16 +680,102 @@ function roofDeco(b, X, eave, rc) {
         const a = k / 12 * Math.PI * 2, hz = g0 + 12.95;
         pushBox(X, f, -0.08, 0.08, Math.cos(a) * 0.48 - 0.08, Math.cos(a) * 0.48 + 0.08, hz + Math.sin(a) * 0.48 - 0.08, hz + Math.sin(a) * 0.48 + 0.08, GOLDC, [0.3, 1, 0, 0]);
       }
-    } else if (b.mdl === 'kasna') {        // kašna: šestiboká pískovcová nádrž s vodou, hranolový podstavec, sousoší s mísou
-      const SL = [0.79, 0.71, 0.56], WAT = [0.36, 0.55, 0.66], SC = [0.70, 0.66, 0.58], r = 3.8;
-      ring(X, f, r, r, g0 - 0.3, g0 + 0.75, 6, SL, aw);
-      ring(X, f, r + 0.12, r + 0.12, g0 + 0.75, g0 + 0.85, 6, SL.map((q) => q * 1.06), aw);
-      ring(X, f, r - 0.3, 0.0, g0 + 0.58, g0 + 0.58, 6, WAT, [0, 1, 0, 0]);
-      pushBox(X, f, -0.55, 0.55, -0.55, 0.55, g0 + 0.3, g0 + 1.9, SL, aw);
-      pushBox(X, f, -0.68, 0.68, -0.68, 0.68, g0 + 1.9, g0 + 2.05, SL, aw);
-      for (let k = 0; k < 3; k++) { const a = k / 3 * Math.PI * 2; figure(f, Math.cos(a) * 0.38, Math.sin(a) * 0.38, g0 + 2.05, 1.25, SC); }
-      ring(X, f, 0.18, 0.18, g0 + 2.05, g0 + 3.3, 8, SC, aw);
-      ring(X, f, 0.25, 0.62, g0 + 3.3, g0 + 3.65, 10, SC, aw);
+    } else if (b.mdl === 'kasna') {        // kašna Čtvero ročních dob: šestiboká nádrž s obrubou, šestiboký podstavec se 6 chrliči, 4 sedící postavy s mísou
+      const SL = [0.79, 0.71, 0.56], CP = [0.70, 0.65, 0.56], IN = [0.80, 0.79, 0.76], WAT = [0.55, 0.76, 0.78], SC = [0.70, 0.66, 0.58], r = 3.8;
+      const wl = [0.75, 1, 1, 1], sl = [0.6, 1, 1, 0.5];      // voda v noci tyrkysová, v zimě sníh (vypuštěná); podstavec a sousoší v noci nasvícené
+      ring(X, f, r, r, g0 - 0.3, g0 + 0.62, 6, SL, aw);                                   // vnější stěna
+      ring(X, f, r + 0.06, r + 0.06, g0 + 0.62, g0 + 0.8, 6, CP, aw);                     // čelo obruby
+      for (let i = 0; i < 6; i++) {                                                       // vrch obruby 0,46 m
+        const a0 = i / 3 * Math.PI, a1 = (i + 1) / 3 * Math.PI, P = (q, a) => f(Math.cos(a) * q, Math.sin(a) * q, g0 + 0.8);
+        pushQuad(X, P(r - 0.4, a0), P(r + 0.06, a0), P(r + 0.06, a1), P(r - 0.4, a1), CP, aw);
+      }
+      ring(X, f, r - 0.4, r - 0.4, g0 + 0.5, g0 + 0.8, 6, IN, [0.55, 1, 0, 1]);            // vnitřní stěna nad hladinou (světlý nátěr)
+      ring(X, f, r - 0.4, 0.0, g0 + 0.5, g0 + 0.5, 6, WAT, wl);                           // hladina 0,3 m pod obrubou
+      ring(X, f, 0.7, 0.7, g0 + 0.3, g0 + 1.12, 6, SL, sl);                               // šestiboký dřík (1,21 m mezi stěnami)
+      ring(X, f, 0.82, 0.82, g0 + 1.12, g0 + 1.4, 6, SL, sl);                             // hlavice s chrliči
+      ring(X, f, 0.82, 0, g0 + 1.4, g0 + 1.4, 6, SL, sl);
+      ring(X, f, 0.6, 0.52, g0 + 1.4, g0 + 1.57, 8, SC, sl);                              // skalnatý podstavec sousoší
+      for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2; figure(f, Math.cos(a) * 0.32, Math.sin(a) * 0.32, g0 + 1.57, 1.15, SC, 0, sl); }
+      ring(X, f, 0.2, 0.2, g0 + 1.57, g0 + 2.72, 8, SC, sl);
+      ring(X, f, 0.2, 0.38, g0 + 2.72, g0 + 3.0, 10, SC, sl);                             // mísa 0,75 m
+      if (SEASON !== 'winter') for (let k = 0; k < 6; k++) {                              // 6 chrličů ze středů stěn hlavice obloukem do nádrže
+        const sd = Math.PI / 6 + k * Math.PI / 3;
+        for (let i = 0; i <= 12; i++) {
+          const t = i / 12, d = 0.78 + 1.35 * t, z = g0 + 1.25 + 2.58 * t - 3.33 * t * t, x = Math.cos(sd) * d, y = Math.sin(sd) * d;
+          pushBox(X, f, x - 0.1, x + 0.1, y - 0.1, y + 0.1, z - 0.1, z + 0.1, [0.86, 0.93, 0.96], [0.7, 1, 0, 0.7]);
+        }
+      }
+    } else if (b.mdl === 'brana') {        // vstupní portál hřbitova: oblouk, 2 páry sloupů, kladí, atika s andělem, rohové skupiny s erby, křídla s balustrádou a sochami
+      // rámec: 1. souřadnice u = ven (k 'a'/'face'), 2. v = podél zdi; výšky nad terénem; zadní líc zrcadlí přední (odhad podle laseru)
+      const SL = c, SL2 = c.map((q) => Math.min(1, q * 1.08)), SD = c.map((q) => q * 0.87), SI = c.map((q) => q * 0.62);
+      const SC = [198, 187, 163].map((q) => q / 255), SC2 = [180, 172, 149].map((q) => q / 255);   // anděl a skupiny s erby, tmavší stojící sochy
+      const H = (z) => g0 + z;
+      const B = (u0, u1, v0, v1, za, zb, col = SL, top) => pushBox(X, f, Math.min(u0, u1), Math.max(u0, u1), Math.min(v0, v1), Math.max(v0, v1), H(za), H(zb), col, aw, top);
+      const R = (u, v, r0, r1, za, zb, n, col) => ring(X, (a, b_, z) => f(u + a, v + b_, z), r0, r1, H(za), H(zb), n, col, aw);
+      B(-2.6, 2.6, -4.45, 4.45, -0.3, 0.1, SD);                                          // kamenný práh pod hlavním blokem
+      for (const k of [-1, 1]) B(-1.6, 1.6, k * 1.45, k * 4.0, 0, 7.35);                 // pilíře hlavního bloku (hloubka 3,2 m)
+      for (const k of [-1, 1]) B(-1.59, 1.59, k * 1.43, k * 1.46, 0.1, 5.0, SI);        // ostění průchodu tmavší, aby byl oblouk čitelný i shora
+      const n = 10, w = 1.45, ht = H(7.35);                                               // průchod: půlkruh š. 2,9 m, patka 5,0 m, vrchol 6,45 m
+      for (let i = 0; i < n; i++) {
+        const a0 = Math.PI * i / n, a1 = Math.PI * (i + 1) / n;
+        const v0 = w * Math.cos(a0), h0 = H(5.0 + w * Math.sin(a0)), v1 = w * Math.cos(a1), h1 = H(5.0 + w * Math.sin(a1));
+        pushQuad(X, f(1.6, v1, h1), f(1.6, v0, h0), f(1.6, v0, ht), f(1.6, v1, ht), SL, aw);          // výplň nad obloukem, přední líc
+        pushQuad(X, f(-1.6, v0, h0), f(-1.6, v1, h1), f(-1.6, v1, ht), f(-1.6, v0, ht), SL, aw);        // zadní líc
+        pushQuad(X, f(-1.6, v1, h1), f(-1.6, v0, h0), f(1.6, v0, h0), f(1.6, v1, h1), SI, aw);          // podhled
+        const o0 = 1.8 * Math.cos(a0), q0 = H(5.0 + 1.8 * Math.sin(a0)), o1 = 1.8 * Math.cos(a1), q1 = H(5.0 + 1.8 * Math.sin(a1));
+        for (const e of [1, -1]) {                                                                    // archivolta (světlejší pás 0,35 m)
+          const uu = e * 1.63, P = e > 0 ? [[o0, q0], [o1, q1], [v1, h1], [v0, h0]] : [[v0, h0], [v1, h1], [o1, q1], [o0, q0]];
+          pushQuad(X, ...P.map(([vv, hh]) => f(uu, vv, hh)), SL2, aw);
+        }
+      }
+      for (const e of [1, -1]) {
+        B(e * 1.6, e * 1.8, -0.3, 0.3, 6.35, 7.3, SL2);                                  // klenák
+        for (const k of [-1, 1]) {
+          B(e * 1.6, e * 2.5, k * 1.95, k * 4.25, 0, 0.75, SL, SL2);                      // sokl páru sloupů
+          for (const vc of [2.5, 3.55]) {                                                 // sloupy ø 0,7 m, kanelury jen stínováním
+            B(e * 2.05 - 0.43, e * 2.05 + 0.43, k * vc - 0.43, k * vc + 0.43, 0.75, 1.0);
+            R(e * 2.05, k * vc, 0.35, 0.31, 1.0, 6.75, 12, SL);
+            R(e * 2.05, k * vc, 0.33, 0.47, 6.75, 7.2, 8, SL2);
+            B(e * 2.05 - 0.48, e * 2.05 + 0.48, k * vc - 0.48, k * vc + 0.48, 7.2, 7.35, SL2);
+          }
+          const ui = e * 1.8, vi = k * 1.72;                                              // menší sloupky nesoucí oblouk
+          B(ui - 0.3, ui + 0.3, vi - 0.3, vi + 0.3, 0, 0.35);
+          R(ui, vi, 0.24, 0.22, 0.35, 3.8, 10, SL);
+          B(ui - 0.3, ui + 0.3, vi - 0.3, vi + 0.3, 3.8, 4.1, SL2);
+          B(e * 1.6, e * 2.1, k * 1.45, k * 2.05, 4.1, 5.0);                              // patka oblouku (impost)
+          B(e * 1.6, e * 2.5, k * 1.95, k * 4.25, 7.35, 7.6);                             // vysunuté kladí nad páry sloupů
+          B(e * 1.6, e * 2.5, k * 1.95, k * 4.25, 7.6, 8.55, SL2);
+          B(e * 1.4, e * 2.75, k * 1.8, k * 4.6, 8.55, 9.3, SL, SL2);
+          B(e * 1.3, e * 2.2, k * 2.0, k * 3.8, 10.15, 11.25, SC);                       // skupina s erbem (1,8 × 0,9 m)
+          B(e * 1.5, e * 2.0, k * 2.65, k * 3.15, 11.25, 12.0, SC);                      // koruna / mitra
+          B(e * 1.7, e * 1.85, k * 3.85, k * 4.0, 10.2, 11.5, SC);                       // berla / meč
+        }
+      }
+      B(-1.6, 1.6, -4.25, 4.25, 7.35, 7.6);                                               // architráv
+      B(-1.6, 1.6, -4.25, 4.25, 7.6, 8.55, SL2);                                          // vlys (POKOJ VÁM)
+      B(-1.95, 1.95, -4.6, 4.6, 8.55, 9.3, SL, SL2);                                      // hlavní římsa
+      B(-1.9, 1.9, -3.95, 3.95, 9.3, 10.15, SL, SL2);                                     // atika
+      B(-1.2, 1.2, -1.65, 1.65, 10.15, 11.5);                                             // podstavec anděla
+      B(-1.38, 1.38, -1.83, 1.83, 11.5, 11.8, SL2);
+      figure(f, 0.25, 0, H(11.8), 2.0, SC);                                               // sedící anděl, hlava 13,8 m
+      B(0.3, 1.3, -0.45, 0.45, 11.8, 12.5, SC);                                           // klín
+      B(1.3, 1.45, -0.4, 0.4, 10.9, 12.0, SC);                                            // roucho splývající přes čelo
+      for (const k of [-1, 1]) B(-0.25, 0.05, k * 0.15, k * 1.15, 12.2, 13.6, SC);        // křídla (rozpětí 2,3 m)
+      B(0.3, 0.55, -1.5, 1.5, 12.85, 13.05, SC);                                          // rozpřažené paže (3,0 m)
+      for (const k of [-1, 1]) {                                                          // boční křídla s průchody 1,75 × 4,1 m
+        B(-0.62, 0.62, k * 5.75, k * 7.0, 0, 0.75, SL, SL2);                              // krajní pilíř: sokl
+        B(-0.52, 0.52, k * 5.85, k * 6.9, 0.75, 3.8);                                     // dřík (palmová ratolest jen reliéf)
+        B(-0.62, 0.62, k * 5.75, k * 7.0, 3.8, 4.1, SL2);                                 // hlavice
+        B(-0.5, 0.5, k * 4.0, k * 7.0, 4.1, 5.0, SL, SL2);                                // kladí křídla
+        B(-0.62, 0.62, k * 4.0, k * 7.12, 5.0, 5.2, SL2);                                 // římsa křídla
+        B(-0.28, 0.28, k * 4.0, k * 5.85, 5.2, 5.4, SD);                                  // balustráda: sokl
+        for (const vv of [4.12, 4.95]) B(-0.25, 0.25, k * vv - 0.12, k * vv + 0.12, 5.4, 6.1);
+        B(-0.12, 0.12, k * 4.0, k * 5.85, 5.4, 6.1, SD);                                  // prolamované výplně
+        B(-0.3, 0.3, k * 4.0, k * 5.85, 6.1, 6.3, SL2);                                   // madlo
+        B(-0.48, 0.48, k * 5.85, k * 6.8, 5.2, 6.4);                                      // podstavec sochy
+        B(-0.53, 0.53, k * 5.8, k * 6.85, 6.4, 6.55, SL2);
+        figure(f, 0, k * 6.32, H(6.55), 1.95, SC2);                                       // stojící socha 1,95 m
+      }
     }
   }
   // příhradová ocelová věž (rozhledna, vysílač): 4 nohy zužující se k plošině ve výšce h, vzpěry, plošina a stožár do 'to'
@@ -717,24 +816,39 @@ function roofDeco(b, X, eave, rc) {
   for (const b of scene.buildings) {
     for (const t of b.tw || []) {
       if (t.top === 'lattice') { lattice(t); continue; }
-      const f = frameAt(t.x, t.y, 0, t.a), T = t.w / 2, n = t.round ? 10 : 4, rot = t.round ? 0 : Math.PI / 4;
+      const f = frameAt(t.x, t.y, 0, t.a), T = t.w / 2, n = t.round ? (t.nr || 10) : 4, rot = t.round ? 0 : Math.PI / 4;
       const R0 = t.round ? T : T * Math.SQRT2;
       const wcol = C255(t.stone ? [150, 146, 136] : t.wc), tc = C255(t.tc);
-      // dřík s okny (styl kostela), u kamenných věží bez oken
+      // dřík s okny (styl kostela, nebo 'win' věže), u kamenných věží bez oken; pásy 'bands' [[z0, z1, k]] = okno kolonády na každé k-té stěně
+      const st0 = t.win ?? (t.stone ? 2 : 4);
       for (let i = 0; i < n; i++) {
         const a0 = rot + i / n * Math.PI * 2, a1 = rot + (i + 1) / n * Math.PI * 2;
         const p0 = [Math.cos(a0) * R0, Math.sin(a0) * R0], p1 = [Math.cos(a1) * R0, Math.sin(a1) * R0];
-        const len = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), lo = t.b - b.g, hi = t.h - b.g, st = t.stone ? 2 : 4;
-        pushQuad(W, f(p0[0], p0[1], t.b), f(p1[0], p1[1], t.b), f(p1[0], p1[1], t.h), f(p0[0], p0[1], t.h), wcol, [0, 0, 0, 0]);
-        W.a.splice(W.a.length - 24, 24, 0, lo, len, st, len, lo, len, st, len, hi, len, st, 0, lo, len, st, len, hi, len, st, 0, hi, len, st);
+        const len = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), segs = [];
+        let z = t.b;
+        for (const [z0, z1, k] of t.bands || []) {
+          if (z0 <= z || z1 >= t.h) continue;
+          segs.push([z, z0, st0], [z0, z1, i % (k || 1) === 0 ? 19 : st0]); z = z1;
+        }
+        segs.push([z, t.h, st0]);
+        for (const [za, zb, st] of segs) {
+          const lo = za - b.g, hi = zb - b.g;
+          pushQuad(W, f(p0[0], p0[1], za), f(p1[0], p1[1], za), f(p1[0], p1[1], zb), f(p0[0], p0[1], zb), wcol, [0, 0, 0, 0]);
+          W.a.splice(W.a.length - 24, 24, 0, lo, len, st, len, lo, len, st, len, hi, len, st, 0, lo, len, st, len, hi, len, st, 0, hi, len, st);
+        }
       }
       if (t.ruin) continue;
       ring(X, f, R0 * 1.12, R0 * 1.12, t.h - 0.6, t.h, n, wcol.map((q) => q * 0.85), [0, 1, 1, 0], rot);      // římsa
       if (t.clock) for (let i = 0; i < 4; i++) {
         const a = i * Math.PI / 2, cx = Math.cos(a) * (T + 0.03), cy = Math.sin(a) * (T + 0.03);
         const ff = frameAt(t.x + Math.cos(t.a) * cx - Math.sin(t.a) * cy, t.y + Math.sin(t.a) * cx + Math.cos(t.a) * cy, 0, t.a + a + Math.PI / 2);
-        const cw = Math.min(1.1, T * 0.55);
-        pushBox(X, ff, -cw, cw, -0.03, 0.03, t.h - 2.2 - cw * 2, t.h - 2.2, [0.95, 0.93, 0.85], [0.6, 1, 0, 0]);
+        let cw = Math.min(1.1, T * 0.55), z1 = t.h - 2.2, d0 = -0.03;        // ff: 2. souřadnice kladná dovnitř věže
+        if (t.top === 'gotic') { cw = 0.6; z1 = t.h - 3.2; }                 // radnice: hodiny pod zvonovými okny
+        if (t.top === 'onion') {                                             // kostel: hodiny ve štítku nad římsou pod bání
+          cw = 1.05; z1 = t.h + 1.9; d0 = -0.31;
+          pushBox(X, ff, -1.7, 1.7, -0.25, 0.05, t.h - 0.6, t.h + 2.0, wcol, [0, 1, 1, 0]);
+        }
+        pushBox(X, ff, -cw, cw, d0, d0 + 0.06, z1 - cw * 2, z1, [0.95, 0.93, 0.85], [0.6, 1, 0, 0]);
       }
       const H = t.to - t.h;
       if (t.top === 'spire') {
@@ -749,6 +863,13 @@ function roofDeco(b, X, eave, rc) {
         ring(R, f, R0 * 0.42, R0 * 0.62, t.h + H * 0.42, t.h + H * 0.5, 8, tc, [0, 0, 0, 0]);
         ring(R, f, R0 * 0.62, R0 * 0.22, t.h + H * 0.5, t.h + H * 0.68, 8, tc, [0, 0, 0, 0]);
         ring(R, f, R0 * 0.22, 0, t.h + H * 0.68, t.h + H * 0.9, 8, tc, [0, 0, 0, 0]);
+      } else if (t.top === 'onion') {      // cibulová báň přímo na římse – tmavá lucerna – cibulka – špice (profil z laseru DMP a fotek)
+        const k = T / Math.cos(Math.PI / 8), r8 = Math.PI / 8, LAN = tc.map((q) => q * 0.7);
+        const prof = (P, B, col, aw) => { for (let i = 0; i + 1 < P.length; i++) ring(B, f, k * P[i][0], k * P[i + 1][0], t.h + H * P[i][1], t.h + H * P[i + 1][1], 8, col, aw, r8); };
+        pushBox(X, f, -T * 1.13, T * 1.13, -T * 1.13, T * 1.13, t.h - 0.3, t.h, tc, [0, 1, 1, 0]);   // oplechování kolem paty báně
+        prof([[0.75, 0], [0.89, 0.05], [0.93, 0.125], [0.87, 0.20], [0.68, 0.275], [0.46, 0.35], [0.39, 0.385]], R, tc, [0, 0, 0, 0]);   // báň: [poloměr / T, výška / H]
+        prof([[0.39, 0.385], [0.39, 0.52]], X, LAN, [0, 1, 0, 0]);                                     // lucerna (plech, tmavá)
+        prof([[0.46, 0.52], [0.46, 0.54], [0.42, 0.60], [0.34, 0.68], [0.38, 0.71], [0.25, 0.78], [0.08, 0.84], [0.015, 1.0]], R, tc, [0, 0, 0, 0]);   // římsa, stříška, cibulka, špice
       } else if (t.top === 'tiered') {     // novorenesanční věž radnice: patra s ochozy, štíhlá měděná jehla
         const tiers = [[1.05, 0.80, 0.00, 0.16], [0.80, 0.80, 0.16, 0.30], [0.86, 0.62, 0.30, 0.40], [0.62, 0.62, 0.40, 0.52], [0.66, 0.40, 0.52, 0.62], [0.40, 0.0, 0.62, 1.0]];
         tiers.forEach(([r0, r1, h0, h1], k) => ring(k % 2 ? X : R, f, R0 * r0, R0 * r1, t.h + H * h0, t.h + H * h1, 8, k % 2 ? tc.map((q) => q * 0.8) : tc, k % 2 ? [0, 1, 0, 0] : [0, 0, 0, 0]));
@@ -772,7 +893,7 @@ function roofDeco(b, X, eave, rc) {
         ring(R, f, T * 0.75, 0, t.h, t.h + 1.6, 4, tc, [0, 0, 0, 0], Math.PI / 4);
         for (let i = 0; i < 4; i++) {                                    // zvonová okna pod hodinami (dvojice na každé straně)
           const a = i * Math.PI / 2, ff = (s_, u_, z) => f(Math.cos(a) * u_ - Math.sin(a) * s_, Math.sin(a) * u_ + Math.cos(a) * s_, z);
-          for (const sv of [-0.45, 0.45]) pushBox(X, ff, sv - 0.16, sv + 0.16, T - 0.02, T + 0.03, t.h - 6.6, t.h - 4.6, [0.20, 0.21, 0.24], [0, 1, 0, 0]);
+          for (const sv of [-0.45, 0.45]) pushBox(X, ff, sv - 0.16, sv + 0.16, T - 0.02, T + 0.03, t.h - 2.9, t.h - 1.5, [0.20, 0.21, 0.24], [0, 1, 0, 0]);
         }
       } else if (t.top === 'pyramid' || t.top === 'cone') {
         ring(R, f, R0 * 1.12, 0, t.h, t.to, t.top === 'cone' ? 10 : (t.round ? 10 : 4), tc, [0, 0, 0, 0], rot);
@@ -782,7 +903,7 @@ function roofDeco(b, X, eave, rc) {
           pushBox(X, frameAt(t.x + Math.cos(a) * T * 0.85, t.y + Math.sin(a) * T * 0.85, 0, a), -0.5, 0.5, -0.4, 0.4, t.h, t.h + 1.0, wcol, [0, 1, 1, 0]);
         }
       }
-      if (t.top !== 'none' && t.top !== 'gotic') pushBox(X, f, -0.07, 0.07, -0.07, 0.07, t.to, t.to + Math.max(1.2, H * 0.06), GOLDC, [0, 1, 0, 0]);
+      if (t.top !== 'none' && t.top !== 'gotic' && t.spike !== 0) pushBox(X, f, -0.07, 0.07, -0.07, 0.07, t.to, t.to + Math.max(1.2, H * 0.06), GOLDC, [0, 1, 0, 0]);   // 'spike': 0 = bez zlaté špice
     }
     for (const [x, y, z0, z1, r, col] of b.chs || []) {                 // komíny
       const f = frameAt(x, y, 0, 0), c = C255(col);
@@ -978,8 +1099,9 @@ function roofDeco(b, X, eave, rc) {
   // ploty, živé ploty, zdi, vedení
   const L = newBuf();
   const hedgeCol = SEASON_ID === 3 ? [0.20, 0.30, 0.20] : SEASON_ID === 2 ? [0.36, 0.42, 0.20] : [0.24, 0.44, 0.22];
-  for (const [kind, h, col, w] of [['fence', 1.25, [0.40, 0.38, 0.35], 0.06], ['hedge', 1.6, hedgeCol, 0.9], ['wall', 1.2, [0.62, 0.60, 0.56], 0.35]]) {
-    for (const pl of scene.lines[kind]) for (let i = 0; i < pl.length - 1; i++) {
+  for (const [kind, h, col, w, topc] of [['fence', 1.25, [0.40, 0.38, 0.35], 0.06], ['hedge', 1.6, hedgeCol, 0.9], ['wall', 1.2, [0.62, 0.60, 0.56], 0.35],
+    ['wall_stone', 1.9, [0.710, 0.655, 0.537], 0.5, [0.627, 0.604, 0.522]]]) {           // zeď z lomového kamene s krycími deskami (upresneni.json "zdi_kamenne")
+    for (const pl of scene.lines[kind] || []) for (let i = 0; i < pl.length - 1; i++) {
       const [x0, y0, z0] = pl[i], [x1, y1, z1] = pl[i + 1];
       const len = Math.hypot(x1 - x0, y1 - y0); if (len < 0.1) continue;
       const nx = -(y1 - y0) / len * w / 2, ny = (x1 - x0) / len * w / 2;
@@ -987,7 +1109,7 @@ function roofDeco(b, X, eave, rc) {
       const A = (x, y, z) => tv(x, y, z);
       pushQuad(L, A(x0 + nx, y0 + ny, z0 - 0.3), A(x1 + nx, y1 + ny, z1 - 0.3), A(x1 + nx, y1 + ny, z1 + h), A(x0 + nx, y0 + ny, z0 + h), col, aw);
       pushQuad(L, A(x1 - nx, y1 - ny, z1 - 0.3), A(x0 - nx, y0 - ny, z0 - 0.3), A(x0 - nx, y0 - ny, z0 + h), A(x1 - nx, y1 - ny, z1 + h), col, aw);
-      pushQuad(L, A(x0 + nx, y0 + ny, z0 + h), A(x1 + nx, y1 + ny, z1 + h), A(x1 - nx, y1 - ny, z1 + h), A(x0 - nx, y0 - ny, z0 + h), col.map((v) => v * 1.1), aw);
+      pushQuad(L, A(x0 + nx, y0 + ny, z0 + h), A(x1 + nx, y1 + ny, z1 + h), A(x1 - nx, y1 - ny, z1 + h), A(x0 - nx, y0 - ny, z0 + h), topc || col.map((v) => v * 1.1), aw);
       if (kind === 'fence') for (let d = 0; d < len; d += 2.5) {
         const t = d / len, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t, z = z0 + (z1 - z0) * t;
         pushBox(L, frameAt(x, y, z, 0), -0.07, 0.07, -0.07, 0.07, -0.3, h + 0.15, [0.30, 0.28, 0.26], [0, 1, 0, 0]);
