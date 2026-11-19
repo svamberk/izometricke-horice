@@ -1,0 +1,34 @@
+{
+ "nazev": "Sousoší Mistra Jana Husa",
+ "skupina": "2. výběr – sochy",
+ "druh": "drobná památka (bez budovy)",
+ "wikidata": "Q37276352",
+ "uskp": "39102/6-1192",
+ "lat": 50.3613243,
+ "lon": 15.6319157,
+ "foto": "Hořice - pomník Mistra Jana Husa (autor Ladislav Šaloun) (1).jpg",
+ "commons": "Jan Hus Memorial (Hořice)",
+ "wp": null,
+ "text": "kulturní památka České republiky na území obce Hořice",
+ "typ": [
+  "sousoší"
+ ],
+ "oids": [],
+ "ctverec": [
+  0,
+  0
+ ],
+ "bod": [
+  -853.82,
+  -177.44
+ ],
+ "budovy": [],
+ "ram": {
+  "x": -853.82,
+  "y": -177.44,
+  "a": 0.0,
+  "L": 0.0,
+  "W": 0.0
+ },
+ "z": 20.0
+}

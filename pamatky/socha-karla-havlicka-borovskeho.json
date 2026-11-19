@@ -1,0 +1,34 @@
+{
+ "nazev": "socha Karla Havlíčka Borovského",
+ "skupina": "2. výběr – sochy",
+ "druh": "drobná památka (bez budovy)",
+ "wikidata": "Q37277725",
+ "uskp": "14362/6-1183",
+ "lat": 50.3699762,
+ "lon": 15.6299189,
+ "foto": "Karel-Havlíček-Borovský-Statue-Hořice2011a.jpg",
+ "commons": "Karel Havlíček Borovský statue in Hořice",
+ "wp": null,
+ "text": "socha v parku proti základní škole v ulici Jablonského v Hořicích",
+ "typ": [
+  "socha"
+ ],
+ "oids": [],
+ "ctverec": [
+  0,
+  0
+ ],
+ "bod": [
+  -995.62,
+  779.24
+ ],
+ "budovy": [],
+ "ram": {
+  "x": -995.62,
+  "y": 779.24,
+  "a": 0.0,
+  "L": 0.0,
+  "W": 0.0
+ },
+ "z": 32.92
+}

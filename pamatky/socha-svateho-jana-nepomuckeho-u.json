@@ -1,0 +1,34 @@
+{
+ "nazev": "socha svatého Jana Nepomuckého u kostela Narození Panny Marie v Hořicích",
+ "skupina": "2. výběr – sochy",
+ "druh": "drobná památka (bez budovy)",
+ "wikidata": "Q37277215",
+ "uskp": "32510/6-1166",
+ "lat": 50.3670759,
+ "lon": 15.6324809,
+ "foto": "Socha svatého Jana Nepomuckého u kostela v Hořicích.jpg",
+ "commons": "Statue of Saint John of Nepomuk nearby the Nativity church in Hořice",
+ "wp": null,
+ "text": "scoha poblíž křižovatky ulic Komenského a Jungmannovy",
+ "typ": [
+  "socha"
+ ],
+ "oids": [],
+ "ctverec": [
+  0,
+  0
+ ],
+ "bod": [
+  -813.68,
+  458.54
+ ],
+ "budovy": [],
+ "ram": {
+  "x": -813.68,
+  "y": 458.54,
+  "a": 0.0,
+  "L": 0.0,
+  "W": 0.0
+ },
+ "z": 26.91
+}

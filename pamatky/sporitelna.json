@@ -1,0 +1,66 @@
+{
+ "nazev": "spořitelna v Hořicích",
+ "skupina": "Pilot",
+ "druh": "památka",
+ "wikidata": "Q31882003",
+ "uskp": "11681/6-5976",
+ "lat": 50.3675,
+ "lon": 15.6324,
+ "foto": "Spořitelna (Hořice), nám. Jiřího z Poděbrad 342.JPG",
+ "commons": "Spořitelna (Hořice)",
+ "wp": null,
+ "text": "budova bývalé spořitelny čp. 342 vedle radnice na náměstí Jiřího z Poděbrad v Hořicích",
+ "typ": [
+  "budova spořitelny"
+ ],
+ "oids": [
+  "1fee05b8"
+ ],
+ "ctverec": [
+  0,
+  0
+ ],
+ "bod": [
+  -819.43,
+  505.43
+ ],
+ "budovy": [
+  {
+   "oid": "1fee05b8-09f3-45f4-8c2e-2f97b3eaecee",
+   "ring": [
+    [
+     -833.31,
+     484.47
+    ],
+    [
+     -808.01,
+     481.76
+    ],
+    [
+     -806.98,
+     519.18
+    ],
+    [
+     -827.35,
+     522.56
+    ],
+    [
+     -829.94,
+     508.39
+    ]
+   ],
+   "base": 27.97,
+   "top": 48.22,
+   "addr": "náměstí Jiřího z Poděbrad 342",
+   "name": "Městský úřad Hořice"
+  }
+ ],
+ "ram": {
+  "x": -818.61,
+  "y": 502.26,
+  "a": 1.4641,
+  "L": 38.51,
+  "W": 25.44
+ },
+ "z": 28.57
+}

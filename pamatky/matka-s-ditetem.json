@@ -1,0 +1,34 @@
+{
+ "nazev": "Matka s dítětem",
+ "skupina": "2. výběr – sochy",
+ "druh": "drobná památka (bez budovy)",
+ "wikidata": "Q37276305",
+ "uskp": "26960/6-1174",
+ "lat": 50.370994,
+ "lon": 15.6297749,
+ "foto": "Hořice - socha Matka s dítětem (ul. Jablonského 1108) (1).jpg",
+ "commons": "Socha Matka s dítětem (Hořice)",
+ "wp": null,
+ "text": "sousoší před mateřskou školou Na Habru (Jablonského 1108) v Hořicích",
+ "typ": [
+  "socha"
+ ],
+ "oids": [],
+ "ctverec": [
+  0,
+  0
+ ],
+ "bod": [
+  -1005.84,
+  891.78
+ ],
+ "budovy": [],
+ "ram": {
+  "x": -1005.84,
+  "y": 891.78,
+  "a": 0.0,
+  "L": 0.0,
+  "W": 0.0
+ },
+ "z": 37.5
+}

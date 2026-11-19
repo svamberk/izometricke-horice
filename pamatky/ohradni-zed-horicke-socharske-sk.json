@@ -1,0 +1,115 @@
+{
+ "nazev": "ohradní zeď hořické sochařské školy se sochami",
+ "skupina": "2. výběr – stavby",
+ "druh": "památka",
+ "wikidata": "Q37276276",
+ "uskp": "27485/6-1188",
+ "lat": 50.3633245,
+ "lon": 15.6315844,
+ "foto": "Sochy - dvě čtveřice soch na balustrádách (Hořice), Husova 02.JPG",
+ "commons": "Ohradní zeď hořické sochařské školy se sochami",
+ "wp": null,
+ "text": "dva úseky ohradní zdi u sochařské školy v Hořicích se dvěma čtveřicemi soch",
+ "typ": [
+  "zeď",
+  "soubor drobných památek"
+ ],
+ "oids": [
+  "14d6a935"
+ ],
+ "ctverec": [
+  0,
+  0
+ ],
+ "bod": [
+  -877.34,
+  43.73
+ ],
+ "budovy": [
+  {
+   "oid": "14d6a935-de96-4e5f-aaf6-86d31904c9cd",
+   "ring": [
+    [
+     -877.51,
+     1.6
+    ],
+    [
+     -877.46,
+     -6.9
+    ],
+    [
+     -851.59,
+     -6.72
+    ],
+    [
+     -851.68,
+     8.53
+    ],
+    [
+     -857.2,
+     8.51
+    ],
+    [
+     -857.27,
+     23.6
+    ],
+    [
+     -862.7,
+     23.62
+    ],
+    [
+     -862.69,
+     26.56
+    ],
+    [
+     -857.57,
+     26.53
+    ],
+    [
+     -857.63,
+     29.87
+    ],
+    [
+     -852.88,
+     29.9
+    ],
+    [
+     -852.96,
+     38.37
+    ],
+    [
+     -877.71,
+     38.18
+    ],
+    [
+     -877.66,
+     29.68
+    ],
+    [
+     -875.55,
+     29.69
+    ],
+    [
+     -875.49,
+     18.34
+    ],
+    [
+     -875.4,
+     1.61
+    ]
+   ],
+   "base": 21.49,
+   "top": 41.63,
+   "addr": "Husova 675",
+   "name": null
+  }
+ ],
+ "ram": {
+  "x": -864.66,
+  "y": 15.74,
+  "a": -1.5649,
+  "L": 45.12,
+  "W": 25.87
+ },
+ "z": 22.09
+}

@@ -1,0 +1,34 @@
+{
+ "nazev": "Probuzení",
+ "skupina": "2. výběr – sochy",
+ "druh": "drobná památka (bez budovy)",
+ "wikidata": "Q37277662",
+ "uskp": "17646/6-1187",
+ "lat": 50.3631606,
+ "lon": 15.6315396,
+ "foto": "Hořice - socha Probuzení před kamenickou školou (autor Jan Štursa) (2).jpg",
+ "commons": "Socha Probuzení (Hořice)",
+ "wp": null,
+ "text": "pískovcová socha klečící nahé ženy od Jana Štursy před kamenickou školou v Hořicích",
+ "typ": [
+  "socha"
+ ],
+ "oids": [],
+ "ctverec": [
+  0,
+  0
+ ],
+ "bod": [
+  -880.53,
+  25.61
+ ],
+ "budovy": [],
+ "ram": {
+  "x": -880.53,
+  "y": 25.61,
+  "a": 0.0,
+  "L": 0.0,
+  "W": 0.0
+ },
+ "z": 22.09
+}

@@ -1,0 +1,34 @@
+{
+ "nazev": "boží muka na Hankově náměstí",
+ "skupina": "2. výběr – sochy",
+ "druh": "drobná památka (bez budovy)",
+ "wikidata": "Q37276385",
+ "uskp": "105295",
+ "lat": 50.3700714,
+ "lon": 15.63626,
+ "foto": "Hořice - kamenný toskánský sloupek na Hankově náměstí (4).jpg",
+ "commons": "Kamenný toskánský sloupek (Hořice)",
+ "wp": null,
+ "text": "kamenný toskánský sloupek na Hankově náměstí v Hořicích, okres Jičín",
+ "typ": [
+  "boží muka"
+ ],
+ "oids": [],
+ "ctverec": [
+  0,
+  0
+ ],
+ "bod": [
+  -545.31,
+  789.76
+ ],
+ "budovy": [],
+ "ram": {
+  "x": -545.31,
+  "y": 789.76,
+  "a": 0.0,
+  "L": 0.0,
+  "W": 0.0
+ },
+ "z": 39.73
+}

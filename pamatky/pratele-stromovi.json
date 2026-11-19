@@ -1,0 +1,35 @@
+{
+ "nazev": "Přátelé stromoví",
+ "skupina": "2. výběr – sochy",
+ "druh": "drobná památka (bez budovy)",
+ "wikidata": "Q38273583",
+ "uskp": "45120/6-1182",
+ "lat": 50.3659032,
+ "lon": 15.6367347,
+ "foto": "Sousoší Přátelé stromoví chlapec (Hořice), Žižkova, před čp. 866, škola Daliborka,.JPG",
+ "commons": "Přátelé stromoví (Hořice)",
+ "wp": null,
+ "text": "sousoší chlapce a dívky u schodiště ke škole Na Daliborce v Hořicích",
+ "typ": [
+  "sousoší"
+ ],
+ "oids": [],
+ "ctverec": [
+  0,
+  0
+ ],
+ "bod": [
+  -511.6,
+  328.87
+ ],
+ "budovy": [],
+ "ram": {
+  "x": -511.6,
+  "y": 328.87,
+  "a": 0.0,
+  "L": 0.0,
+  "W": 0.0
+ },
+ "z": 27.94,
+ "preskocit": "bez volně licencované fotky (noc 18. 11. 2026)"
+}

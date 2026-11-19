@@ -1,0 +1,172 @@
+{
+ "nazev": "Zemědělská akademie a gymnázium (historická budova)",
+ "skupina": "Pilot",
+ "druh": "dominanta",
+ "wikidata": null,
+ "uskp": null,
+ "lat": 50.36129,
+ "lon": 15.63249,
+ "foto": null,
+ "commons": null,
+ "wp": null,
+ "text": "Podle fotek z Wikimedia Commons (2011), ortofota a laseru ČÚZK: novorenesanční školní budova (na fasádě nápis Obchodní akademie) se světle smetanovou fasádou a červenou taškovou valbovou střechou (římsa ~15,5 m, hřeben ~21 m), jejíž západní průčelí k Husovu pomníku rámují dva nárožní pavilony a střední rizalit se strmými šedými mansardovými střechami do ~22 m.",
+ "typ": [],
+ "oids": [
+  "055a1fed"
+ ],
+ "ctverec": [
+  0,
+  0
+ ],
+ "bod": [
+  -813.03,
+  -181.23
+ ],
+ "budovy": [
+  {
+   "oid": "055a1fed-91f8-431f-ade1-08087b9b23d9",
+   "ring": [
+    [
+     -824.24,
+     -193.49
+    ],
+    [
+     -824.64,
+     -200.17
+    ],
+    [
+     -809.18,
+     -200.99
+    ],
+    [
+     -807.99,
+     -182.69
+    ],
+    [
+     -799.52,
+     -183.22
+    ],
+    [
+     -799.56,
+     -183.8
+    ],
+    [
+     -792.17,
+     -184.26
+    ],
+    [
+     -792.46,
+     -188.35
+    ],
+    [
+     -781.01,
+     -189.07
+    ],
+    [
+     -779.31,
+     -162.12
+    ],
+    [
+     -790.83,
+     -161.34
+    ],
+    [
+     -791.23,
+     -169.53
+    ],
+    [
+     -793.52,
+     -169.41
+    ],
+    [
+     -793.63,
+     -171.21
+    ],
+    [
+     -791.45,
+     -171.35
+    ],
+    [
+     -791.92,
+     -179.17
+    ],
+    [
+     -799.28,
+     -178.71
+    ],
+    [
+     -799.32,
+     -179.35
+    ],
+    [
+     -807.8,
+     -178.83
+    ],
+    [
+     -806.79,
+     -160.43
+    ],
+    [
+     -822.23,
+     -159.34
+    ],
+    [
+     -822.59,
+     -166.1
+    ],
+    [
+     -818.76,
+     -166.34
+    ],
+    [
+     -819.17,
+     -173.46
+    ],
+    [
+     -819.6,
+     -173.44
+    ],
+    [
+     -819.8,
+     -177.11
+    ],
+    [
+     -822.56,
+     -176.95
+    ],
+    [
+     -822.89,
+     -182.7
+    ],
+    [
+     -820.14,
+     -182.87
+    ],
+    [
+     -820.36,
+     -186.55
+    ],
+    [
+     -819.96,
+     -186.57
+    ],
+    [
+     -820.38,
+     -193.73
+    ]
+   ],
+   "base": 20.44,
+   "top": 42.46,
+   "addr": "Šalounova 919",
+   "name": "Zemědělská akademie a gymnázium Hořice"
+  }
+ ],
+ "ram": {
+  "x": -801.97,
+  "y": -181.02,
+  "a": -0.059,
+  "L": 43.01,
+  "W": 40.9
+ },
+ "z": 21.04
+}

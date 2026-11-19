@@ -1,0 +1,34 @@
+{
+ "nazev": "Kristus v zahradě Getsemanské",
+ "skupina": "2. výběr – sochy",
+ "druh": "drobná památka (bez budovy)",
+ "wikidata": "Q37276322",
+ "uskp": "41898/6-1165",
+ "lat": 50.3671207,
+ "lon": 15.6322759,
+ "foto": "Socha Kristus v zahradě Getsemanské (Hořice).JPG",
+ "commons": "Kristus v zahradě Getsemanské (Hořice)",
+ "wp": null,
+ "text": "sousoší u Jungmannovy ulice přes kostelem Narození Panny Marie v Hořicích",
+ "typ": [
+  "socha"
+ ],
+ "oids": [],
+ "ctverec": [
+  0,
+  0
+ ],
+ "bod": [
+  -828.24,
+  463.49
+ ],
+ "budovy": [],
+ "ram": {
+  "x": -828.24,
+  "y": 463.49,
+  "a": 0.0,
+  "L": 0.0,
+  "W": 0.0
+ },
+ "z": 26.91
+}

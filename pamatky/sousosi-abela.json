@@ -1,0 +1,35 @@
+{
+ "nazev": "sousoší Abela",
+ "skupina": "2. výběr – sochy",
+ "druh": "drobná památka (bez budovy)",
+ "wikidata": "Q37276337",
+ "uskp": "35108/6-1186",
+ "lat": 50.362971,
+ "lon": 15.631542,
+ "foto": "Hořice - socha Abela před kamenickou školou (autor Quido Kocián) (4).jpg",
+ "commons": "Socha Abela (Hořice)",
+ "wp": null,
+ "text": "sousoší ležícího mrtvého Abelova těla s beranem a dvěma ovcemi v Hořicích před sochařskou školou",
+ "typ": [
+  "sousoší",
+  "socha"
+ ],
+ "oids": [],
+ "ctverec": [
+  0,
+  0
+ ],
+ "bod": [
+  -880.35,
+  4.64
+ ],
+ "budovy": [],
+ "ram": {
+  "x": -880.35,
+  "y": 4.64,
+  "a": 0.0,
+  "L": 0.0,
+  "W": 0.0
+ },
+ "z": 22.09
+}

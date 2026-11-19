@@ -21,3 +21,10 @@ assets/dmp_vysky.json
 /wrangler.jsonc
 .dev.vars
 .wrangler/
+
+# vlastní modely památek (pamatky/): soukromé podklady (fotky z Commons, ortofoto, laser, snímky) nikdy do repa;
+# vygenerované pomocné soubory taky ne (modely pamatky/<slug>.js|json jsou dílo tohoto forku a do repa patří)
+podklady-soukrome/
+/pamatky/*.tmp
+/pamatky/kandidati.json
+/pamatky/vrsky.json

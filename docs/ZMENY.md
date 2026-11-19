@@ -148,6 +148,33 @@ barev nástrojem `fasada_barva.py`, výpočty ve scéně).
 - **Názvy obcí a částí** nad mapou (podle adres; místo s nejhustší zástavbou části), Hořice větším písmem.
   Úvodní pohled tak ukazuje „Hořice“, ne název náměstí.
 
+## Vlastní modely památek (převzato z upstreamu, 17. 11. 2026)
+
+- Z původní izomapy (commit `be14389`, 16. 11. 2026) je ručně převzatá jen funkce **vlastních modelů památek**:
+  složka `pamatky/` (stavebnice `_kit.js`, kandidáti, podklady, náhledy, snímky Před / po), dashboard
+  `nastroje/pamatky_server.mjs` + `nastroje/pamatky.html` (`npm run pamatky`, http://127.0.0.1:8792) a napojení
+  v `render.html` (blok „vlastní modely památek“, ořez `uClip`, `window.renderView`), `prep.py` (vršek modelu pro
+  obrys, `pam`) a `overlay.py` (věž kostela se k modelu nepřičítá). Návod: `pamatky/README.md`.
+- Celé `upstream/main` se nesloučilo (jiný `prep.py`, rozdělený prohlížeč, volba rozlišení), proto chybí
+  `nastroje/otisk.py` a rozlišení „detailní“; `pamatky/render_mapa.sh` z upstreamu u nás nepoužívat.
+- **Bez schváleného modelu kreslí renderer pixel po pixelu stejně jako dřív** (ověřeno na dlaždicích čtverce 0,0
+  ve výchozím i otočeném pohledu). Do dlaždic jdou jen modely schválené v dashboardu (`pamatky/schvalene.json`).
+- Rozdíly proti upstreamu: mapa má 4 pohledy, model proto musí sedět ze všech stran; do mapy ho dostane
+  `pamatky/schvalit.py`, `node pamatky/pred_po.mjs` (vršky pro obrys) a `./postav_ctverec.sh i,j` (všechny pohledy).
+  Stavbu nahrazenou modelem kreslí model i s věžemi, takže její záznam v `assets/dominanty.json` může zůstat.
+  Modely `pamatky/<slug>.js|json` jsou dílo tohoto forku a patří do repozitáře; podklady (`podklady-soukrome/`,
+  fotky z Commons) ne.
+
+## Vlastní modely památek – noc 18. 11. 2026
+
+- První 4 modely (kostel, spořitelna, radnice, zemědělská akademie) schválil uživatel. Dalších 19 (6 staveb, 13 soch)
+  **schválil Claude v noci na pokyn uživatele** po kontrole snímků Před / po, uživatel je 18. 11. potvrdil
+  (`podklady-soukrome/pamatky/rozhodnuti.json`). Čtverec 0,0 je přestavěný ve všech 4 pohledech. Navíc kostel
+  sv. Máří Magdaleny v Jeřicích se zvonicí (čtverec 1,−1, všechny pohledy, záloha dlaždic také v `build/zaloha_pred_pamatkami_20261118/c1_-1/`).
+- `render.html`: obecná socha z OSM (`artwork`) se nekreslí do 6 m od bodu drobné památky s vlastním modelem.
+- Záloha dlaždic čtverce 0,0 před modely: `build/zaloha_pred_pamatkami_20261118/`.
+- Schválené (24): `kostel-narozeni-panny-marie`, `sporitelna`, `radnice`, `zemedelska-akademie-a-gymnazium`, `synagoga`, `zamek-horice-s-tvrzi`, `goldschmidtova-vila`, `mestske-muzeum`, `ohradni-zed-horicke-socharske-sk`, `kostel-svateho-gotharda`, `sousosi-mistra-jana-husa`, `socha-jana-zizky`, `socha-svateho-vaclava`, `socha-svateho-gottharda`, `socha-karla-havlicka-borovskeho`, `matka-s-ditetem`, `muz-prace`, `probuzeni`, `sousosi-abela`, `kristus-v-zahrade-getsemanske`, `socha-panny-marie-s-jeziskem`, `socha-svateho-jana-nepomuckeho-u`, `bozi-muka-na-hankove-namesti`, `kostel-svate-mari-magdaleny`.
+
 ## Nástroje
 
 - `nastroje/dom_info.py` – podklady k dominantě (půdorys, laser, ortofoto, výřez renderu).

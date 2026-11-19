@@ -1,0 +1,34 @@
+{
+ "nazev": "socha Jana Žižky v Hořicích",
+ "skupina": "2. výběr – sochy",
+ "druh": "drobná památka (bez budovy)",
+ "wikidata": "Q37276291",
+ "uskp": "29373/6-1172",
+ "lat": 50.364776,
+ "lon": 15.6440258,
+ "foto": "Žižka pomník hořice.jpg",
+ "commons": "Statue of Jan Žižka in Hořice",
+ "wp": null,
+ "text": "socha na vrchu Gothard v Hořicích, okres Jičín",
+ "typ": [
+  "socha"
+ ],
+ "oids": [],
+ "ctverec": [
+  0,
+  0
+ ],
+ "bod": [
+  6.16,
+  204.23
+ ],
+ "budovy": [],
+ "ram": {
+  "x": 6.16,
+  "y": 204.23,
+  "a": 0.0,
+  "L": 0.0,
+  "W": 0.0
+ },
+ "z": 61.16
+}

@@ -1,0 +1,34 @@
+{
+ "nazev": "socha Panny Marie s Ježíškem",
+ "skupina": "2. výběr – sochy",
+ "druh": "drobná památka (bez budovy)",
+ "wikidata": "Q37277574",
+ "uskp": "44746/6-1191",
+ "lat": 50.3671472,
+ "lon": 15.6319169,
+ "foto": "Kostel Nanebevzetí P. Marie-Narození P. Marie (Hořice) socha.JPG",
+ "commons": "Socha Panny Marie s Ježíškem před kostelem Narození Panny Marie v Hořicích",
+ "wp": null,
+ "text": "socha z osady Chvalina před kostelem Narození Panny Marie u Jungmanovy ulice v Hořicích",
+ "typ": [
+  "socha"
+ ],
+ "oids": [],
+ "ctverec": [
+  0,
+  0
+ ],
+ "bod": [
+  -853.73,
+  466.42
+ ],
+ "budovy": [],
+ "ram": {
+  "x": -853.73,
+  "y": 466.42,
+  "a": 0.0,
+  "L": 0.0,
+  "W": 0.0
+ },
+ "z": 27.09
+}

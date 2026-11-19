@@ -1,0 +1,34 @@
+{
+ "nazev": "Muž práce",
+ "skupina": "2. výběr – sochy",
+ "druh": "drobná památka (bez budovy)",
+ "wikidata": "Q37277506",
+ "uskp": "31185/6-1184",
+ "lat": 50.3660611,
+ "lon": 15.6320437,
+ "foto": "Socha Muž práce (Hořice), na rohu Husovy a Komenského.JPG",
+ "commons": "Socha Muž práce (Hořice)",
+ "wp": null,
+ "text": "bronzová socha muže nesoucího balvan, u Husovy ulice v Hořicích jižně od čp. 27",
+ "typ": [
+  "socha"
+ ],
+ "oids": [],
+ "ctverec": [
+  0,
+  0
+ ],
+ "bod": [
+  -844.73,
+  346.33
+ ],
+ "budovy": [],
+ "ram": {
+  "x": -844.73,
+  "y": 346.33,
+  "a": 0.0,
+  "L": 0.0,
+  "W": 0.0
+ },
+ "z": 23.97
+}

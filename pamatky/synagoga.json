@@ -1,0 +1,79 @@
+{
+ "nazev": "synagoga v Hořicích",
+ "skupina": "2. výběr – stavby",
+ "druh": "památka",
+ "wikidata": "Q23016140",
+ "uskp": "10428/6-5623",
+ "lat": 50.37041,
+ "lon": 15.6334,
+ "foto": "Hořice, synagogue (01).jpg",
+ "commons": "Synagogue in Hořice",
+ "wp": "Synagoga v Hořicích",
+ "text": "synagoga na adrese Tovární čp. 4 v Hořicích",
+ "typ": [
+  "synagoga",
+  "kostel"
+ ],
+ "oids": [
+  "e6c6a0d4"
+ ],
+ "ctverec": [
+  0,
+  0
+ ],
+ "bod": [
+  -748.41,
+  827.2
+ ],
+ "budovy": [
+  {
+   "oid": "e6c6a0d4-4da8-4225-bc0f-8decff35ac43",
+   "ring": [
+    [
+     -752.04,
+     834.44
+    ],
+    [
+     -752.56,
+     833.36
+    ],
+    [
+     -753.11,
+     833.6
+    ],
+    [
+     -757.39,
+     824.05
+    ],
+    [
+     -745.46,
+     818.8
+    ],
+    [
+     -741.32,
+     828.58
+    ],
+    [
+     -749.9,
+     832.22
+    ],
+    [
+     -749.42,
+     833.31
+    ]
+   ],
+   "base": 40.47,
+   "top": 50.52,
+   "addr": "Tovární 4",
+   "name": "Synagoga"
+  }
+ ],
+ "ram": {
+  "x": -749.07,
+  "y": 826.77,
+  "a": 2.727,
+  "L": 13.03,
+  "W": 11.69
+ },
+ "z": 41.07
+}

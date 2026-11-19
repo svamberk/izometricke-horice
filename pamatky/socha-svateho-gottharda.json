@@ -1,0 +1,34 @@
+{
+ "nazev": "socha svatého Gottharda v Hořicích",
+ "skupina": "2. výběr – sochy",
+ "druh": "drobná památka (bez budovy)",
+ "wikidata": "Q37277556",
+ "uskp": "44930/6-1170",
+ "lat": 50.3650814,
+ "lon": 15.6445894,
+ "foto": "Socha svatého Gottharda na vrchu Gotthard v Hořicích.jpg",
+ "commons": "Statue of Saint Godehard in Hořice",
+ "wp": null,
+ "text": "socha na vrchu Gothard v Hořicích v okrese Jičín",
+ "typ": [
+  "socha"
+ ],
+ "oids": [],
+ "ctverec": [
+  0,
+  0
+ ],
+ "bod": [
+  46.19,
+  238.0
+ ],
+ "budovy": [],
+ "ram": {
+  "x": 46.19,
+  "y": 238.0,
+  "a": 0.0,
+  "L": 0.0,
+  "W": 0.0
+ },
+ "z": 66.3
+}
