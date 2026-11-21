@@ -44,7 +44,8 @@ Automaticky z dat vyjde celé město. Ručně je potřeba:
     `to` výška špičky, `tc` barva, `clock`, `round`, `stone`, `ruin`}], `chimneys`, `blocks` (nástavby), `canopy`, `skylights`,
   - `lm` vlastní model z `render.html` (`radnice` je ukázka, jak model napsat),
   - `only`: samostatná stavba bez budovy v datech (zřícenina, rozhledna); s `model` vlastní model z `render.html`
-    (`sloup` Mariánský sloup, `kasna` kašna), natočený k bodu `face` nebo o `a` stupňů,
+    (`sloup` Mariánský sloup, `kasna` kašna: voda a nasvícení jsou vrstvy `kasna_*`, prohlížeč je ukazuje jen v letním čase),
+    natočený k bodu `face` nebo o `a` stupňů,
   - `win` 16 novogotika (hrotitá okna, lizény), 17 novorenesance (bosované přízemí, šambrány, volská oka); věž `top` `gotic`
     (ochoz s fiálami), `in` odsazení věže od průčelí (0 = líc fasády), `wc` barva věže;
     `lisenes` {`on` [front/left/right/n/s/e/w], `sides` nebo `sp` (rozteč os), `w`, `d`, `z0`, `top` pinnacle/vase, `th`, `col`},

@@ -488,6 +488,11 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
   let xmasUser = null;                                         // ruční přepnutí v menu (jen v tomto prohlížeči)
   const xmasOn = () => !!VANOCE && (xmasUser ?? inXmasDates());
   const xmasShow = () => xmasOn() && (state.season === 'winter' || state.season === 'autumn');   // ručně zvolené jaro nebo léto výzdobu nemá
+  // kašna (vrstvy kasna_<období> a kasna_lights): voda a nasvícení jen v letním čase (od poslední neděle v březnu do poslední
+  // neděle v říjnu), jinak je vypuštěná, aby nezamrzla, a nesvítí; s vánočním stromem nikdy. Ručně zvolené léto ji má, zima ne.
+  const lastSunday = (y, m) => { const d = new Date(y, m + 1, 0); return d.getDate() - d.getDay(); };
+  const summerTime = (d = new Date()) => { const m = d.getMonth(), dd = d.getDate(), y = d.getFullYear(); return (m > 2 && m < 9) || (m === 2 && dd >= lastSunday(y, 2)) || (m === 9 && dd < lastSunday(y, 9)); };
+  const kasnaOn = () => !xmasShow() && (state.season === 'summer' || (state.season !== 'winter' && summerTime()));
   function applyExtras() {
     if (!ready && !LAYERS.some((l) => l.day)) return;
     $('l-xmas').checked = xmasOn();
@@ -495,6 +500,7 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
     const want = (l) => {
       const w = {};
       if (xmasShow()) { const v = state.season === 'winter' ? 'xmas_winter' : 'xmas_autumn'; if (l.src(v)) w.xmas = v; }
+      if (kasnaOn() && l.src('kasna_' + state.season)) w.kasna = 'kasna_' + state.season;
       return w;
     };
     for (const l of LAYERS) {
@@ -509,6 +515,7 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
         } });
       }
     }
+    if (ready) applyTime();                                    // nasvícení kašny podle období
   }
   $('l-xmas').addEventListener('change', (e) => { xmasUser = e.target.checked; applyExtras(); });
   // odkaz na sousední mapu: cílové místo, šířka výřezu a ,1 (kroužek na místě); období a noc jen když nejedou podle skutečného času
@@ -541,6 +548,7 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
     warmItem = await add({ tileSource: { type: 'image', url: solid(255, 160, 90) }, x: -60, y: -60, width: 200, opacity: 0, compositeOperation: 'source-atop' });
     darkItem = await add({ tileSource: { type: 'image', url: solid(14, 20, 52) }, x: -60, y: -60, width: 200, opacity: 0, compositeOperation: 'source-atop' });
     for (const l of LAYERS) if (l.src('lights')) l.light = await add({ tileSource: l.src('lights'), x: l.x, y: l.y, width: l.w, opacity: 0, compositeOperation: 'lighter', preload: false });
+    for (const l of LAYERS) if (l.src('kasna_lights')) l.kasnaLight = await add({ tileSource: l.src('kasna_lights'), x: l.x, y: l.y, width: l.w, opacity: 0, compositeOperation: 'lighter', preload: false });
     applyExtras();
     for (const n of OV.needs || []) {
       const el = document.createElement('div'); el.className = 'pin need'; el.textContent = '📷 ' + n.name; el.title = n.text; n.el = el;
@@ -605,6 +613,7 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
     if (warmItem) warmItem.setOpacity(warm * 0.32);
     if (darkItem) darkItem.setOpacity(smooth(0.35, 0.95, t) * 0.78);
     for (const l of LAYERS) if (l.light) l.light.setOpacity(shown(l.key) ? smooth(0.5, 0.95, t) : 0);
+    for (const l of LAYERS) if (l.kasnaLight) l.kasnaLight.setOpacity(shown(l.key) && kasnaOn() ? smooth(0.5, 0.95, t) : 0);
     const d = smooth(0.35, 0.95, t);
     const mix = (a, b) => Math.round(a + (b - a) * d);
     $('map').style.background = $('osd').style.background = `rgb(${mix(27 + warm * 30, 9)},${mix(35 + warm * 12, 12)},${mix(51, 24)})`;

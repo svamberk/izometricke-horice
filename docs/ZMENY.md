@@ -201,6 +201,21 @@ barev nástrojem `fasada_barva.py`, výpočty ve scéně).
   (okap 9,8 m, hřeben ~15,2 m), podloubí jako tmavé otvory pod krémovou římsou (štít s `panels`), zadní křídlo podle dat.
 - Záloha dlaždic čtverce 0,0 (všechny pohledy) před změnou: `build/zaloha_pred_prodejnou_20261120/`.
 
+## Kašna s vodou a nasvícením jen v letním čase (21. 11. 2026)
+
+- Pravidlo od majitele: když na náměstí stojí vánoční strom, kašna je vypuštěná (aby nezamrzla) a v noci nesvítí.
+  Voda a nasvícení jsou jen v letním čase (od poslední neděle v březnu do poslední neděle v říjnu).
+- `render.html`: model `kasna` je v základních dlaždicích vždy vypuštěný (dno, v zimě se sněhem) a bez nasvícení. Voda
+  s chrliči je průhledná vrstva `mode=kasna` (varianty `kasna_spring`, `kasna_summer`, `kasna_autumn`), nasvícená voda,
+  podstavec a sousoší vrstva `mode=kasna_lights`. Obě fungují jako vrstva xmas: ostatní scéna jen do hloubky a renderují se
+  jen dlaždice s kašnou.
+- `render_chunk.sh` přidá vrstvy kašny samo, když má scéna čtverce model `kasna`, a `dzi.py` je bez zadaných variant
+  zabalí, když existují. Proto je obsluhují `postav.sh`, `postav_pohledy.sh` i `postav_ctverec.sh` bez dalšího skriptu.
+- `web/app.html`: `kasnaOn()` zapne vodu i nasvícení v letním čase, ručně zvolené léto ji má vždy a zima nikdy. Kašna se
+  nikdy neukáže s vánočním stromem. Noční vrstva `kasna_lights` se skládá stejně jako `lights`.
+- Ověřeno: vrstva s vodou přes vypuštěnou kašnu dává pixelově stejný obraz jako dřívější dlaždice. Mimo kašnu se základní
+  dlaždice nezměnily.
+
 ## Nástroje
 
 - `nastroje/dom_info.py` – podklady k dominantě (půdorys, laser, ortofoto, výřez renderu).

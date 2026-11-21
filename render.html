@@ -13,10 +13,14 @@ const MPP = parseFloat(PARAMS.mpp || '0.2');
 const TILE = parseInt(PARAMS.tile || '1024');
 const SEASON = PARAMS.season || 'autumn';
 const SEASON_ID = { spring: 0, summer: 1, autumn: 2, winter: 3 }[SEASON];
-const LIGHTS = PARAMS.mode === 'lights';
+const LIGHTS = PARAMS.mode === 'lights' || PARAMS.mode === 'kasna_lights';
 // samostatná průhledná vrstva 'xmas' = vánoční výzdoba (assets/vanoce.json), prohlížeč ji zapíná podle data.
 // Ostatní scéna se v ní kreslí jen do hloubky (zakrývá), barvu nezapisuje.
 const XMAS = PARAMS.mode === 'xmas';
+// vrstvy 'kasna' (den) a 'kasna_lights' (noc): voda, chrliče a nasvícení kašny (model kasna), stejně průhledné jako xmas.
+// Prohlížeč je zapíná jen v letním čase (mimo něj je kašna vypuštěná, aby nezamrzla, a nesvítí); v základních dlaždicích je vždy prázdná.
+const KASNA = PARAMS.mode === 'kasna' || PARAMS.mode === 'kasna_lights';
+const KASNY = [];                                    // [x, y, g] kašen pro výběr dlaždic vrstvy kasna
 const PAD = 4;
 const DIR = PARAMS.dir || 'build';
 const ALPHA = PARAMS.alpha === '1';            // průhledné pozadí (čtverce se skládají přes sebe)
@@ -514,6 +518,7 @@ function pamModely(W, R, X) {
 
 {
   const W = newBuf(), R = newBuf(), X = newBuf();
+  const KV = newBuf();                                 // voda a světlo kašny: jen ve vrstvách mode=kasna / kasna_lights
   const deg = THREE.MathUtils.degToRad;
   pamModely(W, R, X);
   for (const b of scene.buildings) {
@@ -735,11 +740,11 @@ function pamModely(W, R, X) {
   };
   const GOLDC = [0.85, 0.72, 0.30];
   // vlastní modely samostatných objektů dominant ('model' ve spec), natočené k bodu 'face' (b.ma); rozměry podle fotek
-  const figure = (f, x, y, z, h, c, a = 0, aw = [0, 1, 1, 0]) => {      // socha: roucho (komolý kužel), ramena, hlava
+  const figure = (f, x, y, z, h, c, a = 0, aw = [0, 1, 1, 0], B = X) => {      // socha: roucho (komolý kužel), ramena, hlava
     const g = (s_, u_, zz) => f(x + s_, y + u_, zz);
-    ring(X, g, h * 0.17, h * 0.12, z, z + h * 0.62, 8, c, aw, a);
-    ring(X, g, h * 0.12, h * 0.09, z + h * 0.62, z + h * 0.82, 8, c, aw, a);
-    ring(X, g, h * 0.07, h * 0.065, z + h * 0.84, z + h, 8, c.map((q) => q * 1.04), aw, a);
+    ring(B, g, h * 0.17, h * 0.12, z, z + h * 0.62, 8, c, aw, a);
+    ring(B, g, h * 0.12, h * 0.09, z + h * 0.62, z + h * 0.82, 8, c, aw, a);
+    ring(B, g, h * 0.07, h * 0.065, z + h * 0.84, z + h, 8, c.map((q) => q * 1.04), aw, a);
   };
   function model(b) {
     const f = frameAt(b.p[0][0] + 0.1, b.p[0][1] + 0.1, 0, b.ma || 0), g0 = b.g, c = C255(b.wc), aw = [0, 1, 1, 0];
@@ -761,28 +766,33 @@ function pamModely(W, R, X) {
         pushBox(X, f, -0.08, 0.08, Math.cos(a) * 0.48 - 0.08, Math.cos(a) * 0.48 + 0.08, hz + Math.sin(a) * 0.48 - 0.08, hz + Math.sin(a) * 0.48 + 0.08, GOLDC, [0.3, 1, 0, 0]);
       }
     } else if (b.mdl === 'kasna') {        // kašna Čtvero ročních dob: šestiboká nádrž s obrubou, šestiboký podstavec se 6 chrliči, 4 sedící postavy s mísou
-      const SL = [0.79, 0.71, 0.56], CP = [0.70, 0.65, 0.56], IN = [0.80, 0.79, 0.76], WAT = [0.55, 0.76, 0.78], SC = [0.70, 0.66, 0.58], r = 3.8;
-      const wl = [0.75, 1, 1, 1], sl = [0.6, 1, 1, 0.5];      // voda v noci tyrkysová, v zimě sníh (vypuštěná); podstavec a sousoší v noci nasvícené
+      // v základních dlaždicích vypuštěná (dno, v zimě se sněhem) a bez nasvícení; voda a chrliče jsou ve vrstvě mode=kasna,
+      // nasvícená voda, podstavec a sousoší ve vrstvě mode=kasna_lights (prohlížeč je ukazuje jen v letním čase)
+      const SL = [0.79, 0.71, 0.56], CP = [0.70, 0.65, 0.56], IN = [0.80, 0.79, 0.76], WAT = [0.55, 0.76, 0.78], SC = [0.70, 0.66, 0.58], DNO = [0.62, 0.61, 0.58], r = 3.8;
+      const on = KASNA && LIGHTS, PB = on ? KV : X;            // nasvícené části jen ve vrstvě kasna_lights
+      const wl = [0.75, 1, 1, 1], sl = [on ? 0.6 : 0, 1, 1, 0.5];
+      KASNY.push([b.p[0][0] + 0.1, b.p[0][1] + 0.1, g0]);
       ring(X, f, r, r, g0 - 0.3, g0 + 0.62, 6, SL, aw);                                   // vnější stěna
       ring(X, f, r + 0.06, r + 0.06, g0 + 0.62, g0 + 0.8, 6, CP, aw);                     // čelo obruby
       for (let i = 0; i < 6; i++) {                                                       // vrch obruby 0,46 m
         const a0 = i / 3 * Math.PI, a1 = (i + 1) / 3 * Math.PI, P = (q, a) => f(Math.cos(a) * q, Math.sin(a) * q, g0 + 0.8);
         pushQuad(X, P(r - 0.4, a0), P(r + 0.06, a0), P(r + 0.06, a1), P(r - 0.4, a1), CP, aw);
       }
-      ring(X, f, r - 0.4, r - 0.4, g0 + 0.5, g0 + 0.8, 6, IN, [0.55, 1, 0, 1]);            // vnitřní stěna nad hladinou (světlý nátěr)
-      ring(X, f, r - 0.4, 0.0, g0 + 0.5, g0 + 0.5, 6, WAT, wl);                           // hladina 0,3 m pod obrubou
-      ring(X, f, 0.7, 0.7, g0 + 0.3, g0 + 1.12, 6, SL, sl);                               // šestiboký dřík (1,21 m mezi stěnami)
-      ring(X, f, 0.82, 0.82, g0 + 1.12, g0 + 1.4, 6, SL, sl);                             // hlavice s chrliči
-      ring(X, f, 0.82, 0, g0 + 1.4, g0 + 1.4, 6, SL, sl);
-      ring(X, f, 0.6, 0.52, g0 + 1.4, g0 + 1.57, 8, SC, sl);                              // skalnatý podstavec sousoší
-      for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2; figure(f, Math.cos(a) * 0.32, Math.sin(a) * 0.32, g0 + 1.57, 1.15, SC, 0, sl); }
-      ring(X, f, 0.2, 0.2, g0 + 1.57, g0 + 2.72, 8, SC, sl);
-      ring(X, f, 0.2, 0.38, g0 + 2.72, g0 + 3.0, 10, SC, sl);                             // mísa 0,75 m
-      if (SEASON !== 'winter') for (let k = 0; k < 6; k++) {                              // 6 chrličů ze středů stěn hlavice obloukem do nádrže
+      ring(PB, f, r - 0.4, r - 0.4, g0 + 0.1, g0 + 0.8, 6, IN, [on ? 0.55 : 0, 1, 0, 1]);   // vnitřní stěna až ke dnu (světlý nátěr)
+      ring(X, f, r - 0.4, 0.0, g0 + 0.1, g0 + 0.1, 6, DNO, [0, 1, 1, 0]);                // dno vypuštěné nádrže
+      if (KASNA) ring(KV, f, r - 0.4, 0.0, g0 + 0.5, g0 + 0.5, 6, WAT, wl);               // hladina 0,3 m pod obrubou
+      ring(PB, f, 0.7, 0.7, g0 + 0.1, g0 + 1.12, 6, SL, sl);                              // šestiboký dřík (1,21 m mezi stěnami)
+      ring(PB, f, 0.82, 0.82, g0 + 1.12, g0 + 1.4, 6, SL, sl);                            // hlavice s chrliči
+      ring(PB, f, 0.82, 0, g0 + 1.4, g0 + 1.4, 6, SL, sl);
+      ring(PB, f, 0.6, 0.52, g0 + 1.4, g0 + 1.57, 8, SC, sl);                             // skalnatý podstavec sousoší
+      for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2; figure(f, Math.cos(a) * 0.32, Math.sin(a) * 0.32, g0 + 1.57, 1.15, SC, 0, sl, PB); }
+      ring(PB, f, 0.2, 0.2, g0 + 1.57, g0 + 2.72, 8, SC, sl);
+      ring(PB, f, 0.2, 0.38, g0 + 2.72, g0 + 3.0, 10, SC, sl);                            // mísa 0,75 m
+      if (KASNA && SEASON !== 'winter') for (let k = 0; k < 6; k++) {                     // 6 chrličů ze středů stěn hlavice obloukem do nádrže
         const sd = Math.PI / 6 + k * Math.PI / 3;
         for (let i = 0; i <= 12; i++) {
           const t = i / 12, d = 0.78 + 1.35 * t, z = g0 + 1.25 + 2.58 * t - 3.33 * t * t, x = Math.cos(sd) * d, y = Math.sin(sd) * d;
-          pushBox(X, f, x - 0.1, x + 0.1, y - 0.1, y + 0.1, z - 0.1, z + 0.1, [0.86, 0.93, 0.96], [0.7, 1, 0, 0.7]);
+          pushBox(KV, f, x - 0.1, x + 0.1, y - 0.1, y + 0.1, z - 0.1, z + 0.1, [0.86, 0.93, 0.96], [0.7, 1, 0, 0.7]);
         }
       }
     } else if (b.mdl === 'brana') {        // vstupní portál hřbitova: oblouk, 2 páry sloupů, kladí, atika s andělem, rohové skupiny s erby, křídla s balustrádou a sochami
@@ -1064,6 +1074,7 @@ function pamModely(W, R, X) {
   world.add(new THREE.Mesh(geom(W), wallMat));
   world.add(new THREE.Mesh(geom(R), roofMat));
   world.add(new THREE.Mesh(geom(X), solidMat));
+  if (KV.p.length) { const m = new THREE.Mesh(geom(KV), ovMat); m.userData.ov = true; world.add(m); }
 }
 
 // ---------- mobiliář, auta, ploty ----------
@@ -1679,9 +1690,9 @@ const post = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMater
 const postScene = new THREE.Scene(); postScene.add(post);
 const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 
-// vrstva xmas: všechno ostatní jen do hloubky; renderují se jen dlaždice, kde výzdoba něco má
+// vrstvy xmas a kasna: všechno ostatní jen do hloubky; renderují se jen dlaždice, kde výzdoba (kašna) něco má
 let NEED = null;
-if (XMAS) {
+if (XMAS || KASNA) {
   world.traverse((o) => { if (o.material && !o.userData.ov) for (const m of [].concat(o.material)) m.colorWrite = false; });
   NEED = new Set();
   const mark = (x, y, h, r) => {
@@ -1691,11 +1702,14 @@ if (XMAS) {
       for (const ox of [-8, 8]) for (const oy of [-8, 8]) NEED.add(`${Math.floor((px + ox) / TILE)}_${Math.floor((py + oy) / TILE)}`);
     }
   };
-  for (const [x, y, g] of scene.xmas || []) mark(x, y, g + 16, 5);
-  for (const [x, y, z0, z1, a, L, W] of scene.rinks || []) mark(x, y, z1 + 2, Math.max(L, W) / 2 + 1);
-  for (const [x, y, g] of scene.stalls || []) mark(x, y, g + 4, 3);
+  if (XMAS) {
+    for (const [x, y, g] of scene.xmas || []) mark(x, y, g + 16, 5);
+    for (const [x, y, z0, z1, a, L, W] of scene.rinks || []) mark(x, y, z1 + 2, Math.max(L, W) / 2 + 1);
+    for (const [x, y, g] of scene.stalls || []) mark(x, y, g + 4, 3);
+  }
+  if (KASNA) for (const [x, y, g] of KASNY) mark(x, y, g + 4, 5);
 }
-window.INFO = { width: IW, height: IH, tile: TILE, cols: Math.ceil(IW / TILE), rows: Math.ceil(IH / TILE), x0: GX0, y1: GY1, mpp: MPP, chunk: scene.chunk || [0, 0], season: SEASON, mode: XMAS ? 'xmas' : LIGHTS ? 'lights' : 'day', need: NEED ? [...NEED] : null };
+window.INFO = { width: IW, height: IH, tile: TILE, cols: Math.ceil(IW / TILE), rows: Math.ceil(IH / TILE), x0: GX0, y1: GY1, mpp: MPP, chunk: scene.chunk || [0, 0], season: SEASON, mode: XMAS ? 'xmas' : KASNA ? PARAMS.mode : LIGHTS ? 'lights' : 'day', need: NEED ? [...NEED] : null };
 const out = document.createElement('canvas'); out.width = TILE; out.height = TILE;
 const octx = out.getContext('2d');
 window.renderTile = (i, j) => {

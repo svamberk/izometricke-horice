@@ -27,7 +27,7 @@ def build(variant, chunk=None):
     for j in range(info['rows']):
         for i in range(info['cols']):
             f = f'{src}/{i}_{j}.png'
-            if not os.path.exists(f) and variant.startswith('xmas'): continue     # vrstva xmas: prázdné dlaždice se nerenderují
+            if not os.path.exists(f) and variant.startswith(('xmas', 'kasna')): continue     # vrstvy xmas a kasna: prázdné dlaždice se nerenderují
             t = Image.open(f)
             img.paste(t.convert('RGBA' if alpha else 'RGB'), (i * T, j * T))
     if alpha: return build_alpha(variant, chunk, img, info)
@@ -88,9 +88,9 @@ def quant_alpha(rgba, colors, pal=None):
 
 
 def build_alpha(variant, chunk, img, info):
-    colors = 64 if variant == 'lights' else 160
+    colors = 64 if variant.endswith('lights') else 160
     sample = img.convert('RGB').resize((img.width // 3, img.height // 3), Image.Resampling.NEAREST)
-    pal = palette_with_water(sample, colors) if variant != 'lights' else sample.quantize(colors=colors - 1, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    pal = palette_with_water(sample, colors) if not variant.endswith('lights') else sample.quantize(colors=colors - 1, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
     name = f'c{chunk[0]}_{chunk[1]}' if chunk else None
     d0 = f'{OUT}/{name}/{variant}' if name else f'{OUT}/{variant}'
     shutil.rmtree(d0, ignore_errors=True)
@@ -127,6 +127,9 @@ if __name__ == '__main__':
     if args[:1] == ['--chunk']:
         chunk = tuple(int(v) for v in args[1].split(',')); args = args[2:]
     variants = args or ['autumn', 'winter', 'spring', 'summer', 'lights']
+    if not args:                                    # vrstvy kašny, když je render_chunk.sh vyrobil (scéna s modelem kasna)
+        variants += [v for v in ('kasna_spring', 'kasna_summer', 'kasna_autumn', 'kasna_lights')
+                     if os.path.exists(f'build/tiles_{v}{SFX}' if not chunk else f'build/c{chunk[0]}_{chunk[1]}/tiles_{v}{SFX}')]
     if chunk:
         name = f'c{chunk[0]}_{chunk[1]}'
         ch = out.setdefault('chunks', {}).setdefault(name, {'chunk': list(chunk), 'status': CHUNKS[chunk]})
