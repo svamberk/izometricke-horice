@@ -24,7 +24,7 @@ print(' '.join(f'{c[0]},{c[1]}' for c in sorted(plan)) if MESTO.get('vanoce') el
 PY
 )
 echo "čtverce s výzdobou: ${PLAN:-žádné}"
-POHLEDY=${*:-"0 $(for p in 1 2 3; do [ -d site/p$p ] && printf '%s ' $p; done)"}
+POHLEDY=${*:-"0 $(for p in 1 2 3; do [ -d site/p$p ] && printf '%s ' $p; done; true)"}
 for P in $POHLEDY; do
   export IZO_POHLED=$P
   SITE=site; S=""; [ "$P" = 0 ] || { SITE=site/p$P; S="_p$P"; }
