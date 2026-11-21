@@ -20,7 +20,7 @@ jiné město. Komunikuj česky, věcně, a před dlouhými kroky řekni, kolik b
 3. **Texty v `mesto.json`:** zkontroluj rod („Izometrický Liberec“, „Izometrická Chrastava“, „Izometrické Brno“),
    `podtitul` a `popis`. Když má město MHD s veřejnými jízdními řády GTFS, doplň `mhd.gtfs` (URL zipu), `mhd.zdroj`
    (název dopravce) a `mhd.zdroj_url`, a upozorni uživatele, ať si ověří podmínky dopravce. Vánoční strom:
-   `vanocni_strom: [lat, lon]` hlavního náměstí.
+   `vanocni_strom: [lat, lon]` hlavního náměstí (celá výzdoba: `assets/vanoce.json`, viz níže).
 4. **Stavba:** `./postav.sh` (spouštěj na pozadí, běží dlouho). Kroky, které už mají výsledek, přeskakuje.
 5. **Kontrola:** `python compose.py summer 8` udělá `build/nahled_summer.png`. Prohlédni si ho (švy mezi čtverci,
    prázdná místa, divné barvy) a pošli uživateli. Pak `npm run nahled` a mapa běží na http://localhost:8000.
@@ -63,6 +63,7 @@ Automaticky z dat vyjde celé město. Ručně je potřeba:
   Ukázka je v `priklady/mista.json`.
 - **Chyby v datech:** špatná výška → zkontroluj `build/dmp_kontrola.csv`; chybějící nebo nesmyslná budova → nejlepší
   je opravit ji v OpenStreetMap (a za pár týdnů se propíše do Overture), jinak pravidlo v `prep.py`.
+- **Vánoční výzdoba (volitelné):** `assets/vanoce.json` (ukázka v `priklady/vanoce.json`): `od`/`do` (měsíc-den), `stromy` [[lat, lon]], `kluziste` [{`lat`, `lon`, `d` délka m, `s` šířka m, `a` natočení delší strany ve ° od východu}], `stanky` [{`lat`, `lon` střed řady, `a` směr řady, `n` počet, `w` šířka stánku, `m` mezera}]. Strom, kluziště a stánky jsou 3D ve zvláštní průhledné vrstvě (`render.html` `mode=xmas`, varianty `xmas_winter` se sněhem a `xmas_autumn` bez), renderují se jen dlaždice, kde něco je. Prohlížeč vrstvu zapíná podle data, v menu jde vypnout, kreslí blikající světýlka, bruslaře a večer osvětlené stánky. Po změně `./vanoce.sh` (jen dotčené čtverce ve všech pohledech, pár minut; `postav.sh` a `postav_pohledy.sh` ho pouští samy). Bez souboru zůstává plochý strom z `vanocni_strom` v `mesto.json`.
 - **Les a pole:** maska lesa z ortofota (`nastroje/les.py`), pole ze ZABAGED (`nastroje/zabaged.py`, `nastroje/pole.py`).
   Když les nesedí, uprav prahy barev v `nastroje/les.py` a ověř na `build/orto_cele.jpg`.
 

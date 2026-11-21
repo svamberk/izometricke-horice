@@ -1,0 +1,13 @@
+{
+ "_pozn": "Vánoční výzdoba Hořic jako samostatná vrstva mapy (prohlížeč ji zapne podle data od/do, ukazuje se jen na podzim a v zimě). Strom na horní části náměstí Jiřího z Poděbrad pod kašnou směrem k prodejně Švamberk (podle uživatele a webkamery na radnici 20. 11. 2026; na ortofotu je v tom místě malý strom). Kluziště a stánky zatím ne – doplnit jen podle skutečnosti. Po změně: ./vanoce.sh",
+ "od": "11-28",
+ "do": "01-06",
+ "stromy": [
+  [
+   50.368854,
+   15.632665
+  ]
+ ],
+ "kluziste": [],
+ "stanky": []
+}

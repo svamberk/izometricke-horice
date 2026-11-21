@@ -105,6 +105,7 @@ Do mapy ani do repozitáře se nevkládají. Autor a licence každé fotky:
 - 14.jpg – Noe, CC0 – https://commons.wikimedia.org/wiki/File:Pran%C3%BD%C5%99_p%C5%99ed_radnic%C3%AD_v_Ho%C5%99ic%C3%ADch_(Q94444588)_01.jpg
 - 15.jpg – Noe, CC0 – https://commons.wikimedia.org/wiki/File:Pran%C3%BD%C5%99_p%C5%99ed_radnic%C3%AD_v_Ho%C5%99ic%C3%ADch_(Q94444588)_02.jpg
 - výlohy Potravin a pekárny Švamberk (čp. 153–154) – dvě fotky od majitele obchodu, předloha pro štít, výlohy a lodžie (nezveřejňují se)
+- `fotky/prodejna_uzivatel/01_prodejna_a_soused.jpg` – vlastní fotka majitele prodejny (duben 2022) celého domu čp. 153–154 a sousedního domu čp. 155 s podloubím, předloha pro balkony, červené horní patro, štíty obchodů a zelený dům (nezveřejňuje se)
 - (fotky ulic z docs/ZDROJE-FASAD.md: Hořice - náměstí Jiřího z Poděbrad 01–06, Kašna na náměstí Jiřího z Poděbrad v Hořicích – Petr1888, CC BY-SA 4.0)
 
 ## uzivatel_2026-11-13

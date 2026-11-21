@@ -175,6 +175,32 @@ barev nástrojem `fasada_barva.py`, výpočty ve scéně).
 - Záloha dlaždic čtverce 0,0 před modely: `build/zaloha_pred_pamatkami_20261118/`.
 - Schválené (24): `kostel-narozeni-panny-marie`, `sporitelna`, `radnice`, `zemedelska-akademie-a-gymnazium`, `synagoga`, `zamek-horice-s-tvrzi`, `goldschmidtova-vila`, `mestske-muzeum`, `ohradni-zed-horicke-socharske-sk`, `kostel-svateho-gotharda`, `sousosi-mistra-jana-husa`, `socha-jana-zizky`, `socha-svateho-vaclava`, `socha-svateho-gottharda`, `socha-karla-havlicka-borovskeho`, `matka-s-ditetem`, `muz-prace`, `probuzeni`, `sousosi-abela`, `kristus-v-zahrade-getsemanske`, `socha-panny-marie-s-jeziskem`, `socha-svateho-jana-nepomuckeho-u`, `bozi-muka-na-hankove-namesti`, `kostel-svate-mari-magdaleny`.
 
+## Vánoční výzdoba jako samostatná vrstva (převzato z upstreamu, 20. 11. 2026)
+
+- Z upstreamu `bd89a48` a `103be48` (cherry-pick na větvi `vanoce`, konflikty ručně): `assets/vanoce.json` (od/do, stromy,
+  kluziště, stánky), `geo.py` ho načte, `prep.py` dá do scény `xmas`, `rinks`, `stalls`, `render.html` `mode=xmas` kreslí
+  výzdobu do průhledné vrstvy (ostatní jen do hloubky, jen dlaždice s výzdobou), `render.mjs` `info.need`, `dzi.py` přeskočí
+  prázdné dlaždice, `build_html.py` a `web/app.html` (přepínač ve Vrstvách, zapnutí podle data jen na podzim a v zimě,
+  blikající světýlka, bruslaři, večer osvětlené stánky). Bez `assets/vanoce.json` se nic nemění.
+- Úpravy pro tento fork: `render_chunk.sh` s příponou pohledu, `vanoce.sh` renderuje vrstvu ve všech pohledech (výchozí +
+  postavené `site/p1..p3`, nebo vybrané `./vanoce.sh 0 2`), `postav.sh` a `postav_pohledy.sh` ho volají; světýlka stromu
+  v prohlížeči jsou na straně ke kameře i v otočených pohledech (`225 − 90 · VIEW`). Plochý strom z `vanocni_strom` se kreslí
+  jen bez `vanoce.json`. Stáda a hřiště z upstreamu převzaté nejsou (u nás nejsou).
+- `overlay.py`: `vanocni_strom` může být i seznam stromů (z `vanoce.json`), bod plochého stromu se vezme z prvního
+  (dřív pád `IndexError`).
+- Ověřeno: základní dlaždice nový renderer kreslí pixelově stejně jako dřív (léto i zima), scéna se liší jen novými klíči.
+- Hořice: strom na horní části náměstí pod kašnou směrem k prodejně Švamberk (poloha podle uživatele, webkamery na radnici
+  a ortofota), termín 28. 11.–6. 1. Kluziště a stánky ne.
+
+## Prodejna Švamberk a sousední dům podle fotky majitele (20. 11. 2026)
+
+- `assets/dominanty.json`: čp. 153 a 154 jako jeden funkcionalistický blok – výška hlavní hmoty 11 m, průběžné betonové balkony
+  (2. a 3. patro) a zábradlí terasy, cihlově červené horní patro (`nastavba` s odsazením 0, aby bylo souvislé přes oba domy,
+  vršek 14 m podle laseru), šedobéžová omítka, k štítu ESO u čp. 153 bílý štít drogerie a černý štít módy.
+- Nový záznam `Dům čp. 155 (podloubí)`: zelený přední dům (zóna) se sedlovou břidlicovou střechou souběžnou s náměstím
+  (okap 9,8 m, hřeben ~15,2 m), podloubí jako tmavé otvory pod krémovou římsou (štít s `panels`), zadní křídlo podle dat.
+- Záloha dlaždic čtverce 0,0 (všechny pohledy) před změnou: `build/zaloha_pred_prodejnou_20261120/`.
+
 ## Nástroje
 
 - `nastroje/dom_info.py` – podklady k dominantě (půdorys, laser, ortofoto, výřez renderu).

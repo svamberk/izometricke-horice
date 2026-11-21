@@ -45,7 +45,7 @@ const info = await page.evaluate(() => window.INFO);
 console.log('scéna připravena za', (Date.now() - t0) / 1000, 's', info);
 fs.writeFileSync(path.join(outDir, 'info.json'), JSON.stringify(info));
 const only = args.only ? args.only.split(',').map(Number) : null;
-const list = args.tiles ? new Set(args.tiles.split(';')) : null;
+const list = args.tiles ? new Set(args.tiles.split(';')) : info.need ? new Set(info.need) : null;   // vrstva xmas: jen dlaždice s obsahem
 for (let j = 0; j < info.rows; j++) for (let i = 0; i < info.cols; i++) {
   if (only && (only[0] !== i || only[1] !== j)) continue;
   if (list && !list.has(`${i}_${j}`)) continue;

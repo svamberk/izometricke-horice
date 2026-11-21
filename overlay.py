@@ -214,8 +214,10 @@ cam = {'x0': info['x0'], 'y1': info['y1'], 'mpp': info['mpp'], 'X': list(map(flo
        'half': HALF, 'grounds': grounds, 'sun': list(SUN), 'pohled': POHLED}
 # vánoční strom na náměstí (zima): mesto.json vanocni_strom = [lat, lon]
 nam = None
-if MESTO.get('vanocni_strom'):
-    _x, _y = to_local(MESTO['vanocni_strom'][1], MESTO['vanocni_strom'][0]); OFF = (0.0, 0.0)
+_vs = MESTO.get('vanocni_strom')
+if _vs and isinstance(_vs[0], list): _vs = _vs[0]        # assets/vanoce.json: seznam stromů (plochý strom kreslí prohlížeč jen bez něj)
+if _vs:
+    _x, _y = to_local(_vs[1], _vs[0]); OFF = (0.0, 0.0)
     nam = list(px(float(_x), float(_y), gz(_x, _y))[:2])
 cam.update({'lon0': LON0, 'lat0': LAT0, 'kx': KX, 'ky': KY})
 needs = []

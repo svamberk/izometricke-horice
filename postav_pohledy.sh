@@ -19,6 +19,7 @@ for P in ${*:-1 2 3}; do
   for c in $CH; do [ "$c" = "0,0" ] || python dzi.py --chunk $c; done
   python preview.py
   python overlay.py
+  ./vanoce.sh $P > /dev/null                                    # vánoční výzdoba pohledu (jen s assets/vanoce.json)
   echo "pohled $P hotový"
 done
 unset IZO_POHLED

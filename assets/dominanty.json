@@ -1095,12 +1095,12 @@
   "name": "Dům čp. 153 (drogerie Teta, vchod do Potravin Švamberk)",
   "lat": 50.3684177,
   "lon": 15.6318085,
-  "text": "Podle fotek výloh od majitele obchodu (nezveřejněné) a dat (půdorys, výška, ortofoto ČÚZK): šedobéžový dům s lodžiemi nad obchody; v severní části vchod do potravin s oranžovými rámy a začátek štítu ESO market „POTRAVINY ŠVAMBERK“ (červený pás s bílými písmeny, modrý pruh).",
+  "text": "Podle fotek výloh od majitele obchodu (nezveřejněné) a dat (půdorys, výška, ortofoto ČÚZK): šedobéžový dům s lodžiemi nad obchody; v severní části vchod do potravin s oranžovými rámy a začátek štítu ESO market „POTRAVINY ŠVAMBERK“ (červený pás s bílými písmeny, modrý pruh). Celý dům podle fotky majitele prodejny (2022, nezveřejněná): funkcionalistický blok s průběžnými betonovými balkony ve 2. a 3. patře, nad nimi zábradlí terasy a cihlově červené horní patro s bílými okny (laser: vršek 14,4 m).",
   "spec": {
    "wc": [
-    199,
-    190,
-    176
+    168,
+    158,
+    142
    ],
    "rc": [
     109,
@@ -1117,27 +1117,39 @@
    ],
    "balconies": [
     {
-     "side": -10.92,
-     "w": 9.45,
-     "z": 4.25,
-     "d": 0.45,
+     "side": 0.0,
+     "w": 31.3,
+     "z": 3.9,
+     "d": 1.2,
      "rail": "solid",
      "col": [
-      199,
-      190,
-      176
+      176,
+      167,
+      152
      ]
     },
     {
-     "side": -10.92,
-     "w": 9.45,
-     "z": 7.1,
-     "d": 0.45,
+     "side": 0.0,
+     "w": 31.3,
+     "z": 6.85,
+     "d": 1.2,
      "rail": "solid",
      "col": [
-      199,
-      190,
-      176
+      176,
+      167,
+      152
+     ]
+    },
+    {
+     "side": 0.0,
+     "w": 31.3,
+     "z": 11.0,
+     "d": 1.2,
+     "rail": "solid",
+     "col": [
+      176,
+      167,
+      152
      ]
     }
    ],
@@ -1223,20 +1235,59 @@
       35
      ],
      "pz": 2.3
+    },
+    {
+     "side": -0.7,
+     "w": 11.0,
+     "z": 2.85,
+     "h": 1.15,
+     "d": 0.3,
+     "col": [
+      246,
+      244,
+      240
+     ]
+    },
+    {
+     "side": 7.55,
+     "w": 5.5,
+     "z": 2.85,
+     "h": 1.15,
+     "d": 0.3,
+     "col": [
+      32,
+      32,
+      34
+     ]
     }
-   ]
+   ],
+   "h": 11.0,
+   "nastavba": {
+    "inset": 0.0,
+    "h": 3.0,
+    "wc": [
+     172,
+     96,
+     78
+    ],
+    "rc": [
+     110,
+     112,
+     115
+    ]
+   }
   }
  },
  {
   "name": "Potraviny a pekárna Švamberk (čp. 154)",
   "lat": 50.3685939,
   "lon": 15.6319643,
-  "text": "Podle fotek výloh od majitele obchodu (nezveřejněné) a dat (půdorys, výška, ortofoto ČÚZK): výlohy s oranžovými rámy a polepy (zelenina, mléčné výrobky, pečivo, černý panel „MY PEČEME!“, chléb), nad nimi štít ESO market „ŠVAMBERK – PEKÁRNA – ŠVAMBERK“ a lodžie s květinami.",
+  "text": "Podle fotek výloh od majitele obchodu (nezveřejněné) a dat (půdorys, výška, ortofoto ČÚZK): výlohy s oranžovými rámy a polepy (zelenina, mléčné výrobky, pečivo, černý panel „MY PEČEME!“, chléb), nad nimi štít ESO market „ŠVAMBERK – PEKÁRNA – ŠVAMBERK“ a lodžie s květinami. Celý dům podle fotky majitele prodejny (2022, nezveřejněná): funkcionalistický blok s průběžnými betonovými balkony ve 2. a 3. patře, nad nimi zábradlí terasy a cihlově červené horní patro s bílými okny (laser: vršek 14,4 m).",
   "spec": {
    "wc": [
-    199,
-    190,
-    176
+    168,
+    158,
+    142
    ],
    "rc": [
     113,
@@ -1255,25 +1306,37 @@
     {
      "side": 1.18,
      "w": 12.55,
-     "z": 4.25,
-     "d": 0.45,
+     "z": 3.9,
+     "d": 1.2,
      "rail": "solid",
      "col": [
-      199,
-      190,
-      176
+      176,
+      167,
+      152
      ]
     },
     {
      "side": 1.18,
      "w": 12.55,
-     "z": 7.1,
-     "d": 0.45,
+     "z": 6.85,
+     "d": 1.2,
      "rail": "solid",
      "col": [
-      199,
-      190,
-      176
+      176,
+      167,
+      152
+     ]
+    },
+    {
+     "side": 1.18,
+     "w": 12.55,
+     "z": 11.0,
+     "d": 1.2,
+     "rail": "solid",
+     "col": [
+      176,
+      167,
+      152
      ]
     }
    ],
@@ -1351,6 +1414,197 @@
       35
      ],
      "pz": 2.3
+    }
+   ],
+   "h": 11.0,
+   "nastavba": {
+    "inset": 0.0,
+    "h": 3.0,
+    "wc": [
+     172,
+     96,
+     78
+    ],
+    "rc": [
+     110,
+     112,
+     115
+    ]
+   }
+  }
+ },
+ {
+  "name": "Dům čp. 155 (podloubí)",
+  "lat": 50.3686898,
+  "lon": 15.6321314,
+  "text": "Podle fotky majitele prodejny v sousedním domě (2022, nezveřejněná), laseru a ortofota ČÚZK: zelený dům s podloubím do náměstí, krémové oblouky a římsy, bílá okna, břidlicová sedlová střecha s hřebenem souběžně s náměstím (laser: okap ~10 m, hřeben 15,3 m); zadní křídlo do dvora podle dat.",
+  "spec": {
+   "wc": [
+    226,
+    220,
+    204
+   ],
+   "rc": [
+    104,
+    108,
+    116
+   ],
+   "face": [
+    50.3685,
+    15.6325
+   ],
+   "fh": 3.2,
+   "zones": [
+    {
+     "poly": [
+      [
+       50.3687343,
+       15.6322387
+      ],
+      [
+       50.3686123,
+       15.6321035
+      ],
+      [
+       50.3686831,
+       15.6319476
+      ],
+      [
+       50.3688052,
+       15.6320828
+      ]
+     ],
+     "h": 9.8,
+     "r": "gabled",
+     "rh": 5.4,
+     "wc": [
+      143,
+      196,
+      160
+     ],
+     "rc": [
+      104,
+      108,
+      116
+     ]
+    }
+   ],
+   "signs": [
+    {
+     "side": 0.0,
+     "w": 16.6,
+     "z": 3.45,
+     "h": 0.4,
+     "d": 0.2,
+     "col": [
+      232,
+      224,
+      200
+     ],
+     "panels": [
+      [
+       [
+        143,
+        196,
+        160
+       ],
+       0.6
+      ],
+      [
+       [
+        66,
+        68,
+        66
+       ],
+       2.4
+      ],
+      [
+       [
+        143,
+        196,
+        160
+       ],
+       0.75
+      ],
+      [
+       [
+        66,
+        68,
+        66
+       ],
+       2.4
+      ],
+      [
+       [
+        143,
+        196,
+        160
+       ],
+       0.75
+      ],
+      [
+       [
+        66,
+        68,
+        66
+       ],
+       2.4
+      ],
+      [
+       [
+        143,
+        196,
+        160
+       ],
+       0.75
+      ],
+      [
+       [
+        66,
+        68,
+        66
+       ],
+       2.4
+      ],
+      [
+       [
+        143,
+        196,
+        160
+       ],
+       0.75
+      ],
+      [
+       [
+        66,
+        68,
+        66
+       ],
+       2.4
+      ],
+      [
+       [
+        143,
+        196,
+        160
+       ],
+       0.75
+      ],
+      [
+       [
+        143,
+        196,
+        160
+       ],
+       0.25
+      ]
+     ],
+     "frame": [
+      232,
+      224,
+      200
+     ],
+     "pz": 3.3
     }
    ]
   }
