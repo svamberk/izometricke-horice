@@ -191,6 +191,9 @@ barev nástrojem `fasada_barva.py`, výpočty ve scéně).
 - Ověřeno: základní dlaždice nový renderer kreslí pixelově stejně jako dřív (léto i zima), scéna se liší jen novými klíči.
 - Hořice: strom na horní části náměstí pod kašnou směrem k prodejně Švamberk (poloha podle uživatele, webkamery na radnici
   a ortofota), termín 28. 11.–6. 1. Kluziště a stánky ne.
+- Noc (22. 11. 2026): `nastroje/xmas_noc.py` dělá z vrstvy ztmavenou noční verzi (`xmas_winter_noc`, `xmas_autumn_noc`), prohlížeč ji
+  kreslí nad světla lamp, aby záře ze země neprosvítala přes strom. Blikající světýlka se kreslí jen tam, kde je strom vidět
+  (`hideCoveredLights` podle průhlednosti vrstvy), takže nejdou přes budovy před ním.
 
 ## Prodejna Švamberk a sousední dům podle fotky majitele (20. 11. 2026)
 

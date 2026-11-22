@@ -35,6 +35,7 @@ for P in $POHLEDY; do
     D=$( [ "$c" = "0,0" ] && echo build || echo build/c$(echo $c | tr ',' '_') )
     OK=""; for x in xmas_winter xmas_autumn; do ls $D/tiles_$x$S/*.png > /dev/null 2>&1 && OK="$OK $x"; done      # bez dlaždic (nic ve čtverci) = bez vrstvy
     [ -z "$OK" ] && continue
+    for x in $OK; do python nastroje/xmas_noc.py $D/tiles_$x$S $D/tiles_${x}_noc$S; OK="$OK ${x}_noc"; done   # noční verze nad světla lamp
     if [ "$c" = "0,0" ]; then python dzi.py $OK; else python dzi.py --chunk $c $OK; fi
     KEEP="$KEEP $c"
   done
@@ -44,7 +45,7 @@ import json, sys
 path, keep = sys.argv[1], set(sys.argv[2:])
 t = json.load(open(path))
 def clean(d, key):
-    for v in ('xmas_winter', 'xmas_autumn'):
+    for v in ('xmas_winter', 'xmas_autumn', 'xmas_winter_noc', 'xmas_autumn_noc'):
         if v in d and key not in keep: del d[v]; print('odstraněno', path, key, v)
 clean(t, '0,0')
 for ch in t.get('chunks', {}).values(): clean(ch, f"{ch['chunk'][0]},{ch['chunk'][1]}")

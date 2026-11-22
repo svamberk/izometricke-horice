@@ -473,8 +473,9 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
     for (const l of LAYERS) {
       if (l.base && l.base !== l.day && viewer.world.getIndexOfItem(l.base) >= 0) viewer.world.setItemIndex(l.base, k++);
       if (l.day) viewer.world.setItemIndex(l.day, k++);
-      for (const e of Object.values(l.extra || {})) if (e.it && viewer.world.getIndexOfItem(e.it) >= 0) viewer.world.setItemIndex(e.it, k++);   // výzdoba hned nad svým čtvercem
+      for (const [n, e] of Object.entries(l.extra || {})) if (n !== 'xmasNoc' && e.it && viewer.world.getIndexOfItem(e.it) >= 0) viewer.world.setItemIndex(e.it, k++);   // výzdoba hned nad svým čtvercem
     }
+    for (const l of LAYERS) { const e = l.extra && l.extra.xmasNoc; if (e && e.it && viewer.world.getIndexOfItem(e.it) >= 0) viewer.world.setItemIndex(e.it, viewer.world.getItemCount() - 1); }   // noční výzdoba nad světly lamp
   };
   // ---------- přídavná vrstva čtverců: vánoční výzdoba (assets/vanoce.json), zapnutá podle data od/do ----------
   // varianta v zimě se sněhem, jinak bez (listopad bývá podzimní)
@@ -493,13 +494,14 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
   const lastSunday = (y, m) => { const d = new Date(y, m + 1, 0); return d.getDate() - d.getDay(); };
   const summerTime = (d = new Date()) => { const m = d.getMonth(), dd = d.getDate(), y = d.getFullYear(); return (m > 2 && m < 9) || (m === 2 && dd >= lastSunday(y, 2)) || (m === 9 && dd < lastSunday(y, 9)); };
   const kasnaOn = () => !xmasShow() && (state.season === 'summer' || (state.season !== 'winter' && summerTime()));
+  const extraOpacity = (l, k) => layerOpacity(l) * (k === 'xmasNoc' ? smooth(0.5, 0.95, state.night) : 1);   // noční verze výzdoby nabíhá se světly lamp
   function applyExtras() {
     if (!ready && !LAYERS.some((l) => l.day)) return;
     $('l-xmas').checked = xmasOn();
     $('l-xmas').closest('label').hidden = !VANOCE;
     const want = (l) => {
       const w = {};
-      if (xmasShow()) { const v = state.season === 'winter' ? 'xmas_winter' : 'xmas_autumn'; if (l.src(v)) w.xmas = v; }
+      if (xmasShow()) { const v = state.season === 'winter' ? 'xmas_winter' : 'xmas_autumn'; if (l.src(v)) w.xmas = v; if (l.src(v + '_noc')) w.xmasNoc = v + '_noc'; }
       if (kasnaOn() && l.src('kasna_' + state.season)) w.kasna = 'kasna_' + state.season;
       return w;
     };
@@ -509,7 +511,7 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
       for (const [k, e] of Object.entries(l.extra)) if (w[k] !== e.v) { if (e.it) viewer.world.removeItem(e.it); e.dead = true; delete l.extra[k]; }
       for (const [k, v] of Object.entries(w)) if (!l.extra[k]) {
         const e = l.extra[k] = { v };
-        viewer.addTiledImage({ tileSource: l.src(v), x: l.x, y: l.y, width: l.w, opacity: layerOpacity(l), success: (ev) => {
+        viewer.addTiledImage({ tileSource: l.src(v), x: l.x, y: l.y, width: l.w, opacity: extraOpacity(l, k), success: (ev) => {
           if (e.dead) { viewer.world.removeItem(ev.item); return; }
           e.it = ev.item; reorder();
         } });
@@ -613,6 +615,7 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
     if (warmItem) warmItem.setOpacity(warm * 0.32);
     if (darkItem) darkItem.setOpacity(smooth(0.35, 0.95, t) * 0.78);
     for (const l of LAYERS) if (l.light) l.light.setOpacity(shown(l.key) ? smooth(0.5, 0.95, t) : 0);
+    for (const l of LAYERS) if (l.extra && l.extra.xmasNoc && l.extra.xmasNoc.it) l.extra.xmasNoc.it.setOpacity(extraOpacity(l, 'xmasNoc'));
     for (const l of LAYERS) if (l.kasnaLight) l.kasnaLight.setOpacity(shown(l.key) && kasnaOn() ? smooth(0.5, 0.95, t) : 0);
     const d = smooth(0.35, 0.95, t);
     const mix = (a, b) => Math.round(a + (b - a) * d);
@@ -621,7 +624,7 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
   }
   function applyVisibility() {
     for (const l of LAYERS) if (l.day) l.day.setOpacity(layerOpacity(l));
-    for (const l of LAYERS) for (const e of Object.values(l.extra || {})) if (e.it) e.it.setOpacity(layerOpacity(l));
+    for (const l of LAYERS) for (const [k, e] of Object.entries(l.extra || {})) if (e.it) e.it.setOpacity(extraOpacity(l, k));
     for (const p of OV.places) if (p.el) p.el.hidden = !shown(p.k);
     for (const n of OV.neighbors || []) if (n.el) n.el.hidden = !shown(n.k);
     for (const n of OV.needs || []) if (n.el) n.el.hidden = !state.wip;
@@ -1457,6 +1460,31 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
     }
     return { c: toImg(x, y, g + 7), lights };
   });
+  // světýlka jen tam, kde je strom vidět: kde ho zakrývá budova, je vrstva výzdoby průhledná
+  async function hideCoveredLights(T) {
+    const tiles = {};
+    const tile = (url) => tiles[url] || (tiles[url] = new Promise((ok) => {
+      const im = new Image();
+      im.onload = () => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0); ok(g.getImageData(0, 0, c.width, c.height)); };
+      im.onerror = () => ok(null);                                 // prázdná dlaždice neexistuje
+      im.src = url;
+    }));
+    let loaded = false;
+    const seen = await Promise.all(T.lights.map(async ([lx, ly]) => {
+      for (const l of LAYERS) {
+        const s = l.src('xmas_winter') || l.src('xmas_autumn'); if (!s) continue;
+        const { Url, Format, TileSize, Size } = s.Image, ts = +TileSize, lv = Math.ceil(Math.log2(Math.max(+Size.Width, +Size.Height)));
+        const px = Math.round(lx - l.x * W), py = Math.round(ly - l.y * W);
+        if (px < 0 || py < 0 || px >= +Size.Width || py >= +Size.Height) continue;
+        const d = await tile(`${Url}${lv}/${Math.floor(px / ts)}_${Math.floor(py / ts)}.${Format}${VER}`);
+        if (!d) continue;
+        loaded = true;
+        if (d.data[((py % ts) * d.width + (px % ts)) * 4 + 3] > 128) return true;
+      }
+      return false;
+    }));
+    if (loaded) T.lights = T.lights.filter((_, i) => seen[i]);     // bez načtené vrstvy (výpadek sítě) zůstanou všechna
+  }
   // kluziště (mesto.json "kluziste": [{lat, lon, d: délka m, s: šířka m, a: natočení delší strany ve ° od východu}]): jen v zimě
   const rinks = ({{KLUZISTE}} || []).map((k, i) => {
     const cx = (k.lon - cam.lon0) * cam.kx, cy = (k.lat - cam.lat0) * cam.ky, a = (k.a || 0) * Math.PI / 180, L = k.d || 40, W = k.s || 20;
@@ -1670,6 +1698,7 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
     }
     // vánoční strom: blikající světýlka (strom je ve vrstvě výzdoby)
     if (xm && sx > 0.15) for (const T of xmasTrees) if (vis(T.c[0], T.c[1], 100)) {
+      if (!T.maskDone) { if (!T.masking) { T.masking = true; hideCoveredLights(T).catch(() => {}).finally(() => { T.maskDone = true; }); } continue; }
       const k = Math.max(1, Math.round(sx * 1.4)), on = night > 0.3 ? 1 : 0.55;
       ctx.globalAlpha = on;
       T.lights.forEach(([lx, ly], i) => {
