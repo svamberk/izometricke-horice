@@ -47,7 +47,7 @@ export default function (M, K) {
   };
   const ovalOkno = (F, u, h, rx = 0.34, ry = 0.24) => {           // volské oko ve vlysu
     const m = 10, o = 0.05, p = (r, a) => [u + Math.cos(a) * rx * r, -o, h + Math.sin(a) * ry * r];
-    const aw = [K.hash(F.x + u * 1.7, F.y + h) < 0.3 ? 0.55 : 0, 1, 0, 0];
+    const aw = K.zare(0.3, F.x + u * 1.7, F.y + h);
     for (let k = 0; k < m; k++) {
       const a0 = 2 * Math.PI * k / m, a1 = 2 * Math.PI * (k + 1) / m;
       K.tri('X', F, [u, -o, h], p(1, a0), p(1, a1), SKLO, aw);

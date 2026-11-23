@@ -227,6 +227,24 @@ barev nástrojem `fasada_barva.py`, výpočty ve scéně).
   přestavěného čtverce (`tiles/c0_1/summer`, `p1/tiles/summer`), `dzi.py` jim pak spočítá novou paletu.
 - `nastroje/zamkni_paletu.py` přepisuje celý soubor, proto se spouští jen s kompletním `build/`, který odpovídá zveřejněné mapě.
 
+## Noční okna podle hodin (23. 11. 2026)
+
+- Okna domácností: plná hladina (143 z 256, tedy asi 56 % oken) svítí do 22:20, pak 65 % z ní, od 23:20 35 %, od 0:45 12 %.
+  Ráno v 5:00 35 %, v 5:50 65 %, od 15:00 zase plná. Když je další den sobota, neděle nebo svátek: 23:00, 0:00, 1:30, ráno
+  6:30 a 7:30. V noci ze Štědrého dne 0:30, 1:30, 2:30, ze Silvestra 1:30, 2:30, 3:30.
+- Školy, školky a úřady svítí v pracovní dny 6–18 h, ZUŠ 6–20 h, o víkendech a svátcích ne. Svítí 70 % oken na zdech,
+  u vlastních modelů úměrně jejich `sv`. Seznam budov je `assets/svetla.json` (`lat`, `lon`, `trida` skola/ms/urad/zus/byt,
+  `nazev`), třída platí pro všechny díly budovy.
+- `render.html`: nové průchody `lampy` (lampy, štíty, hodiny) a `okna` (číslo budovy a pořadí okna). Spouští je
+  `./render_chunk.sh <čtverec> lampy okna`, ve výchozích variantách nejsou.
+- `nastroje/noc.py` z nich bez grafické karty složí vnořené hladiny `n100/n65/n35/n12_lights` a vrstvy `sk18_lights`,
+  `sk20_lights`. Prázdné dlaždice se neukládají (`plne` v `tiles.json`, společná `tiles/prazdna.webp`), `ver_noc` je
+  vlastní verze, takže se kvůli nočním vrstvám znovu nestahují denní dlaždice.
+- `web/app.html` přepíná hladinu podle času v Česku a starou vrstvu nechá, dokud se nová nenačte. Zkušební značka v adrese:
+  `#cas=YYYYMMDD-HHMM`. Mapa bez nočních hladin dál používá vrstvu `lights`.
+- Výpočetní stanice spouští vlastní postup a noční vrstvy z tohoto stavu sama nevyrobí. Než se z něj zabalí nový balíček,
+  musí umět průchody `lampy`, `okna` a `nastroje/noc.py`, jinak výsledek noční hladiny ztratí.
+
 ## Nástroje
 
 - `nastroje/dom_info.py` – podklady k dominantě (půdorys, laser, ortofoto, výřez renderu).

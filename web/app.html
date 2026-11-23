@@ -373,6 +373,7 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
     <li><b>Posun a přiblížení:</b> tažení myší nebo prstem, kolečko nebo dva prsty. Dvojklik přiblíží.</li>
     <li><b>Budova:</b> klikněte na ni a ukáže se název, adresa a odkaz na Mapy.cz.</li>
     <li><b>Roční období, denní doba a počasí</b> se přepínají v menu. Na mobilu jsou roční období a denní doba i ve spodní liště.</li>
+    <li><b>Svítící okna</b> se večer a v noci mění podle hodin. Je to jen ilustrace, neukazuje, kdo je skutečně doma.</li>
     <li><b>Hledání</b> zná ulice, adresy, budovy i zajímavá místa.</li>
     <li id="helpRot" hidden><b>Otočení mapy</b> ⟲ ⟳ po 90°: pohled od jihozápadu, severozápadu, severovýchodu nebo jihovýchodu. Střelka ukazuje sever, klepnutím na ni se vrátíte na výchozí pohled.</li>
     <li><b>Sdílet</b> <span class="ico-inline"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M8 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><path d="M8 10H5v11h14V10h-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></span> zkopíruje odkaz přesně na to, co právě vidíte, včetně ročního období a denní doby.</li>
@@ -418,6 +419,13 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
   const state = { season: seasonOf(new Date()), night: 0, weather: 'clear', sel: null, hover: null, wip: false };
   const SEASON_TOKEN = { jaro: 'spring', leto: 'summer', podzim: 'autumn', zima: 'winter' };
   for (const t of hashTokens) { if (SEASON_TOKEN[t]) state.season = SEASON_TOKEN[t]; if (t === 'noc') state.night = 1; if (t === 'soumrak') state.night = 0.42; if (t === 'vse') state.wip = true; }
+  // testovací značka #cas=20261125-2330: světla podle tohoto data a času v Česku, noční pohled
+  const CAS = (() => {
+    const m = location.hash.split('@')[0].match(/(?:^#|-)cas=(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d)(?=-|$)/); if (!m) return null;
+    const [Y, M, D, h, mi] = m.slice(1).map(Number), u = new Date(Date.UTC(Y, M - 1, D));
+    return u.getUTCMonth() === M - 1 && u.getUTCDate() === D && h < 24 && mi < 60 ? { d: Y * 1e4 + M * 100 + D, s: h * 3600 + mi * 60, den: new Date(Y, M - 1, D), tok: m[0].replace(/^[#-]/, '') } : null;
+  })();
+  if (CAS) { state.night = 1; if (!hashTokens.some((t) => SEASON_TOKEN[t])) state.season = seasonOf(CAS.den); }
   if (state.season === 'winter') state.weather = 'snow';
   const WIP = Object.values(TILES.chunks || {}).some((c) => c.status !== 'hotovo');
 
@@ -448,7 +456,15 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
   });
   // verze dlaždic v adrese: dlaždice se cachují na rok, nové nasazení změní verzi (tiles.json se ověřuje vždy)
   const VER = TILES.ver ? `?v=${TILES.ver}` : '';
-  viewer.world.addHandler('add-item', (e) => { if (e.item.source && e.item.source.tilesUrl !== undefined) e.item.source.queryParams = VER; });
+  const VER_NOC = TILES.ver_noc ? `?v=${TILES.ver_noc}` : VER;     // noční vrstvy mají vlastní verzi, denní dlaždice se kvůli nim znovu nestahují
+  // noční vrstvy: prázdné dlaždice na serveru nejsou, místo nich jeden sdílený průhledný soubor (seznam plných je v tiles.json)
+  const NOC_PLNE = new Map();
+  for (const z of [TILES, ...Object.values(TILES.chunks || {})]) for (const r of Object.values(z)) if (r && r.plne) NOC_PLNE.set(r.Image.Url, Object.fromEntries(Object.entries(r.plne).map(([u, a]) => [u, new Set(a.split(' '))])));
+  viewer.world.addHandler('add-item', (e) => {
+    const s = e.item.source; if (!s || s.tilesUrl === undefined) return;
+    const pl = NOC_PLNE.get(s.tilesUrl); s.queryParams = pl ? VER_NOC : VER;
+    if (pl) { const url = s.getTileUrl.bind(s); s.getTileUrl = (lv, x, y) => (pl[lv] && pl[lv].has(`${x}_${y}`) ? url(lv, x, y) : `${P}tiles/prazdna.webp${VER_NOC}`); }
+  });
   const solid = (r, g, b) => { const c = document.createElement('canvas'); c.width = c.height = 2; const x = c.getContext('2d'); x.fillStyle = `rgb(${r},${g},${b})`; x.fillRect(0, 0, 2, 2); return c.toDataURL(); };
   let warmItem = null, darkItem = null, ready = false;
   const add = (opts) => new Promise((res) => viewer.addTiledImage({ ...opts, success: (e) => res(e.item), error: () => res(null) }));
@@ -480,7 +496,7 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
   // ---------- přídavná vrstva čtverců: vánoční výzdoba (assets/vanoce.json), zapnutá podle data od/do ----------
   // varianta v zimě se sněhem, jinak bez (listopad bývá podzimní)
   const VANOCE = {{VANOCE}};
-  const inXmasDates = (d = new Date()) => {
+  const inXmasDates = (d = CAS ? CAS.den : new Date()) => {
     if (!VANOCE) return false;
     const md = (d.getMonth() + 1) * 100 + d.getDate(), p = (v) => { const [m, dd] = v.split('-').map(Number); return m * 100 + dd; };
     const a = p(VANOCE.od), b = p(VANOCE.do);
@@ -492,7 +508,7 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
   // kašna (vrstvy kasna_<období> a kasna_lights): voda a nasvícení jen v letním čase (od poslední neděle v březnu do poslední
   // neděle v říjnu), jinak je vypuštěná, aby nezamrzla, a nesvítí; s vánočním stromem nikdy. Ručně zvolené léto ji má, zima ne.
   const lastSunday = (y, m) => { const d = new Date(y, m + 1, 0); return d.getDate() - d.getDay(); };
-  const summerTime = (d = new Date()) => { const m = d.getMonth(), dd = d.getDate(), y = d.getFullYear(); return (m > 2 && m < 9) || (m === 2 && dd >= lastSunday(y, 2)) || (m === 9 && dd < lastSunday(y, 9)); };
+  const summerTime = (d = CAS ? CAS.den : new Date()) => { const m = d.getMonth(), dd = d.getDate(), y = d.getFullYear(); return (m > 2 && m < 9) || (m === 2 && dd >= lastSunday(y, 2)) || (m === 9 && dd < lastSunday(y, 9)); };
   const kasnaOn = () => !xmasShow() && (state.season === 'summer' || (state.season !== 'winter' && summerTime()));
   const extraOpacity = (l, k) => layerOpacity(l) * (k === 'xmasNoc' ? smooth(0.5, 0.95, state.night) : 1);   // noční verze výzdoby nabíhá se světly lamp
   function applyExtras() {
@@ -530,6 +546,7 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
     if (!rt || seasonManual) tok.push(S_REV[state.season]);
     if (!rt) tok.push(timeName(state.night));
     if (view) tok.push(VIEWS[view]);
+    if (CAS) tok.push(CAS.tok);                             // testovací čas přežije otočení mapy
     return tok.join('-');
   };
   const neighborHref = (n) => {
@@ -549,7 +566,12 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
     // tónování soumraku a noci jen přes pixely mapy (source-atop), jinak byl v noci vidět obdélník kolem mapy
     warmItem = await add({ tileSource: { type: 'image', url: solid(255, 160, 90) }, x: -60, y: -60, width: 200, opacity: 0, compositeOperation: 'source-atop' });
     darkItem = await add({ tileSource: { type: 'image', url: solid(14, 20, 52) }, x: -60, y: -60, width: 200, opacity: 0, compositeOperation: 'source-atop' });
-    for (const l of LAYERS) if (l.src('lights')) l.light = await add({ tileSource: l.src('lights'), x: l.x, y: l.y, width: l.w, opacity: 0, compositeOperation: 'lighter', preload: false });
+    svetla = svetlaPlan();
+    for (const l of LAYERS) {
+      l.lightV = svetloV(l); l.civ = {};
+      if (l.lightV) l.light = await add({ tileSource: l.src(l.lightV), x: l.x, y: l.y, width: l.w, opacity: 0, compositeOperation: 'lighter', preload: false });
+      for (const k of CIVIC) if (l.src(k)) l.civ[k] = await add({ tileSource: l.src(k), x: l.x, y: l.y, width: l.w, opacity: 0, compositeOperation: 'lighter', preload: false });
+    }
     for (const l of LAYERS) if (l.src('kasna_lights')) l.kasnaLight = await add({ tileSource: l.src('kasna_lights'), x: l.x, y: l.y, width: l.w, opacity: 0, compositeOperation: 'lighter', preload: false });
     applyExtras();
     for (const n of OV.needs || []) {
@@ -614,6 +636,7 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
     const warm = Math.max(0, 1 - Math.abs(t - 0.42) / 0.32) * 0.8;
     if (warmItem) warmItem.setOpacity(warm * 0.32);
     if (darkItem) darkItem.setOpacity(smooth(0.35, 0.95, t) * 0.78);
+    prepniSvetla();                                         // před rozsvícením: skok ze dne na noc nestahuje hladinu, která se hned vymění
     for (const l of LAYERS) if (l.light) l.light.setOpacity(shown(l.key) ? smooth(0.5, 0.95, t) : 0);
     for (const l of LAYERS) if (l.extra && l.extra.xmasNoc && l.extra.xmasNoc.it) l.extra.xmasNoc.it.setOpacity(extraOpacity(l, 'xmasNoc'));
     for (const l of LAYERS) if (l.kasnaLight) l.kasnaLight.setOpacity(shown(l.key) && kasnaOn() ? smooth(0.5, 0.95, t) : 0);
@@ -698,9 +721,80 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
   $('realTime').addEventListener('change', (e) => { if (e.target.checked) seasonManual = false; tickReal(); saveHash(); });
   // výchozí stav: denní doba podle hodin v počítači (výška slunce nad městem), období podle data; odkaz s denní dobou
   // (den, soumrak, noc) ji přebije
-  $('realTime').checked = !['den', 'soumrak', 'noc'].some((t) => hashTokens.includes(t));
+  $('realTime').checked = !CAS && !['den', 'soumrak', 'noc'].some((t) => hashTokens.includes(t));
   setInterval(tickReal, 60000);
   $('mTime').addEventListener('click', () => { state.night = state.night < 0.25 ? 0.42 : state.night < 0.7 ? 1 : 0; $('realTime').checked = false; $('night').value = Math.round(state.night * 100); applyTime(); saveHash(); });
+
+  // ---------- světla oken podle hodin (čas v Česku): domácnosti ve 4 úrovních, školy a úřady zvlášť ----------
+  const denPosun = (d, n) => { const u = new Date(Date.UTC(Math.floor(d / 1e4), Math.floor(d / 100) % 100 - 1, d % 100 + n)); return u.getUTCFullYear() * 1e4 + (u.getUTCMonth() + 1) * 100 + u.getUTCDate(); };
+  const denTydne = (d) => (new Date(Date.UTC(Math.floor(d / 1e4), Math.floor(d / 100) % 100 - 1, d % 100)).getUTCDay() + 6) % 7;     // po = 0
+  const velikonoce = (r) => {                               // velikonoční neděle (gregoriánský výpočet)
+    const a = r % 19, b = Math.floor(r / 100), c = r % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+    const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - c % 4) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), q = h + l - 7 * m + 114;
+    return r * 1e4 + Math.floor(q / 31) * 100 + q % 31 + 1;
+  };
+  const SVATKY = new Set([101, 501, 508, 705, 706, 928, 1028, 1117, 1224, 1225, 1226]);
+  const svatek = (d) => { if (SVATKY.has(d % 1e4)) return true; const v = velikonoce(Math.floor(d / 1e4)); return d === denPosun(v, -2) || d === denPosun(v, 1); };   // i Velký pátek a Velikonoční pondělí
+  const volno = (d) => denTydne(d) > 4 || svatek(d);
+  // minuty od půlnoci dne, kdy noc začala (po půlnoci přes 1440): zhasínání na 65, 35, 12 %
+  const NOC_VECER = { bezna: [1340, 1400, 1485], pozdni: [1380, 1440, 1530], 1224: [1470, 1530, 1590], 1231: [1530, 1590, 1650] };
+  const NOC_RANO = { bezna: [1740, 1790], pozdni: [1830, 1890] };   // ráno znovu 35, 65 %; 100 % až v 15:00
+  function nocPlan(d, s) {
+    const m = s / 60, rano = m < 720, e = rano ? denPosun(d, -1) : d, t = rano ? m + 1440 : m;     // do poledne patří noc k předchozímu datu
+    const druh = volno(denPosun(e, 1)) ? 'pozdni' : 'bezna', v = NOC_VECER[e % 1e4] || NOC_VECER[druh], r = NOC_RANO[druh];
+    const n = t < 900 ? 65 : t < v[0] ? 100 : t < v[1] ? 65 : t < v[2] ? 35 : t < r[0] ? 12 : t < r[1] ? 35 : 65;
+    const prac = !volno(d);                                 // školy a úřady jen v pracovní dny: sk18 do 18:00, sk20 (ZUŠ) do 20:00
+    return { n, sk18_lights: prac && s >= 21600 && s < 64800, sk20_lights: prac && s >= 21600 && s < 72000 };
+  }
+  const CIVIC = ['sk18_lights', 'sk20_lights'];
+  let svetla = { n: 100 };                                  // platný stav světel
+  function svetlaPlan() {                                   // ruční noc ve dne ukazuje stav jako ve středu ve 20:00, jinak platí hodiny
+    if (!CAS && !$('realTime').checked && nightFromSun(sunAlt(new Date())) < 0.5) return { n: 100 };
+    const t = CAS || pragueNow();
+    return nocPlan(t.d, t.s);
+  }
+  const svetloV = (l) => { const v = `n${svetla.n}_lights`; return l.src(v) ? v : l.src('lights') ? 'lights' : null; };   // starý tiles.json bez nočních vrstev: původní světla
+  const vZaberu = (it) => { const v = viewer.viewport.getBounds(true), b = it.getBounds(true); return b.x < v.x + v.width && b.x + b.width > v.x && b.y < v.y + v.height && b.y + b.height > v.y; };
+  // výměna vrstvy oken: nová se načítá neviditelná (bez preload by ji OSD při nulové průhlednosti nenačítal) a ukáže se až celá.
+  // Mimo záběr a ve dne se nečeká, OSD by načtení nikdy nenahlásil; pojistka je i pro výpadek sítě.
+  function vymenSvetlo(l, v) {
+    const sw = l.swap = { v }, wait = state.night > 0.5 && l.light.getOpacity() > 0 && vZaberu(l.light);   // svítí a svítit zůstane
+    viewer.addTiledImage({ tileSource: l.src(v), x: l.x, y: l.y, width: l.w, index: viewer.world.getIndexOfItem(l.light), opacity: 0, compositeOperation: 'lighter', preload: wait,
+      error: () => { if (l.swap === sw) l.swap = null; },
+      success: (e) => {
+        if (l.swap !== sw) { viewer.world.removeItem(e.item); return; }
+        sw.it = e.item;
+        const go = () => {
+          if (l.swap !== sw) return;
+          viewer.world.setItemIndex(e.item, viewer.world.getIndexOfItem(l.light));     // na místo staré: pod noční výzdobou
+          e.item.setOpacity(l.light.getOpacity()); e.item.setPreload(false);
+          viewer.world.removeItem(l.light); l.light = e.item; l.lightV = v; l.swap = null;
+        };
+        if (!wait) { go(); return; }
+        e.item.addHandler('fully-loaded-change', (q) => { if (q.fullyLoaded) setTimeout(go); });   // až po dokreslení snímku
+        const pojistka = () => { if (l.swap !== sw) return; if (document.hidden || (vZaberu(e.item) && !e.item.getFullyLoaded())) setTimeout(pojistka, 5000); else go(); };   // skrytá karta nic nenačítá, stará vrstva zůstává, dokud se nová nenačte
+        setTimeout(pojistka, 15000);
+      } });
+  }
+  function prepniSvetla() {                                 // volá applyTime a časovač (běží i při ruční denní době)
+    if (!ready) return;
+    svetla = svetlaPlan();
+    const o = smooth(0.5, 0.95, state.night);
+    for (const l of LAYERS) {
+      for (const [k, it] of Object.entries(l.civ || {})) if (it) it.setOpacity(svetla[k] && shown(l.key) ? o : 0);
+      if (!l.light) continue;
+      const v = svetloV(l);
+      if (v === (l.swap ? l.swap.v : l.lightV)) continue;   // už platí nebo se právě načítá
+      if (l.swap) { if (l.swap.it) viewer.world.removeItem(l.swap.it); l.swap = null; }
+      if (v !== l.lightV) vymenSvetlo(l, v);
+    }
+  }
+  setInterval(prepniSvetla, 30000);
+  // výpadek během výměny: OSD nezdařenou dlaždici znovu nezkouší, proto se nová vrstva zahodí, stará svítí dál a příští tik výměnu zopakuje
+  viewer.addHandler('tile-load-failed', (e) => {
+    const l = LAYERS.find((q) => q.swap && q.swap.it === e.tiledImage);
+    if (l) { l.swap = null; setTimeout(() => viewer.world.removeItem(e.tiledImage)); }
+  });
 
   // ---------- souřadnice ----------
   const cam = OV.cam;

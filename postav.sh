@@ -17,10 +17,11 @@ if [ "$1" != render ]; then
   [ -f assets/zabaged.json ] || { python nastroje/zabaged.py && python nastroje/pole.py; } # pole a louky
 fi
 for c in $CH; do python prep.py $(dir $c) $c > /dev/null && echo "scéna $c"; done
-for c in $CH; do ./render_chunk.sh $c; done
+for c in $CH; do ./render_chunk.sh $c; ./render_chunk.sh $c lampy okna; done
 rm -rf site/tiles && mkdir -p site/tiles && rm -f site/tiles.json
 python dzi.py
 for c in $CH; do [ "$c" = "0,0" ] || python dzi.py --chunk $c; done
+python nastroje/noc.py                                        # noční okna podle hodin (hladiny z vrstev lampy a okna)
 ./vanoce.sh 0 > /dev/null                                     # vánoční výzdoba jako průhledná vrstva (jen s assets/vanoce.json)
 python preview.py
 python overlay.py

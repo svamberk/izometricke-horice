@@ -13,7 +13,10 @@ const MPP = parseFloat(PARAMS.mpp || '0.2');
 const TILE = parseInt(PARAMS.tile || '1024');
 const SEASON = PARAMS.season || 'autumn';
 const SEASON_ID = { spring: 0, summer: 1, autumn: 2, winter: 3 }[SEASON];
-const LIGHTS = PARAMS.mode === 'lights' || PARAMS.mode === 'kasna_lights';
+// noční vrstvy podle hodin (nastroje/noc.py): 'lampy' = lights bez běžných oken (lampy, nápisy, hodiny, kostelní okna bez vlastního modelu),
+// 'okna' = jen pixely oken: RG = id budovy + 1 (R nižší bajt; horní bit = sklo vlastního modelu), B = pořadí rozsvícení 0–255, A = 255; jinde černá.
+const LAMPY = PARAMS.mode === 'lampy', OKNA = PARAMS.mode === 'okna';
+const LIGHTS = PARAMS.mode === 'lights' || PARAMS.mode === 'kasna_lights' || LAMPY || OKNA;
 // samostatná průhledná vrstva 'xmas' = vánoční výzdoba (assets/vanoce.json), prohlížeč ji zapíná podle data.
 // Ostatní scéna se v ní kreslí jen do hloubky (zakrývá), barvu nezapisuje.
 const XMAS = PARAMS.mode === 'xmas';
@@ -29,6 +32,7 @@ const BG = LIGHTS ? [0, 0, 0] : [27 / 255, 35 / 255, 51 / 255];
 const SKIRT = 28;
 
 const scene = await (await fetch(`${DIR}/scene.json`)).json();
+if ((LAMPY || OKNA) && scene.buildings.some((b) => b.k === undefined)) throw new Error('scéna bez klíčů budov (b.k): nejdřív spusť prep.py');   // jinak by pořadí oken záviselo na GPU
 const HALF = scene.half, N = scene.n, HS = scene.heights;
 if (!PARAMS.skirt && scene.skirt !== undefined) SKIRT_EDGES = scene.skirt;
 const FLOOR = scene.floor ?? -SKIRT;                 // spodek řezu zeminou (společný pro všechny čtverce)
@@ -79,8 +83,14 @@ bool winter(){ return uSeason > 2.5; }
 const vec3 SNOW = vec3(0.92, 0.94, 0.98);`;
 const VERT = /* glsl */`
 attribute vec3 color; attribute vec4 aw;
+#ifdef NOCV
+attribute vec4 ab; flat out vec4 vB;
+#endif
 varying vec3 vC; varying vec3 vN; varying vec3 vW; varying vec4 vA; varying vec2 vUv;
 void main(){
+  #ifdef NOCV
+  vB = ab;
+  #endif
   vec4 p = vec4(position, 1.0);
   vec3 n = normal;
   vec3 c = color;
@@ -106,7 +116,7 @@ function mat(frag, extra = {}, side = THREE.FrontSide) {
       uSun: { value: SUN }, uCam: { value: camDir }, uShadow: { value: shadowRT.depthTexture }, uLightVP: { value: new THREE.Matrix4() },
       uSeason: { value: SEASON_ID }, uLights: { value: LIGHTS ? 1 : 0 }, uOff: { value: new THREE.Vector2(OFFX, -OFFY) }, uClip: CLIP, ...extra,
     },
-    vertexShader: VERT, fragmentShader: CLIPF(COMMON + frag), side,
+    vertexShader: VERT, fragmentShader: CLIPF(COMMON + frag), side, defines: OKNA ? { OKNA: 1, NOCV: 1 } : LAMPY ? { LAMPY: 1, NOCV: 1 } : {},
   });
   allMats.push(m);
   return m;
@@ -117,9 +127,12 @@ function geom(B) {
   g.setAttribute('normal', new THREE.Float32BufferAttribute(B.n, 3));
   g.setAttribute('color', new THREE.Float32BufferAttribute(B.c, 3));
   g.setAttribute('aw', new THREE.Float32BufferAttribute(B.a, 4));
+  if (B.ab) g.setAttribute('ab', new THREE.Float32BufferAttribute(B.ab, 4));
   return g;
 }
 const newBuf = () => ({ p: [], n: [], c: [], a: [] });
+// noční vrstvy: identita zdí (id + 1, klíč, číslo stěny, 1 = vlastní model) pro všechny zatím neoznačené vrcholy bufferu; id 0 = cizí budova, okna se nepíší
+const ozn = LAMPY || OKNA ? (B, id, k, e, mdl = 0) => { B.ab = B.ab || []; while (B.ab.length / 4 < B.p.length / 3) B.ab.push(id, k, e, mdl); } : () => {};
 function pushTri(B, a, b, c, col, aw) {
   const A = new THREE.Vector3(...a), Bv = new THREE.Vector3(...b), Cv = new THREE.Vector3(...c);
   const n = Bv.clone().sub(A).cross(Cv.clone().sub(A)).normalize();
@@ -167,6 +180,9 @@ const C255 = (rgb) => rgb.map((v) => v / 255);
     uniform sampler2D uTex, uLmap;
     varying vec3 vN; varying vec3 vW; varying vec2 vUv;
     void main(){
+      #ifdef OKNA
+      gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0); return;
+      #endif
       if (uLights > 0.5) {
         float l = texture2D(uLmap, vUv).r;
         l = floor(l * 5.0 + hash(floor(gl_FragCoord.xy)) * 0.9) / 5.0;   // stupňovaný kužel = pixel-art
@@ -230,6 +246,19 @@ const C255 = (rgb) => rgb.map((v) => v / 255);
 // ---------- materiály budov ----------
 const wallMat = mat(/* glsl */`
   varying vec3 vC; varying vec3 vN; varying vec3 vW; varying vec4 vA;
+  #ifdef NOCV
+  flat in vec4 vB;
+  #endif
+  #ifdef OKNA
+  uvec3 pcg3(uvec3 v){
+    v = v * 1664525u + 1013904223u;
+    v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y;
+    v ^= v >> 16u;
+    v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y;
+    return v;
+  }
+  float winQ(float u, float len, float sp){ float n = floor((len - 0.6) / sp); return floor((u - (len - n * sp) * 0.5) / sp); }   // sloupec okna z win()
+  #endif
   float win(float u, float len, float sp, float w){
     float n = floor((len - 0.6) / sp);
     if (n < 1.0) return 0.0;
@@ -362,14 +391,42 @@ const wallMat = mat(/* glsl */`
       if (v > 3.05) col *= 0.82;
     }
     if (st > 4.5 && st < 5.5) w = abs(u - len * 0.5) < 0.55 && v > -1.3 && v < -0.25;   // vikýř: okno pod horní hranou
+    #ifdef OKNA
+    // vrstva okna: pořadí rozsvícení z celočíselného hashe (budova, stěna, sloupec, patro), okno svítí vždy celé;
+    // kostelní okna (st 4) jsou ve vrstvě lampy, u vlastních modelů se řídí hodinami; styl 5 je na zdi modelu hladká zeď (falešné okno pod M.g se nepíše)
+    if (w && vB.x > 0.5 && (vB.w > 0.5 ? !(st > 4.5 && st < 5.5) : !(st > 3.5 && st < 4.5))) {
+      float sl = 0.0, pa = cell;
+      if (shop && v < 3.4) { sl = winQ(u, len, 3.4); pa = -2.0; }
+      else if (st > 18.5 && st < 19.5) { sl = 0.0; pa = 0.0; }    // pás kolonády: jedno okno na stěnu
+      else if (st > 17.5 && st < 18.5) { float sp = 6.4, nn = max(1.0, floor((len + 1.0) / sp)); sl = floor((u - (len - nn * sp) * 0.5) / sp); }
+      else if (st > 15.5 && st < 17.5) { float sp = st < 16.5 ? 1.95 : 2.7, nn = floor((len - 0.6) / sp); sl = floor((u - (len - nn * sp) * 0.5) / sp); }
+      else if (st > 14.5) { sl = floor(u / 6.4); pa = floor(v / 5.2); }
+      else if (st > 13.5) { sl = floor(u / 1.6); pa = floor(v / 3.6); }
+      else if (st > 12.5) sl = winQ(u, len, 3.0);
+      else if (st < 0.5) sl = winQ(u, len, 3.0);
+      else if (st < 1.5) sl = winQ(u, len, 2.4);
+      else if (st < 3.5) { if (v < 3.4) { sl = winQ(u, len, 2.0); pa = -1.0; } else { sl = winQ(u, len, 1.0); pa = floor(v / 4.2); } }
+      else if (st < 4.5) sl = winQ(u, len, 3.2);
+      else if (st < 5.5) { sl = 0.0; pa = 0.0; }                 // vikýř: jedno okno na čelo
+      else if (st > 10.5) { sl = winQ(u, len, v < 3.5 ? 3.4 : 2.3); if (v < 3.5) pa = -3.0; }   // okno parteru sahá přes nízké patro (fh < 2,8 m), musí mít jedno pořadí
+      else sl = floor(u / 3.2);
+      uint r = pcg3(uvec3(uint(vB.y), uint(vB.z) * 4096u + uint(max(sl, 0.0)), uint(pa + 16.0))).x >> 24u, id = uint(vB.x + 0.5);
+      gl_FragColor = vec4(float(id & 255u) / 255.0, float(id >> 8u) / 255.0, float(r) / 255.0, 1.0); return;
+    }
+    gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0); return;
+    #endif
     float hh = hash(floor((vW.xz + uOff) / 3.0) + vec2(cell * 7.0, floor(u / 2.4)));   // světové souřadnice = stejně přes šev
     if (uLights > 0.5) {
       vec3 e = vec3(0.0);
+      #ifndef LAMPY
       if (w) {
         if (hh > 0.52) e = vec3(1.0, 0.80, 0.46) * (0.75 + 0.25 * hh);
         else if (hh > 0.44) e = vec3(0.62, 0.74, 1.0) * 0.55;     // televize / chladné světlo
       }
       if (st > 3.5 && st < 4.5 && w) e = vec3(1.0, 0.72, 0.38) * 0.9;
+      #else
+      if (st > 3.5 && st < 4.5 && w && vB.x > 0.5 && vB.w < 0.5) e = vec3(1.0, 0.72, 0.38) * 0.9;   // kostelní okna bez vlastního modelu svítí celou noc, kopii souseda (gh) nekreslit
+      #endif
       gl_FragColor = vec4(e, 1.0); return;
     }
     if (w) col = vec3(0.30, 0.38, 0.50) + (hh > 0.85 ? vec3(0.30, 0.28, 0.14) : vec3(0.0));
@@ -400,6 +457,13 @@ const roofMat = mat(/* glsl */`
 const SOLID_FRAG = /* glsl */`
   varying vec3 vC; varying vec3 vN; varying vec3 vW; varying vec4 vA;
   void main(){
+    #ifdef OKNA
+    if (vA.w > 1.5) {                                         // sklo modelu (K.zare): aw.z = id + 1 s horním bitem, aw.w = pořadí + 2
+      float id = floor(vA.z + 0.5);
+      gl_FragColor = vec4(mod(id, 256.0) / 255.0, floor(id / 256.0) / 255.0, (floor(vA.w + 0.5) - 2.0) / 255.0, 1.0); return;
+    }
+    gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0); return;
+    #endif
     if (uLights > 0.5) { gl_FragColor = vec4(vA.x > 0.5 ? mix(vec3(1.0, 0.86, 0.6), vec3(0.40, 0.86, 0.84), vA.w) * vA.x : vec3(0.0), 1.0); return; }
     vec3 n = fn(normalize(vN));
     vec3 col = vC;
@@ -504,10 +568,18 @@ function pamModely(W, R, X) {
     const okoli = scene.buildings.filter((b) => !b.pm && b.p && b.p.length > 2 && Math.hypot(b.p[0][0] - cx, b.p[0][1] - cy) < rr).map((b) => ({ p: b.p, e: b.e, g: b.g }));
     const M = { slug: q.s, nazev: d.nazev, data: d, g, b: base, bod, okoli,
       ram: { x: d.ram.x - OFFX, y: d.ram.y - OFFY, a: d.ram.a, L: d.ram.L, W: d.ram.W },
-      budovy: kus.map((b) => ({ p: b.p, g: b.g, b: b.b, e: b.e, r: b.r, rh: b.rh, wc: b.wc, rc: b.rc, parts: b.parts, s: b.s, tw: b.tw })) };
+      budovy: kus.map((b) => ({ id: b.id, k: b.k, gh: b.gh, p: b.p, g: b.g, b: b.b, e: b.e, r: b.r, rh: b.rh, wc: b.wc, rc: b.rc, parts: b.parts, s: b.s, tw: b.tw })) };
+    // noční vrstvy: okna modelu píše jen čtverec s těžištěm jeho největšího půdorysu (v ostatních se kreslí kvůli zákrytu, id 0), okna se tak na švu nezdvojí
+    const vel = q.rings.reduce((a, rg) => (Math.abs(polyArea(rg)) > Math.abs(polyArea(a)) ? rg : a), q.rings[0] || [bod]);
+    const [vx, vy] = vel.reduce(([a, c], [x, y]) => [a + x / vel.length, c + y / vel.length], [0, 0]);
+    const drz = vx >= -HALF && vx < HALF && vy >= -HALF && vy < HALF ? kus.find((b) => !b.gh) || kus[0] : null;
+    const did = drz ? drz.id + 1 : 0, dk = drz ? drz.k : 0;
+    let stena = 0;
     const n0 = W.p.length + R.p.length + X.p.length, z0 = [W.p.length, R.p.length, X.p.length];
-    try { q.fn(M, PAM_KIT({ THREE, W, R, X, pushTri, vyska: pamVyska, sezona: SEASON, noc: LIGHTS, stromy: scene.trees }, M)); }
+    try { q.fn(M, PAM_KIT({ THREE, W, R, X, pushTri, vyska: pamVyska, sezona: SEASON, noc: LIGHTS, stromy: scene.trees,
+      vrstva: LAMPY ? 'lampy' : OKNA ? 'okna' : '', oknoId: did ? did | 0x8000 : 0, oknoK: dk, oznac: () => ozn(W, did, dk, stena++, 1) }, M)); }
     catch (e) { window.PAM_LOG.push(`${q.s}: ${e.stack || e.message}`); console.log('PAMATKA CHYBA', q.s, e.stack || e.message); }
+    ozn(W, did, dk, stena++, 1);
     // skutečný vršek a obálka modelu (pro obrys při najetí myší: pamatky/pred_po.mjs -> pamatky/vrsky.json -> prep.py)
     let top = -1e9, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     [W, R, X].forEach((B, k) => { for (let i = z0[k]; i < B.p.length; i += 3) { const x = B.p[i], z = B.p[i + 1], y = -B.p[i + 2]; if (z > top) top = z; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } });
@@ -545,8 +617,8 @@ function pamModely(W, R, X) {
       }
       continue;
     }
-    const ring = b.p, wc = C255(b.wc);
-    let rc = C255(b.rc);
+    const ring = b.p, wc = C255(b.wc), ip = b.gh ? 0 : b.id + 1;   // budova souseda (gh) zakrývá, okna píše jen její vlastní čtverec
+    let rc = C255(b.rc), ed = ring.length;
     const church = b.lm === 'church', rot = false;
     let eave = b.e;
     if (church) { eave = b.g + (b.cht ? b.cht[0] : 11); rc = [0.30, 0.32, 0.36]; }
@@ -566,6 +638,7 @@ function pamModely(W, R, X) {
         [[0, lo, len, st], [len, lo, len, st], [len, eRel, len, st]]);
       // druhý trojúhelník čtyřúhelníku má jiné rohy -> doplnit atributy ručně
       W.a.splice(W.a.length - 12, 12, 0, lo, len, st, len, eRel, len, st, 0, eRel, len, st);
+      ozn(W, ip, b.k, i);
     }
     if (b.r === 'flat' || !b.parts.length || rot) {
       const pts = ring.map(([x, y]) => new THREE.Vector2(x, y));
@@ -640,6 +713,7 @@ function pamModely(W, R, X) {
           const a = f(-1.2, t1, eave), bq = f(1.2, t1, eave), c = f(1.2, t1, yTop), d = f(-1.2, t1, yTop);
           pushQuad(W, a, bq, c, d, wc, [0, 0, 0, 0]);
           W.a.splice(W.a.length - 24, 24, 0, -hb, 2.4, 5, 2.4, -hb, 2.4, 5, 2.4, 0, 2.4, 5, 0, -hb, 2.4, 5, 2.4, 0, 2.4, 5, 0, 0, 2.4, 5);
+          ozn(W, ip, b.k, ed++);
           const nw = [0, -100, 1, 0];
           pushQuad(W, f(-1.2, 0, eave), f(-1.2, t1, eave), f(-1.2, t1, yTop), f(-1.2, 0, yTop), wc, nw);
           pushQuad(W, f(1.2, t1, eave), f(1.2, 0, eave), f(1.2, 0, yTop), f(1.2, t1, yTop), wc, nw);
@@ -676,6 +750,7 @@ function pamModely(W, R, X) {
           const [s0, t0] = cs[i], [s1, t1] = cs[(i + 1) % 4];
           pushQuad(W, f(s0, t0, b.b), f(s1, t1, b.b), f(s1, t1, shaftTop), f(s0, t0, shaftTop), wcol, [0, 0, 0, 0]);
           W.a.splice(W.a.length - 24, 24, 0, b.b - b.g, 2 * T, 8, 2 * T, b.b - b.g, 2 * T, 8, 2 * T, shaftTop - b.g, 2 * T, 8, 0, b.b - b.g, 2 * T, 8, 2 * T, shaftTop - b.g, 2 * T, 8, 0, shaftTop - b.g, 2 * T, 8);
+          ozn(W, ip, b.k, ed++);
         }
         pushBox(X, f, -T - 0.4, T + 0.4, -T - 0.4, T + 0.4, shaftTop - 0.6, shaftTop, wcol.map((q) => q * 0.85), [0, 1, 1, 0]);
         const COP = [0.36, 0.56, 0.50], mid = shaftTop + (spireTop - shaftTop) * 0.35;
@@ -715,6 +790,7 @@ function pamModely(W, R, X) {
         const [s0, t0] = corners[i], [s1, t1] = corners[(i + 1) % 4];
         pushQuad(W, f(s0, t0, h0), f(s1, t1, h0), f(s1, t1, h1), f(s0, t0, h1), wc, [0, 0, 0, 0]);
         W.a.splice(W.a.length - 24, 24, 0, h0 - b.g, ts, 4, ts, h0 - b.g, ts, 4, ts, h1 - b.g, ts, 4, 0, h0 - b.g, ts, 4, ts, h1 - b.g, ts, 4, 0, h1 - b.g, ts, 4);
+        ozn(W, ip, b.k, ed++);
       }
       // římsa a jehlan
       pushBox(X, f, -T - 0.4, T + 0.4, -T - 0.4, T + 0.4, h1 - 31 + 31 - 0.6 + 0, h1 + 0.2, wc.map((v) => v * 0.85), [0, 1, 1, 0]);
@@ -926,6 +1002,7 @@ function pamModely(W, R, X) {
           const lo = za - b.g, hi = zb - b.g;
           pushQuad(W, f(p0[0], p0[1], za), f(p1[0], p1[1], za), f(p1[0], p1[1], zb), f(p0[0], p0[1], zb), wcol, [0, 0, 0, 0]);
           W.a.splice(W.a.length - 24, 24, 0, lo, len, st, len, lo, len, st, len, hi, len, st, 0, lo, len, st, len, hi, len, st, 0, hi, len, st);
+          ozn(W, b.gh ? 0 : b.id + 1, b.k, 20000 + b.tw.indexOf(t) * 64 + i);   // okna věže dominanty
         }
       }
       if (t.ruin) continue;
@@ -1071,6 +1148,7 @@ function pamModely(W, R, X) {
       }
     }
   }
+  ozn(W, 0, 0, 0);                                                     // zbytek (nástavby bez oken): do vrstvy okna nepíše
   world.add(new THREE.Mesh(geom(W), wallMat));
   world.add(new THREE.Mesh(geom(R), roofMat));
   world.add(new THREE.Mesh(geom(X), solidMat));
@@ -1709,7 +1787,7 @@ if (XMAS || KASNA) {
   }
   if (KASNA) for (const [x, y, g] of KASNY) mark(x, y, g + 4, 5);
 }
-window.INFO = { width: IW, height: IH, tile: TILE, cols: Math.ceil(IW / TILE), rows: Math.ceil(IH / TILE), x0: GX0, y1: GY1, mpp: MPP, chunk: scene.chunk || [0, 0], season: SEASON, mode: XMAS ? 'xmas' : KASNA ? PARAMS.mode : LIGHTS ? 'lights' : 'day', need: NEED ? [...NEED] : null };
+window.INFO = { width: IW, height: IH, tile: TILE, cols: Math.ceil(IW / TILE), rows: Math.ceil(IH / TILE), x0: GX0, y1: GY1, mpp: MPP, chunk: scene.chunk || [0, 0], season: SEASON, mode: XMAS ? 'xmas' : KASNA ? PARAMS.mode : LAMPY ? 'lampy' : OKNA ? 'okna' : LIGHTS ? 'lights' : 'day', need: NEED ? [...NEED] : null };
 const out = document.createElement('canvas'); out.width = TILE; out.height = TILE;
 const octx = out.getContext('2d');
 window.renderTile = (i, j) => {

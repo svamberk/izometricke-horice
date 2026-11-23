@@ -188,7 +188,7 @@ export default function (M, K) {
     blok(SD, c - 1.45, c + 1.45, DH, DH + 0.24, 0.36, SAMB, -0.02, K.sv(SAMB, 1.04));
     K.stit(G, [DU - 1.4, DB], [DU + 1.4, DB], DH + 0.24, 0.8, ZED, 'troj', { tl: 0.22, od: 0, lem: SAMB });
     kruh(SD, c, EH + 1.35, 0.47, 0.68, 0.25, SAMB);
-    kruh(SD, c, EH + 1.35, 0, 0.47, 0.24, SKLO, 14, [K.hash(DU, EH) < 0.4 ? 0.55 : 0, 1, 0, 0]);
+    kruh(SD, c, EH + 1.35, 0, 0.47, 0.24, SKLO, 14, K.zare(0.4, DU, EH));
     plocha(SD, c - 0.47, c + 0.47, EH + 1.31, EH + 1.39, SAMB, 0.26); plocha(SD, c - 0.04, c + 0.04, EH + 0.88, EH + 1.82, SAMB, 0.26);
     // boky a sedlová stříška vikýře (zapadá do jižní plochy střechy)
     const hS = (b) => EH + tS * b, bE = (DH - EH) / tS, bR = (DR - EH) / tS;

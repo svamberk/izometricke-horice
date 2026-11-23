@@ -41,9 +41,9 @@ export default function (M, K) {
   const okno = (S, u, w, h0, hs, ht, o = {}) => {
     const r = o.ram ?? 0.15, k = o.k ?? 0;
     if (o.samb !== null) plocha(S, lom(u, w + 2 * r, h0 - (o.parapet === false ? 0 : 0.1), hs, ht + r * 1.3), k + 0.03, o.samb || SAMB);
-    const glow = !o.dvere && K.hash(G.x + S.A[0] * 1.7 + u * 3.1, G.y + S.A[1] + h0) < 0.4 ? 0.55 : 0;
-    plocha(S, lom(u, w, h0, hs, ht), k + 0.06, o.dvere ? DVERE : SKLO, [glow, 1, 0, 0]);
-    plocha(S, oblouk(u, w * 0.84, hs + 0.04, ht - 0.1), k + 0.07, o.hlava || KRUZBA, [glow, 1, 0, 0]);
+    const zare = K.zare(o.dvere ? 0 : 0.4, G.x + S.A[0] * 1.7 + u * 3.1, G.y + S.A[1] + h0);
+    plocha(S, lom(u, w, h0, hs, ht), k + 0.06, o.dvere ? DVERE : SKLO, zare);
+    plocha(S, oblouk(u, w * 0.84, hs + 0.04, ht - 0.1), k + 0.07, o.hlava || KRUZBA, zare);
     if (!o.dvere) {                                                    // bílý okenní kříž: sloupek a příčník v patce oblouku
       plocha(S, [[u - 0.05, h0], [u + 0.05, h0], [u + 0.05, hs + 0.05], [u - 0.05, hs + 0.05]], k + 0.08, RAMY);
       plocha(S, [[u - w / 2, hs - 0.05], [u + w / 2, hs - 0.05], [u + w / 2, hs + 0.05], [u - w / 2, hs + 0.05]], k + 0.08, RAMY);

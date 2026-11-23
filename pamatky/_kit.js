@@ -26,6 +26,24 @@ export function makeKit(H, M) {
   const AWX = [0, 1, 1, 0], AWR = [0, 0, 0, 0];
   const hash = (a, b = 0) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
   K.hash = hash;
+  // záře skla okna modelu: aw pro K.quad. Běžně [jas | 0, 1, 0, 0] podle hash(a, b) < sv; vrstva lampy okna nekreslí, vrstva okna dostane
+  // id budovy (aw.z, horní bit = model) a pořadí + 2 (aw.w). sv = 0 (dveře, slepá okna) a jas do 0,5 (ve světlech nesvítí) se nezapisují.
+  // Pořadí je natažené tak, aby okno s podílem sv svítilo při 100 % (pořadí < 143, stejný podíl 56 % jako zdi).
+  const pcg3 = (x, y, z) => {
+    x = (Math.imul(x, 1664525) + 1013904223) >>> 0; y = (Math.imul(y, 1664525) + 1013904223) >>> 0; z = (Math.imul(z, 1664525) + 1013904223) >>> 0;
+    x = (x + Math.imul(y, z)) >>> 0; y = (y + Math.imul(z, x)) >>> 0; z = (z + Math.imul(x, y)) >>> 0;
+    x = (x ^ (x >>> 16)) >>> 0; y = (y ^ (y >>> 16)) >>> 0; z = (z ^ (z >>> 16)) >>> 0;
+    return (x + Math.imul(y, z)) >>> 0;
+  };
+  K.zare = (sv, a, b, jas = 0.55) => {
+    if (H.vrstva === 'lampy') return [0, 1, 0, 0];
+    if (H.vrstva === 'okna') {
+      if (!(sv > 0) || jas <= 0.5 || !H.oknoId) return [0, 1, 0, 0];
+      const r = pcg3(H.oknoK, Math.round(a * 16) | 0, Math.round(b * 16) | 0) >>> 24;
+      return [0, 1, H.oknoId, Math.min(255, Math.floor(r * 0.56 / sv)) + 2];
+    }
+    return [hash(a, b) < sv ? jas : 0, 1, 0, 0];
+  };
 
   // ---------- rámce ----------
   // rámec = bod (x, y) v místních souřadnicích čtverce, výška z, úhel a (rad, od východu proti směru hodin)
@@ -114,6 +132,7 @@ export function makeKit(H, M) {
     const a = F.P(A[0], A[1], h0), b = F.P(B_[0], B_[1], h0), d = F.P(B_[0], B_[1], h1), e = F.P(A[0], A[1], h1);
     pushTri(W, a, b, d, C, [[u0, v0, len, st], [u1, v0, len, st], [u1, v1, len, st]]);
     pushTri(W, a, d, e, C, [[u0, v0, len, st], [u1, v1, len, st], [u0, v1, len, st]]);
+    if (H.oznac) H.oznac();                                  // identita zdi pro noční vrstvy
   };
   // půdorys budovy z dat (M.budovy[i].p) v souřadnicích rámce F (výchozí K.F), proti směru hodin
   K.pudorys = (i = 0, F = K.F, tol = 0.25) => K.zjednodus(K.ccw(M.budovy[i].p.map(([x, y]) => F.st(x, y))), tol);
@@ -223,7 +242,7 @@ export function makeKit(H, M) {
       for (let i = 0; i < n; i++) {
         if (o.vynech && o.vynech.includes(i)) continue;
         const u = (o.pozice ? o.pozice[i] : u0 + i * sp), a = u - w / 2, b = u + w / 2;
-        const glow = hash(F.x + u * 3.1 + ri * 7.7, F.y + h0) < sv ? 0.55 : 0, awg = [glow, 1, 0, 0];
+        const awg = K.zare(sv, F.x + u * 3.1 + ri * 7.7, F.y + h0);
         K.quad('X', F, P(a, h0, od), P(b, h0, od), P(b, h1, od), P(a, h1, od), SK, awg);
         let top = h1;
         if (o.oblouk) {                                                        // záklenek

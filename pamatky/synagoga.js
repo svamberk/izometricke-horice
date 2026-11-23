@@ -35,7 +35,7 @@ export default function (M, K) {
     plocha(S, arch(u, w + 2 * r, h0 - 0.05, hs), 0.03, o.samb || PISK);
     if (o.slepe) { plocha(S, arch(u, w, h0, hs), 0.05, o.slepe); }
     else {
-      const glow = K.hash(G.x + S.A[0] * 1.7 + u * 3.1, G.y + S.A[1] + h0) < 0.4 ? 0.55 : 0, aw = [glow, 1, 0, 0];
+      const aw = K.zare(0.4, G.x + S.A[0] * 1.7 + u * 3.1, G.y + S.A[1] + h0);
       plocha(S, arch(u, w, h0, hs), 0.05, SKLO, aw);
       plocha(S, [[u - 0.04, h0], [u + 0.04, h0], [u + 0.04, hs + w / 2], [u - 0.04, hs + w / 2]], 0.06, MRIZ);
       for (const f of [0.33, 0.66, 1]) { const z = h0 + (hs - h0) * f; plocha(S, [[u - w / 2, z - 0.035], [u + w / 2, z - 0.035], [u + w / 2, z + 0.035], [u - w / 2, z + 0.035]], 0.06, MRIZ); }

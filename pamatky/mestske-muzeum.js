@@ -91,7 +91,7 @@ export default function (M, K) {
   const stresniOkno = (u, d) => {
     const q = (du, dd, k) => [u + du, d + dd, z(hS(d + dd) + k)];
     K.quad('X', G, q(-0.48, -0.62, 0.05), q(0.48, -0.62, 0.05), q(0.48, 0.62, 0.05), q(-0.48, 0.62, 0.05), OKNO_S);
-    K.quad('X', G, q(-0.38, -0.5, 0.08), q(0.38, -0.5, 0.08), q(0.38, 0.5, 0.08), q(-0.38, 0.5, 0.08), SKLO, [K.hash(u, d) < 0.3 ? 0.5 : 0, 1, 0, 0]);
+    K.quad('X', G, q(-0.38, -0.5, 0.08), q(0.38, -0.5, 0.08), q(0.38, 0.5, 0.08), q(-0.38, 0.5, 0.08), SKLO, K.zare(0.3, u, d, 0.5));
   };
   for (const [s, t] of [[13.3, 5.75], [13.3, 1.75], [13.4, -1.7], [13.5, -5.55], [13.5, -9.0], [8.0, 1.5], [8.1, -1.7]]) {
     const [u, d] = zK(s, t), [a, b] = rez(PF, d); stresniOkno(Math.min(Math.max(u, a + 0.7), b - 0.7), d);
@@ -171,7 +171,7 @@ export default function (M, K) {
   const blok = (u0, u1, h0, h1, o, col, top) => K.box(G, u0, u1, -o, 0.02, z(h0), z(h1), col, top ? { top } : {});
   const plocha = (u0, u1, h0, h1, col, o = 0, aw) => K.quad('X', G, [u0, -o, z(h0)], [u1, -o, z(h0)], [u1, -o, z(h1)], [u0, -o, z(h1)], col, aw);
   const tvar = (pts, o, col, aw) => { for (let i = 1; i + 1 < pts.length; i++) K.tri('X', G, [pts[0][0], -o, z(pts[0][1])], [pts[i][0], -o, z(pts[i][1])], [pts[i + 1][0], -o, z(pts[i + 1][1])], col, aw); };
-  const sviti = (u, h) => [K.hash(G.x + u * 3.1, G.y + h) < 0.35 ? 0.55 : 0, 1, 0, 0];
+  const sviti = (u, h) => K.zare(0.35, G.x + u * 3.1, G.y + h);
   // segmentový oblouk: poloměr, střed a úhel patky pro okno s půlšířkou a, patkou hs a vzepětím f
   const oblouk = (a, hs, f) => { const R = (a * a + f * f) / (2 * f); return { R, hc: hs + f - R, th: Math.acos(a / R) }; };
   const arcPts = (u, a, hs, f, m = 8) => { const { R, hc, th } = oblouk(a, hs, f), p = []; for (let i = 0; i <= m; i++) { const q = th + (Math.PI - 2 * th) * i / m; p.push([u + R * Math.cos(q), hc + R * Math.sin(q)]); } return p; };

@@ -2,7 +2,7 @@
 
 python prep.py [složka_s_daty]
 """
-import hashlib, json, math, os, random, sys
+import hashlib, json, math, os, random, sys, zlib
 import numpy as np, pandas as pd, shapely, pyarrow.parquet as pq
 from shapely.geometry import LineString, MultiPolygon, Point, Polygon, box
 from shapely.ops import transform
@@ -61,6 +61,11 @@ def pam_vrsek(key): return next((v for o, v in PAM_VRSKY if str(key).startswith(
 
 def h01(s):
     return int(hashlib.md5(str(s).encode()).hexdigest()[:8], 16) / 0xffffffff
+
+
+def bkey(*a):
+    """stabilní klíč budovy pro noční okna (stejný ve všech čtvercích a pohledech), 24 bitů"""
+    return zlib.crc32(':'.join(str(v) for v in a).encode()) & 0xFFFFFF
 
 
 def wkey(x, y):
@@ -768,6 +773,7 @@ addr_txt = [f"{s} {n}" if isinstance(s, str) else f"{c} {n}" if isinstance(c, st
 
 buildings, binfo, chimneys = [], [], []
 NAST = []          # ustoupená horní patra dominant ('nastavba'), přidají se jako samostatné budovy
+NAHR = {}          # dominanta s 'replace' -> id budovy z dat, kterou její model nahrazuje
 bmask = Image.new('L', (TWE, TWE), 0); bmd = ImageDraw.Draw(bmask)
 # centrum a další městské čtverce: činžáky v sevřených blocích (dům sdílí zeď se sousedem) mají šikmé střechy;
 # rozhoduje čtverec, kterému budova patří (těžiště), aby vypadala stejně i v sousedním čtverci
@@ -1210,7 +1216,7 @@ for _, r in bld.iterrows():
             if 'win' in dsp: style = dsp['win']
         ring = [[round(x, 2), round(y, 2)] for x, y in list(p.exterior.coords)[:-1]]
         b = {'p': ring, 'b': round(base, 2), 'g': round(gnd, 2), 'e': round(gnd + eave, 2), 'r': rs, 'rh': round(roofh, 2),
-             'parts': parts, 'wc': wc, 'rc': rc, 's': style, 'id': bid}
+             'parts': parts, 'wc': wc, 'rc': rc, 's': style, 'id': bid, 'k': bkey(r.id, pi)}
         if lm: b['lm'] = lm
         if not lm and style in (0, 1, 11):
             # výška patra = zeď / počet podlaží na zdi (podlaží z RÚIAN přes OSM; podkroví ve šikmé střeše se nepočítá)
@@ -1255,7 +1261,7 @@ for _, r in bld.iterrows():
                     q_ = shapely.geometry.polygon.orient(q_, 1.0); ez = gnd + eave
                     NAST.append({'p': [[round(x, 2), round(y, 2)] for x, y in list(q_.exterior.coords)[:-1]], 'b': round(ez - 0.3, 2), 'g': round(ez, 2),
                                  'e': round(ez + nv['h'], 2), 'r': 'flat', 'rh': 0.0, 'parts': [], 'wc': tuple(nv.get('wc', wc)), 'rc': tuple(nv.get('rc', rc)),
-                                 's': 0, 'fh': nv['h'], **({'gh': 1} if not own else {})})
+                                 's': 0, 'fh': nv['h'], 'k': bkey('nastavba', r.id, pi), 'par': bid, **({'gh': 1} if not own else {})})
             if dsp.get('skylights') and pi == tw_piece:          # světlíky na ploché střeše
                 inner = p.buffer(-6.0)
                 if not inner.is_empty:
@@ -1316,7 +1322,7 @@ for _, r in bld.iterrows():
             deco = zs.get('deco') if z else dsp.get('deco')
             if deco: b['dz'] = roof_deco(p, deco, b['e'], key + str(pi))
         if not own: b['gh'] = 1                  # budova sousedního čtverce (jen kvůli švu)
-        if rep: b['hide'] = 1                    # místo ní kreslí render.html vlastní model dominanty
+        if rep: b['hide'] = 1; NAHR[rep['name']] = bid                    # místo ní kreslí render.html vlastní model dominanty
         buildings.append(b)
         bmd.polygon(P(p.exterior.coords), fill=255)
         if not own: continue
@@ -1342,7 +1348,8 @@ for d in DOMS:
     own = AREA.contains(Point(x, y)); g = float(ground(x, y))
     b = {'p': [[round(x - 0.1, 2), round(y - 0.1, 2)], [round(x + 0.1, 2), round(y - 0.1, 2)], [round(x + 0.1, 2), round(y + 0.1, 2)]],
          'b': round(g - 0.6, 2), 'g': round(g, 2), 'e': round(g, 2), 'r': 'flat', 'rh': 0.0, 'parts': [], 'wc': (150, 146, 136), 'rc': (150, 146, 136),
-         's': 4, 'id': len(buildings), 'lm': 'dom', 'dn': d['name'], 'only': 1, 'tw': []}
+         's': 4, 'id': len(buildings), 'k': bkey('only', d['name']), 'lm': 'dom', 'dn': d['name'], 'only': 1, 'tw': []}
+    if d['name'] in NAHR: b['par'] = NAHR[d['name']]      # třída světel podle nahrazené budovy
     if sp.get('model'):                  # vlastní model z render.html (natočení: k bodu 'face', jinak 'a' ve stupních)
         fxy = sp.get('face_xy')
         b['mdl'] = sp['model']; b['ma'] = round(math.atan2(fxy[1] - y, fxy[0] - x) if fxy else math.radians(sp.get('a', 0.0)), 4)
@@ -1357,14 +1364,14 @@ for d in DOMS:
 # hráze nádrží: kamenná zeď s korunou (v datech polygon), budova bez oken
 for _, r in inf.iterrows():
     if r['class'] != 'dam' or r.geom.geom_type not in ('Polygon', 'MultiPolygon'): continue
-    for p in polys(r.geom):
+    for pi, p in enumerate(polys(r.geom)):
         if not EXT.intersects(p) or p.area < 20: continue
         p = shapely.geometry.polygon.orient(p.simplify(0.3), 1.0)
         xs_, ys_ = np.array(p.exterior.coords).T; zs = ground(xs_, ys_)
         own = AREA.contains(p.centroid)
         b = {'p': [[round(x, 2), round(y, 2)] for x, y in list(p.exterior.coords)[:-1]], 'b': round(float(zs.min()) - 0.6, 2),
              'g': round(float(zs.mean()), 2), 'e': round(float(zs.max()) + 1.2, 2), 'r': 'flat', 'rh': 0.0, 'parts': [],
-             'wc': (150, 146, 136), 'rc': (172, 168, 158), 's': 5, 'id': len(buildings)}
+             'wc': (150, 146, 136), 'rc': (172, 168, 158), 's': 5, 'id': len(buildings), 'k': bkey('dam', r.id, pi)}
         if not own: b['gh'] = 1
         for d in DOMS:                     # dominanta na hrázi (věžičky přehrady Harcov)
             if 'towers' in d['spec'] and not d['spec'].get('only') and p.buffer(30).contains(Point(*d['xy'])) and r.id not in DOM_BY_ID:
@@ -1808,7 +1815,7 @@ tstop_out = [[round(r.geom.x, 1), round(r.geom.y, 1), sname(r)] for _, r in inf.
              and r.geom.geom_type == 'Point' and sname(r) and AREA.contains(r.geom) and len(_tt.query(r.geom.buffer(4)))]
 walk_out = [zline(l) for l, w, c, n in all_lines if c in ('footway', 'path', 'pedestrian', 'cycleway') and l.intersects(AREA)
             for l in [l.intersection(AREA)] if l.geom_type == 'LineString' and l.length > 8]
-json.dump({'buildings': binfo, 'chimneys': chimneys, 'streets': street_out, 'roads': graph, 'stops': stops, 'water': water_out, 'walks': walk_out, 'pistes': piste_out, 'trams': tram_out, 'tstops': tstop_out,
+json.dump({'buildings': binfo, 'dily': {str(b['id']): b['par'] for b in buildings if 'par' in b}, 'chimneys': chimneys, 'streets': street_out, 'roads': graph, 'stops': stops, 'water': water_out, 'walks': walk_out, 'pistes': piste_out, 'trams': tram_out, 'tstops': tstop_out,
            'decks': [{'p': deck_line(D), 'w': D[4]} for D in DECKS if D[5] != 'foot' and AREA.intersects(D[0])],
            'lamps': props['lamp'], 'ground_small': [[round(float(ground(x, y)), 1) for x in np.linspace(-HALF, HALF, 81)]
                                                      for y in np.linspace(HALF, -HALF, 81)]},

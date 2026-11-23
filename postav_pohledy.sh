@@ -13,10 +13,11 @@ dir() { if [ "$1" = "0,0" ]; then echo data; else echo data_c$(echo $1 | tr ',' 
 for P in ${*:-1 2 3}; do
   export IZO_POHLED=$P
   for c in $CH; do python prep.py $(dir $c) $c > /dev/null && echo "pohled $P scéna $c"; done   # stromy u silnic podle kamery
-  for c in $CH; do ./render_chunk.sh $c; done
+  for c in $CH; do ./render_chunk.sh $c; ./render_chunk.sh $c lampy okna; done
   rm -rf site/p$P/tiles && mkdir -p site/p$P/tiles && rm -f site/p$P/tiles.json
   python dzi.py
   for c in $CH; do [ "$c" = "0,0" ] || python dzi.py --chunk $c; done
+  python nastroje/noc.py                                        # noční okna podle hodin (hladiny z vrstev lampy a okna)
   python preview.py
   python overlay.py
   ./vanoce.sh $P > /dev/null                                    # vánoční výzdoba pohledu (jen s assets/vanoce.json)

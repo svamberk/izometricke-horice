@@ -237,7 +237,7 @@ export default function (M, K) {
     const ds = (s1 - s0) / nS, dt = (tb - ta) / nT;
     for (let i = 0; i < nS; i++) for (let j = 0; j < nT; j++) {
       const a = s0 + i * ds + 0.08, b = s0 + (i + 1) * ds - 0.08, c = ta + j * dt + 0.08, d = ta + (j + 1) * dt - 0.08;
-      const aw = [K.hash(a, c) < 0.2 ? 0.5 : 0, 1, 0, 0];
+      const aw = K.zare(0.2, a, c, 0.5);
       K.quad('X', G, [a, c, hAt(c) + 0.07], [b, c, hAt(c) + 0.07], [b, d, hAt(d) + 0.07], [a, d, hAt(d) + 0.07], SVETLIK, aw);
     }
   };

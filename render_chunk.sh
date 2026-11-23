@@ -15,8 +15,9 @@ for s in $V; do
   elif [ "${s#kasna_}" != "$s" ]; then    # průhledná vrstva vody a chrličů kašny (kasna_<období>) a jejího nasvícení (kasna_lights)
     rm -rf $D/tiles_$s$S; M=kasna; Z=${s#kasna_}; [ "$s" = kasna_lights ] && { M=kasna_lights; Z=summer; }
     node render.mjs mpp=0.2 dir=$D out=$D/tiles_$s$S season=$Z mode=$M alpha=1 $G | grep -c dlaždice || true
-  elif [ "$s" = lights ]; then
-    node render.mjs mpp=0.2 dir=$D out=$D/tiles_lights$S season=autumn mode=lights alpha=1 $G | grep -c dlaždice
+  elif [ "$s" = lights ] || [ "$s" = lampy ] || [ "$s" = okna ]; then   # lampy, okna = noční vrstvy podle hodin (jen na vyžádání, ve výchozích variantách nejsou)
+    [ "$s" = lights ] || rm -rf $D/tiles_$s$S   # po výpadku rendereru nesmí zůstat dlaždice z minulého běhu
+    node render.mjs mpp=0.2 dir=$D out=$D/tiles_$s$S season=autumn mode=$s alpha=1 $G | grep -c dlaždice
   else
     node render.mjs mpp=0.2 dir=$D out=$D/tiles_$s$S season=$s alpha=1 $G | grep -c dlaždice
   fi
