@@ -219,6 +219,14 @@ barev nástrojem `fasada_barva.py`, výpočty ve scéně).
 - Ověřeno: vrstva s vodou přes vypuštěnou kašnu dává pixelově stejný obraz jako dřívější dlaždice. Mimo kašnu se základní
   dlaždice nezměnily.
 
+## Zamčené palety vrstev (23. 11. 2026)
+
+- `assets/palety.json`: palety zveřejněné mapy po vrstvách. `dzi.py` je použije místo nového výpočtu, protože pár jiných
+  oken dokázalo přebarvit celé střechy.
+- Zámek se sám neobnovuje, nové barvy se převedou na nejbližší barvy staré palety. Po změně barev je potřeba smazat klíče
+  přestavěného čtverce (`tiles/c0_1/summer`, `p1/tiles/summer`), `dzi.py` jim pak spočítá novou paletu.
+- `nastroje/zamkni_paletu.py` přepisuje celý soubor, proto se spouští jen s kompletním `build/`, který odpovídá zveřejněné mapě.
+
 ## Nástroje
 
 - `nastroje/dom_info.py` – podklady k dominantě (půdorys, laser, ortofoto, výřez renderu).

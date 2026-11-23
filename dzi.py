@@ -18,6 +18,19 @@ def save(im, path):
 OUT = f'{SITE}/tiles'
 
 
+PALETY = None       # schválené barvy vrstev (nastroje/zamkni_paletu.py)
+
+
+def zamcena_paleta(d0, pal):
+    """Výpočet palety je nestabilní: pár jiných oken dokáže přebarvit celé střechy, proto hotová mapa drží schválené barvy."""
+    global PALETY
+    if PALETY is None: PALETY = json.load(open('assets/palety.json')) if os.path.exists('assets/palety.json') else {}
+    z = PALETY.get(d0.removeprefix('site/'))
+    if not z: return pal
+    im = Image.new('P', (1, 1)); im.putpalette(bytes.fromhex(z[0]).ljust(z[1], b'\0'))
+    return im
+
+
 def build(variant, chunk=None):
     src = f'build/tiles_{variant}{SFX}' if not chunk else f'build/c{chunk[0]}_{chunk[1]}/tiles_{variant}{SFX}'
     info = json.load(open(f'{src}/info.json'))
@@ -93,6 +106,7 @@ def build_alpha(variant, chunk, img, info):
     pal = palette_with_water(sample, colors) if not variant.endswith('lights') else sample.quantize(colors=colors - 1, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
     name = f'c{chunk[0]}_{chunk[1]}' if chunk else None
     d0 = f'{OUT}/{name}/{variant}' if name else f'{OUT}/{variant}'
+    pal = zamcena_paleta(d0, pal)
     shutil.rmtree(d0, ignore_errors=True)
     W, H = img.size
     maxl = math.ceil(math.log2(max(W, H)))

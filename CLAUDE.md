@@ -67,6 +67,9 @@ Automaticky z dat vyjde celé město. Ručně je potřeba:
 - **Vánoční výzdoba (volitelné):** `assets/vanoce.json` (ukázka v `priklady/vanoce.json`): `od`/`do` (měsíc-den), `stromy` [[lat, lon]], `kluziste` [{`lat`, `lon`, `d` délka m, `s` šířka m, `a` natočení delší strany ve ° od východu}], `stanky` [{`lat`, `lon` střed řady, `a` směr řady, `n` počet, `w` šířka stánku, `m` mezera}]. Strom, kluziště a stánky jsou 3D ve zvláštní průhledné vrstvě (`render.html` `mode=xmas`, varianty `xmas_winter` se sněhem a `xmas_autumn` bez), renderují se jen dlaždice, kde něco je. Prohlížeč vrstvu zapíná podle data, v menu jde vypnout, kreslí blikající světýlka, bruslaře a večer osvětlené stánky. Po změně `./vanoce.sh` (jen dotčené čtverce ve všech pohledech, pár minut; `postav.sh` a `postav_pohledy.sh` ho pouští samy). Bez souboru zůstává plochý strom z `vanocni_strom` v `mesto.json`.
 - **Les a pole:** maska lesa z ortofota (`nastroje/les.py`), pole ze ZABAGED (`nastroje/zabaged.py`, `nastroje/pole.py`).
   Když les nesedí, uprav prahy barev v `nastroje/les.py` a ověř na `build/orto_cele.jpg`.
+- **Zamčené palety:** `dzi.py` drží barvy zveřejněné mapy z `assets/palety.json` a nové barvy převede na nejbližší staré. Po změně
+  barev (`wc`, `rc`, jiné střechy) smaž klíče přestavěného čtverce (`tiles/c0_1/summer`, `p1/tiles/summer`) a přestav ho.
+  `nastroje/zamkni_paletu.py` přepisuje celý soubor, spouštěj ho jen s kompletním `build/`, který odpovídá zveřejněné mapě.
 
 Rychlá kontrola jednoho místa bez celého čtverce:
 `python prep.py data_c0_-1 0,-1` a `node render.mjs mpp=0.2 dir=build/c0_-1 out=build/test season=summer alpha=1 "tiles=7_3;7_4"`.
