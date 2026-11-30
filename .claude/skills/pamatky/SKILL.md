@@ -30,7 +30,7 @@ platí body níže.
      tedy i sousedé přes šev.
   3. Zveřejněné dlaždice jsou z render stanice. Jiná grafická karta kreslí jiný vzor rozsvícených oken, proto se
      dotčené čtverce renderují také na stanici: commit (se souhlasem uživatele) → `ridic.py zabal <mesto>` →
-     `pripravit` → `render <mesto> --ctverce "i,j;…"` (u Hořic `--pohledy 0,1,2,3`) → `stahni`.
+     `pripravit` → `render <mesto> "--ctverce=i,j;…"` (s rovnítkem, jinak záporné i neprojde) (u Hořic `--pohledy 0,1,2,3`) → `stahni`.
      `ridic.py` je v `izomapa-Horice/nastroje/stanice/`. Dílčí úloha nepřepočítá `preview.py`, `overlay.py`,
      `set_status.py`, `build_html.py` ani vánoční vrstvu. Výsledek proto slož s posledním úplným během a před
      nahráním ho porovnej se živým webem.
@@ -38,4 +38,8 @@ platí body níže.
      scénu jako zákryt, jinak by strom prosvítal modelem. Dokud výzdoba platí, takové čtverce raději odlož.
   5. Barvy: zamčené palety podle `CLAUDE.md`. Město bez `assets/palety.json` nejdřív zamkni podle úplného `build/`
      ze stanice, jinak může přestavba přebarvit střechy v celém čtverci.
+     Paleta (zamčená i čerstvá) může model zkreslit, hlavně v lesnatém čtverci (oranžové střechy do hněda, šedé zdi do oliva):
+     porovnej hotové dlaždice se schváleným náhledem ve všech obdobích a chybějící barvy modelu do palety čtverce doplň
+     (postup a úprava `dzi.py` v `docs/ZMENY.md` v izomapa-Bohunov, hrad Svojanov).
+  6. Model z více budov: `vrsky.json` dá všem `oids` jeden vršek, obrysy nižších budov by pak byly vysoké jako věž.
 - Nic necommituj, nenasazuj ani nepushuj bez souhlasu uživatele. Před nahráním mu ukaž výřezy před / po.
