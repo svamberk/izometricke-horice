@@ -519,20 +519,22 @@ function roofDeco(b, X, eave, rc) {
 // Bez pamatky/schvalene.json (nebo s prázdným seznamem) se mapa kreslí přesně jako dřív.
 const PAM = [];
 let PAM_KIT = null;
+// běžný render dlaždic (jen schválené): chyba v kódu modelu render shodí, jinak by památka v mapě tiše chyběla (náhledy pam=vse, pamatka, pamextra jen zapisují do PAM_LOG)
+const PAM_PRISNE = !PARAMS.pam && !PARAMS.pamatka && !PARAMS.pamextra;
 window.PAM_LOG = []; window.PAM_STATS = {};
 if (PARAMS.pam !== '0') {
   const vse = PARAMS.pam === 'vse' || !!PARAMS.pamatka;
-  const list = [...new Set([...(await fetch(vse ? 'pamatky/seznam.json' : 'pamatky/schvalene.json').then((r) => (r.ok ? r.json() : [])).catch(() => [])),
+  const list = [...new Set([...(await fetch(vse ? 'pamatky/seznam.json' : 'pamatky/schvalene.json').then((r) => (r.ok ? r.json() : [])).catch((e) => { if (PAM_PRISNE) throw e; return []; })),   // rozbitý schvalene.json v přísném renderu = chyba, chybějící = žádné modely
     ...(PARAMS.pamextra ? PARAMS.pamextra.split(',') : [])])];
   const only = PARAMS.pamatka ? new Set(PARAMS.pamatka.split(',')) : null, V = PARAMS.v || Date.now();
-  if (list.length) try { PAM_KIT = (await import(`./pamatky/_kit.js?v=${V}`)).makeKit; } catch (e) { window.PAM_LOG.push(`_kit.js: ${e.message}`); }
+  if (list.length) try { PAM_KIT = (await import(`./pamatky/_kit.js?v=${V}`)).makeKit; } catch (e) { window.PAM_LOG.push(`_kit.js: ${e.message}`); if (PAM_PRISNE) throw e; }
   for (const s of PAM_KIT ? list : []) {
     if (only && !only.has(s)) continue;
     if (!/^[a-z0-9-]{1,40}$/.test(s)) { window.PAM_LOG.push(`${s}: neplatný název (jen a–z, 0–9, pomlčka)`); continue; }
-    let d; try { d = await fetch(`pamatky/${s}.json?v=${V}`).then((r) => r.json()); } catch (e) { window.PAM_LOG.push(`${s}.json: ${e.message}`); continue; }
+    let d; try { d = await fetch(`pamatky/${s}.json?v=${V}`).then((r) => r.json()); } catch (e) { window.PAM_LOG.push(`${s}.json: ${e.message}`); if (PAM_PRISNE) throw e; continue; }
     const dosah = (d.budovy || []).length ? HE + 120 : HE;           // samostatná stavba (sloup) jen uvnitř výřezu
     if (!d.ram || !d.bod || Math.abs(d.bod[0] - OFFX) > dosah || Math.abs(d.bod[1] - OFFY) > dosah) continue;   // mimo tento čtverec
-    let fn; try { fn = (await import(`./pamatky/${s}.js?v=${V}`)).default; } catch (e) { window.PAM_LOG.push(`${s}.js: ${e.message}`); console.log('PAMATKA CHYBA', s, e.message); continue; }
+    let fn; try { fn = (await import(`./pamatky/${s}.js?v=${V}`)).default; } catch (e) { window.PAM_LOG.push(`${s}.js: ${e.message}`); console.log('PAMATKA CHYBA', s, e.message); if (PAM_PRISNE) throw e; continue; }
     PAM.push({ s, d, fn, kus: [], rings: (d.budovy || []).map((q) => q.ring.map(([x, y]) => [x - OFFX, y - OFFY])) });
   }
   // vnitřní bod budovy: těžiště největšího trojúhelníku z triangulace půdorysu
@@ -578,7 +580,7 @@ function pamModely(W, R, X) {
     const n0 = W.p.length + R.p.length + X.p.length, z0 = [W.p.length, R.p.length, X.p.length];
     try { q.fn(M, PAM_KIT({ THREE, W, R, X, pushTri, vyska: pamVyska, sezona: SEASON, noc: LIGHTS, stromy: scene.trees,
       vrstva: LAMPY ? 'lampy' : OKNA ? 'okna' : '', oknoId: did ? did | 0x8000 : 0, oknoK: dk, oznac: () => ozn(W, did, dk, stena++, 1) }, M)); }
-    catch (e) { window.PAM_LOG.push(`${q.s}: ${e.stack || e.message}`); console.log('PAMATKA CHYBA', q.s, e.stack || e.message); }
+    catch (e) { window.PAM_LOG.push(`${q.s}: ${e.stack || e.message}`); console.log('PAMATKA CHYBA', q.s, e.stack || e.message); if (PAM_PRISNE) throw e; }
     ozn(W, did, dk, stena++, 1);
     // skutečný vršek a obálka modelu (pro obrys při najetí myší: pamatky/pred_po.mjs -> pamatky/vrsky.json -> prep.py)
     let top = -1e9, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;

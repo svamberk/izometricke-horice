@@ -30,7 +30,8 @@ for P in $POHLEDY; do
   SITE=site; S=""; [ "$P" = 0 ] || { SITE=site/p$P; S="_p$P"; }
   KEEP=""
   for c in $PLAN; do
-    python prep.py $(dir $c) $c > /dev/null 2>&1 && echo "pohled $P scéna $c"
+    OUT=$(python prep.py $(dir $c) $c 2>&1) || { printf '%s\n' "$OUT" | tail -n 20 >&2; echo "CHYBA: scéna $c pohledu $P (prep.py), vánoční vrstva se nekreslí" >&2; exit 1; }   # chyba scény = konec, ne render ze staré scény
+    echo "pohled $P scéna $c"
     ./render_chunk.sh $c xmas_winter xmas_autumn
     D=$( [ "$c" = "0,0" ] && echo build || echo build/c$(echo $c | tr ',' '_') )
     OK=""; for x in xmas_winter xmas_autumn; do ls $D/tiles_$x$S/*.png > /dev/null 2>&1 && OK="$OK $x"; done      # bez dlaždic (nic ve čtverci) = bez vrstvy
@@ -40,8 +41,8 @@ for P in $POHLEDY; do
     KEEP="$KEEP $c"
   done
   # z tiles.json pohledu pryč vrstvy čtverců, kde už výzdoba není
-  [ -f $SITE/tiles.json ] && python - $SITE/tiles.json $KEEP <<'PY'
-import json, sys
+  if [ -f $SITE/tiles.json ]; then python - $SITE/tiles.json $KEEP <<'PY'
+import json, os, sys
 path, keep = sys.argv[1], set(sys.argv[2:])
 t = json.load(open(path))
 def clean(d, key):
@@ -49,8 +50,10 @@ def clean(d, key):
         if v in d and key not in keep: del d[v]; print('odstraněno', path, key, v)
 clean(t, '0,0')
 for ch in t.get('chunks', {}).values(): clean(ch, f"{ch['chunk'][0]},{ch['chunk'][1]}")
-json.dump(t, open(path, 'w'))
+with open(path + '.tmp', 'w') as f: json.dump(t, f)
+os.replace(path + '.tmp', path)   # atomicky: přerušení uprostřed zápisu nenechá rozbitý tiles.json (prázdný web)
 PY
+  fi
 done
 unset IZO_POHLED
 # scény čtverců s výzdobou zpět na výchozí pohled (build/ pro další úpravy)

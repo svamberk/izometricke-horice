@@ -153,4 +153,5 @@ if __name__ == '__main__':
         info = json.load(open(f'build/tiles_autumn{SFX}/info.json'))
         out['base'] = {'x0': info['x0'], 'y1': info['y1'], 'mpp': info['mpp'], 'status': CHUNKS[(0, 0)]}
         for v in variants: out[v] = build(v)
-    json.dump(out, open(path, 'w'))
+    with open(path + '.tmp', 'w') as f: json.dump(out, f)
+    os.replace(path + '.tmp', path)   # atomicky: přerušení uprostřed zápisu nenechá rozbitý tiles.json (prázdný web)

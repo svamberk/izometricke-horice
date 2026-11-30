@@ -59,6 +59,10 @@ Automaticky z dat vyjde celé město. Ručně je potřeba:
     [lat, lon]] pískové plochy, `namesti` [polygony] dlážděné průjezdy jako plocha parkoviště; `assets/oblasti.json` změřené stromy z ortofota.
   Napárování na budovu: bod uvnitř půdorysu, jinak největší budova do 25 m (`match_doms` v `prep.py`).
   Ukázka je v `priklady/dominanty.json`.
+- **Modely památek** („Udělej modely památek“) → `pamatky/` (skill `pamatky`, agenti `modelar` a `reserser`, návod
+  `pamatky/README.md` a `pamatky/ZADANI_MODELARE.md`). Schvaluje jen uživatel v dashboardu (`npm run pamatky`). V tomto
+  forku nepoužívej `pamatky/render_mapa.sh` ani upstreamovou `pamatky/_kit.js` (noční okna podle hodin), postup do mapy
+  je ve skillu `.claude/skills/pamatky/SKILL.md`.
 - **Příběhy míst** → `mista.json`: `[{"nazev", "lat", "lon", "text"}]`. Texty piš jen z ověřených zdrojů (web obce,
   Památkový katalog, Wikipedie s odkazem). Když si nejsi jistý, zeptej se uživatele. Nic si nevymýšlej.
   Ukázka je v `priklady/mista.json`.
@@ -89,6 +93,10 @@ Ukazuj uživateli výřezy před a po.
 - Funguje jen v Česku (ČÚZK). Pro jinou zemi řekni, co chybí: laserové výšky, ortofoto, ZABAGED.
 - Hosting řeší uživatel. Výsledek je statická složka `site/`. Doporuč jen, ať zvolí hosting, který zvládne hodně souborů
   (hlášení nepřesností potřebují server, viz výše).
+- **Dotazy na cizí servery jsou za uživatele, ne za autora šablony.** `User-Agent`, `Referer` ani kontakt v kódu nesmí obsahovat
+  `github.com/adamklatovsky/izomapa`, jméno ani e-mail autora: stížnosti a blokace provozovatele zdroje by šly za ním. Piš
+  `izomapa-<co>/1.0` a jako odkaz web mapy (`url` v `mesto.json`) nebo repozitář uživatele. Klíče, účty a souhlasy k datům (API klíč,
+  odběr, smlouva) si uživatel vyřizuje sám na sebe; klíč ani přístup jiné mapy nepoužívej.
 
 ## Jak to funguje (pro úpravy kódu)
 

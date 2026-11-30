@@ -29,7 +29,7 @@ hotovou mapu (`./postav.sh`).
 node pamatky/nahled.mjs <slug>                        # 4. model pamatky/<slug>.js a jeho náhled (pár sekund)
 node pamatky/pred_po.mjs                              # 5. snímky před / po pro dashboard
 npm run pamatky                                       # 6. dashboard na http://127.0.0.1:8792: Schváleno / Předělat / Později
-pamatky/render_mapa.sh                                # 7. render čtverců se schválenými modely (summer = jen léto)
+# 7. do mapy: v tomto forku postup ze skillu pamatky (.claude/skills/pamatky/SKILL.md), ne pamatky/render_mapa.sh
 ```
 
 1. **Kandidáti** (`kandidati.py`): kulturní památky ÚSKP z Wikidat v rozsahu mapy, dominanty z `assets/dominanty.json`
@@ -51,7 +51,8 @@ pamatky/render_mapa.sh                                # 7. render čtverců se s
    **Schvaluje člověk, ne agent.** Popisky skupin můžete nastavit v `pamatky/skupiny.json`, třeba
    `{"1. výběr": "Náměstí a okolí", "2. výběr": "Kostely a kaple"}` (klíč = `"skupina"` v `pamatky/<slug>.json`,
    nastaví ho `sestav.py --novy … --skupina "2. výběr"`).
-7. **Do mapy** (`render_mapa.sh`): ze schválených udělá `pamatky/schvalene.json`, doplní vršky modelů pro obrys při
+7. **Do mapy** (v tomto forku postup ze skillu `pamatky`, ne `render_mapa.sh`: ten přestaví jen výchozí pohled
+   a nepřepočítá noční ani vánoční vrstvy). V šabloně `render_mapa.sh` ze schválených udělá `pamatky/schvalene.json`, doplní vršky modelů pro obrys při
    najetí myší, připraví a vyrenderuje celé čtverce, kterých se schválené modely týkají (i sousedy přes šev), a obnoví
    dlaždice, náhled a klikací vrstvu. Nic nenasazuje. Jen vybrané čtverce: `CTVERCE="0,0 1,0" pamatky/render_mapa.sh`.
 
@@ -120,7 +121,7 @@ modely je řeší přes rámce.
 - barvy: `K.c`, `K.sv(barva, k)` světlejší/tmavší, `K.mix`, paleta `K.C` (omitka, piskovec, zula, cihla, tasky, bridlice,
   med, plech, zlato, sklo…).
 - nízká úroveň: `K.tri(buf, F, [s,t,h]×3, barva, aw)`, `K.quad(…)`. Bufery: `'X'` pevné tvary (aw [svítí v noci, 1, sníh
-  nahoře, 0]), `'R'` střechy (sníh na šikmých plochách; aw.x > 0.5 = řady tašek), `'W'` zdi s texturou oken.
+  nahoře, 0]; okna jen přes `K.okna` nebo `K.zare`, ať v noci zhasínají podle hodin), `'R'` střechy (sníh na šikmých plochách; aw.x > 0.5 = řady tašek), `'W'` zdi s texturou oken.
 - drobné objekty (`import { socha, kasna, kriz, pomnik, bozimuka, kaplicka, plastika, strom, sokl } from './_drobne.js'`):
   tvar stojí v bodě památky, posun `o.ds`/`o.dt`, natočení `o.a` (výchozí líc k jihozápadu, k divákovi mapy).
 

@@ -12,9 +12,11 @@ for p, d in dirs:
     t.setdefault('base', {})['status'] = st
     t['ver'] = ver; t['pohledy'] = views
     for c in t.get('chunks', {}).values(): c['status'] = st
-    json.dump(t, open(f'{d}/tiles.json', 'w'))
+    with open(f'{d}/tiles.json.tmp', 'w') as f: json.dump(t, f)
+    os.replace(f'{d}/tiles.json.tmp', f'{d}/tiles.json')   # atomicky: přerušení nenechá nečitelný soubor (prázdný web)
     o = json.load(open(f'{d}/overlay.json'))
     o['chunks'] = {k: st for k in o.get('chunks', {})}
-    json.dump(o, open(f'{d}/overlay.json', 'w'), separators=(',', ':'), ensure_ascii=False)
+    with open(f'{d}/overlay.json.tmp', 'w') as f: json.dump(o, f, separators=(',', ':'), ensure_ascii=False)
+    os.replace(f'{d}/overlay.json.tmp', f'{d}/overlay.json')
     print('stav', st, d, 'čtverců', len(t.get('chunks', {})) + 1)
 print('pohledy', views)

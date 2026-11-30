@@ -245,6 +245,30 @@ barev nástrojem `fasada_barva.py`, výpočty ve scéně).
 - Výpočetní stanice spouští vlastní postup a noční vrstvy z tohoto stavu sama nevyrobí. Než se z něj zabalí nový balíček,
   musí umět průchody `lampy`, `okna` a `nastroje/noc.py`, jinak výsledek noční hladiny ztratí.
 
+## Pojistky stavby a modelů památek (30. 11. 2026)
+
+Převzaté opravy z upstreamu (`f18f586`, `3f057b2`, `c419e3b`, `abc981c`, část `5e2482f`) a vlastní úpravy. Vzhled mapy se
+nemění (dlaždice ověřené bajtově proti stavu před úpravou).
+
+- Dashboard památek (`nastroje/pamatky_server.mjs`) nepřepíše nečitelný `rozhodnuti.json` jediným záznamem (dřív by zmizela
+  všechna schválení), zapisuje přes `.tmp` a čeština v komentáři se nerozbije. `pamatky/pred_po.mjs` přeskočí slug bez `.json`.
+- Podklady památek se po výpadku sítě nerozbijí (`podklady_laser.py` stahuje přes `.part` a rozbaluje vedle, `podklady_fotky.py`
+  maže staré fotky až po stažení nových, `podklady_orto.py` stáhne ortofoto znovu, když se po změně `oids` změní výřez; dřív
+  kreslil obrysy na starý snímek posunuté a zvětšené). User-Agent pro Wikimedii je `izomapa-pamatky/1.0 (web mapy)`, `novy_mesto.py` má
+  `izomapa-novy-mesto/1.0`: dotazy jdou za uživatele, ne za autora šablony (pravidlo v `CLAUDE.md`). Testy bez sítě:
+  `tests/test-pamatky-server.mjs`, `tests/test_podklady_pamatek.py`.
+- Chyby stavby se nespolknou: `render_chunk.sh` posílá výpis `render.mjs` do `build/…/render_<varianta>.log` a pád rendereru
+  zastaví stavbu i u vrstev, které smějí mít 0 dlaždic (vánoční vrstva, kašna). Selhaný `prep.py` zastaví stavební skripty
+  i `vanoce.sh`. Dřív se kreslilo ze staré scény a `vanoce.sh` mohl tiše smazat vánoční vrstvu z `tiles.json`.
+- `render.html`: chyba v kódu schváleného modelu památky shodí běžný render dlaždic (`PAM_PRISNE`), aby model v mapě tiše
+  nechyběl. Náhledy a dashboard (`pam=vse`, `pamatka`, `pamextra`) chyby dál jen zapisují.
+- `site/tiles.json` a `overlay.json` se zapisují atomicky (`dzi.py`, `set_status.py`, `vanoce.sh`). Výpočetní stanice
+  (`dzi_par.py`) zatím ne, pracuje jen ve své pracovní kopii.
+- Vstup „Udělej modely památek“: skill `.claude/skills/pamatky/SKILL.md` a agenti `modelar` a `reserser` upravení pro tento
+  fork (bez `pamatky/render_mapa.sh`, noční okna podle hodin, záloha `pamatky/vrsky.json`), poznámky v `pamatky/README.md`
+  a `pamatky/ZADANI_MODELARE.md`.
+- `pamatky/render_mapa.sh` se odmítne spustit: přestavěl by jen výchozí pohled bez nočních a vánočních vrstev.
+
 ## Nástroje
 
 - `nastroje/dom_info.py` – podklady k dominantě (půdorys, laser, ortofoto, výřez renderu).

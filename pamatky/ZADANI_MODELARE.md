@@ -6,6 +6,9 @@ Komunikuj s uživatelem česky a věcně. Než začneš, přečti si celé `pama
 
 ## Role
 
+V Claude Code jsou modelář a rešeršér připravení jako agenti `modelar` a `reserser` (`.claude/agents/`), koordinátor je
+hlavní session (skill `pamatky`, `.claude/skills/pamatky/SKILL.md`). Jinde je spouštěj s tímto zadáním.
+
 - **Koordinátor** (hlavní agent, se kterým uživatel mluví): vybere s uživatelem stavby, připraví podklady, rozdělí práci,
   hlídá kvalitu a úspornost, vyrobí snímky před / po, pustí dashboard a po schválení render. Sám modeluje jen tehdy,
   když nemůže spouštět další agenty (pak jde stavbu po stavbě).
@@ -32,9 +35,9 @@ Komunikuj s uživatelem česky a věcně. Než začneš, přečti si celé `pama
    odkaz a řekni, ať u každé stavby klikne **Schváleno / Předělat / Později** a k „Předělat“ napíše proč.
    **Nikdy neschvaluj sám a nezapisuj rozhodnutí do `rozhodnuti.json` za uživatele.**
 6. Komentáře z `podklady-soukrome/pamatky/rozhodnuti.json` (stav `predelat`) předej modelářům, po opravě znovu `pred_po.mjs`.
-7. Až uživatel schválí, `pamatky/render_mapa.sh` (na pozadí, celé čtverce; s `summer` jen léto na rychlou kontrolu),
-   pak `npm run nahled` a ukaž výsledek na mapě. Obrys při najetí myší zkontroluj v prohlížeči.
-   Nic nenasazuj, to dělá uživatel.
+7. Až uživatel schválí, postup „Do mapy“ ze skillu `pamatky` (`.claude/skills/pamatky/SKILL.md`). V tomto forku ne
+   `pamatky/render_mapa.sh`: ten přestaví jen výchozí pohled a nepřepočítá noční ani vánoční vrstvy. Pak `npm run nahled`
+   a ukaž výsledek na mapě. Obrys při najetí myší zkontroluj v prohlížeči. Nic nenasazuj, to dělá uživatel.
 
 ## Fronta (aby dva modeláři nedělali totéž)
 
@@ -74,6 +77,8 @@ Modelář si další stavbu vezme tak, že v pořadí najde první slug bez zám
   i detail od ~0,15 m (členění oken, ciferníky, sochy a reliéfy na fasádě, zábradlí); do ~25 tis., velké stavby do ~50 tis.
   Tlumené barvy jako zbytek mapy.
 - Řadové domy: štítové zdi u sousedů bez oken (`hrana.soused`), do sousedů nezasahovat.
+- Okna, která v noci svítí, jen přes `K.okna` (`sviti`) nebo `K.zare(sv, a, b)`: noční vrstvy je pak zhasínají podle
+  hodin. Ruční `aw` [1, …] v `K.tri` / `K.quad` by svítilo celou noc.
 - **Nikdy neobkresluj z Google Maps, Apple Maps ani Mapy.cz** (podmínky to zakazují) a jejich snímky nestahuj.
   Podklad jsou fotky (uživatele, nebo volně licencované z Commons), ortofoto a laser ČÚZK.
 - Fotky a podklady patří jen do `podklady-soukrome/` a `fotky/` (mimo git). Nic necommituj, nenasazuj, nepushuj.

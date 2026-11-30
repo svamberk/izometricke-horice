@@ -16,7 +16,7 @@ if [ "$1" != render ]; then
   [ -f build/les_maska.png ] || python nastroje/les.py                                     # les podle ortofota
   [ -f assets/zabaged.json ] || { python nastroje/zabaged.py && python nastroje/pole.py; } # pole a louky
 fi
-for c in $CH; do python prep.py $(dir $c) $c > /dev/null && echo "scéna $c"; done
+for c in $CH; do python prep.py $(dir $c) $c > /dev/null; echo "scéna $c"; done
 for c in $CH; do ./render_chunk.sh $c; ./render_chunk.sh $c lampy okna; done
 rm -rf site/tiles && mkdir -p site/tiles && rm -f site/tiles.json
 python dzi.py

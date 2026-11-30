@@ -11,6 +11,8 @@
 # (bod do HALF + MARGIN + 120 m od středu čtverce, tedy i sousedé, kteří kreslí okrajový pás).
 # Průběh: build/pamatky_render.log (poslední řádek HOTOVO pamatky).
 set -e
+# Fork: tenhle skript přestaví jen výchozí pohled a nepřepočítá noční vrstvy (lampy, okna) ani vánoční vrstvu.
+echo "pamatky/render_mapa.sh se v tomto forku nepoužívá, postup do mapy je v .claude/skills/pamatky/SKILL.md"; exit 1
 cd "$(dirname "$0")/.."
 if [ -f .venv/bin/activate ]; then . .venv/bin/activate; else . .venv/Scripts/activate; fi   # Windows: Scripts
 export PYTHONUTF8=1
@@ -54,5 +56,15 @@ for C in $CT; do
 done
 python preview.py
 python overlay.py
-cp pamatky/schvalene.json build/pamatky_vykresleno.json
+# co je v dlaždicích: po plném běhu přesně schválené, po dílčím (CTVERCE, část variant) se staré jen doplní,
+# jinak by model se zrušeným schválením z nevykreslených čtverců vypadl z výběru a zůstal v dlaždicích
+if [ -z "${CTVERCE:-}" ] && [ "$V" = "autumn winter spring summer lights" ]; then
+  cp pamatky/schvalene.json build/pamatky_vykresleno.json
+else
+  python -c "
+import json, os
+S = set(json.load(open('pamatky/schvalene.json', encoding='utf-8')))
+if os.path.exists('build/pamatky_vykresleno.json'): S |= set(json.load(open('build/pamatky_vykresleno.json', encoding='utf-8')))
+json.dump(sorted(S), open('build/pamatky_vykresleno.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)"
+fi
 echo HOTOVO pamatky

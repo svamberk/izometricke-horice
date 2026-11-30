@@ -72,17 +72,20 @@ def run(slug, B, D, R=None):
     R = R or max(45.0, L * 0.85 + 22)
     lat, lon = LAT0 + by / KY, LON0 + bx / KX
     dl, dla = R / KX, R / KY
-    raw = os.path.join(d, 'orto_raw.jpg')
-    if not os.path.exists(raw) or os.path.getsize(raw) < 5000 or '--znovu' in sys.argv:
+    raw = os.path.join(d, 'orto_raw.jpg'); rbox = raw[:-4] + '.bbox'
+    bbox = f'{lat - dla},{lon - dl},{lat + dla},{lon + dl}'
+    # uložený snímek jen pro stejný výřez: po změně oids (jiný rám, střed a poloměr) by obrysy seděly na starém snímku posunuté a zvětšené
+    stary = open(rbox).read() if os.path.exists(rbox) else None
+    if not os.path.exists(raw) or os.path.getsize(raw) < 5000 or '--znovu' in sys.argv or stary != bbox:
         q = urllib.parse.urlencode({'SERVICE': 'WMS', 'VERSION': '1.3.0', 'REQUEST': 'GetMap', 'LAYERS': '0', 'STYLES': '', 'CRS': 'EPSG:4326',
-                                    'BBOX': f'{lat - dla},{lon - dl},{lat + dla},{lon + dl}', 'WIDTH': S, 'HEIGHT': S, 'FORMAT': 'image/jpeg'})
+                                    'BBOX': bbox, 'WIDTH': S, 'HEIGHT': S, 'FORMAT': 'image/jpeg'})
         for k in range(4):
             try:
                 data = urllib.request.urlopen(urllib.request.Request(WMS + '?' + q, headers={'User-Agent': 'izomapa-pamatky/0.1 (orthophoto)'}), timeout=90).read(); break
             except Exception:
                 if k == 3: raise
                 time.sleep(5 * (k + 1))
-        open(raw, 'wb').write(data)
+        open(raw, 'wb').write(data); open(rbox, 'w').write(bbox)
     im = Image.open(raw).convert('RGB'); dr = ImageDraw.Draw(im)
     f13 = pismo(13); f20 = pismo(20)
     X = lambda x, y: ((x - (bx - R)) / (2 * R) * S, ((by + R) - y) / (2 * R) * S)

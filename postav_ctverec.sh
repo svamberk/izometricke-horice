@@ -12,7 +12,7 @@ if [ "$C" = "0,0" ]; then D=data; else D=data_$K; fi
 for P in 0 1 2 3; do
   export IZO_POHLED=$P; S=site; [ "$P" = 0 ] || S=site/p$P
   [ -f $S/tiles.json ] || continue                    # pohled není postavený
-  python prep.py $D $C > /dev/null && echo "pohled $P scéna $C"
+  python prep.py $D $C > /dev/null; echo "pohled $P scéna $C"
   ./render_chunk.sh $C; ./render_chunk.sh $C lampy okna
   if [ "$C" = "0,0" ]; then python dzi.py; else python dzi.py --chunk $C; fi
   python nastroje/noc.py $C                           # noční okna podle hodin
