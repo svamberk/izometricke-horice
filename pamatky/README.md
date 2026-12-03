@@ -64,6 +64,7 @@ Modely i podklady jsou data vašeho města: `pamatky/<slug>.js|json`, `seznam.js
 - `pamatky/<slug>.json` – napárování na budovy z dat (`oids`, stačí začátek oid), bod (`lat`, `lon`) a rám. Doplňuje ho
   `sestav.py`. Drobná památka bez budovy má `oids: []` a kreslí se v bodě. Bod z Wikidat bývá o pár metrů vedle:
   ověřte ho na `orto.jpg`, opravte `lat`/`lon` a spusťte `sestav.py <slug>`.
+  `karta` (nepovinné) = název na kartě u dílů bez názvu v datech, když se má lišit od `nazev` (stejný jako místo v `mista.json`).
 - `pamatky/<slug>.js` – model: `export default function (M, K) { … }` (ES modul, smí importovat jen `./_drobne.js`).
 - `render.html` načte seznam, ke každé památce `<slug>.json` a `<slug>.js`. Budovy scény, jejichž vnitřní bod leží
   v některém půdorysu `budovy[].ring`, se nekreslí obecně (ani věže a komíny dominant), místo nich se jednou zavolá

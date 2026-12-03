@@ -268,6 +268,10 @@ nemění (dlaždice ověřené bajtově proti stavu před úpravou).
   fork (bez `pamatky/render_mapa.sh`, noční okna podle hodin, záloha `pamatky/vrsky.json`), poznámky v `pamatky/README.md`
   a `pamatky/ZADANI_MODELARE.md`.
 - `pamatky/render_mapa.sh` se odmítne spustit: přestavěl by jen výchozí pohled bez nočních a vánočních vrstev.
+- **Jméno na kartě (1. 12. 2026):** budova schváleného modelu, která jinak nemá název (data, místa, obchod, areál), má na kartě název
+  modelu (`overlay.py`, `"karta"`, jinak `"nazev"` v `pamatky/<slug>.json`): křídlo a hospodářská budova zámku, přední trakt muzea
+  a zvonice v Jeřicích. Když má mít karta jiný název než model (aby seděla s hlavní budovou a příběhem z `mista.json`), je v klíči
+  `"karta"`. Do vyhledávání se název modelu nepřidává.
 
 ## Nástroje
 

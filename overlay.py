@@ -66,6 +66,9 @@ AREA_TREE = shapely.STRtree([a[2] for a in AREAS]) if AREAS else None
 PL_TREE = shapely.STRtree([shapely.geometry.Point(p[0], p[1]) for p in PLACES_DB]) if PLACES_DB else None
 
 ONE_BUILDING = set(MESTO.get('jedna_budova', []))      # dominanty se zónami střech: v prepu samostatné díly, na mapě jedna budova
+# schválené modely památek: budova, která jinak nemá název, má na kartě název modelu ("karta", jinak "nazev" v pamatky/<slug>.json)
+_schv = json.load(open('pamatky/schvalene.json', encoding='utf-8')) if os.path.exists('pamatky/schvalene.json') else []
+PAM_NAZEV = [(o, d.get('karta') or d['nazev']) for d in (json.load(open(f'pamatky/{s}.json', encoding='utf-8')) for s in _schv) for o in d['oids'] if o]
 
 
 def merge_parts(bs):
@@ -130,6 +133,7 @@ for chunk in chunks:
         for a in b['addr']:
             addr_index.append([a, K, cxi, cyi, len(buildings)])
         if name: addr_index.append([name, K, cxi, cyi, len(buildings), 'budova'])
+        else: name = next((n for o, n in PAM_NAZEV if str(b.get('oid')).startswith(o)), None)   # název modelu jen na kartu: hledání by jinak skočilo na první díl památky
         buildings.append({k: v for k, v in {
             'pl': pl,
             'id': f"{K}:{b['id']}", 'oid': b.get('oid'), 'hull': [[round(x), round(y)] for x, y in list(hull.exterior.coords)[:-1]], 'd': d,
