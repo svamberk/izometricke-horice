@@ -203,6 +203,7 @@ for name, lat, lon, text in PLACES:
 # místo patří budově, v jejímž půdorysu (do 1 m) leží jeho špendlík, a dílům téže stavby (stejné oid, schválený model nebo název,
 # nebo oid v "budovy" místa v mista.json);
 # jiná budova, která špendlík na obrázku jen zakrývá (obrys i s výškou, prohlížeč bere místo podle něj), ho dostane do "np" a kartu si nevezme
+# (i když špendlík neleží na žádné budově: vesnice, park, kašna; kartu pak nenese nic kromě budovy se stejným názvem nebo z "budovy")
 def _v_obrysu(x, y, P):                                # stejně jako inPoly v app.html
     c, j = False, len(P) - 1
     for i in range(len(P)):
@@ -215,7 +216,6 @@ _ft = shapely.STRtree([f for _, f in foot]) if foot else None
 for p in places if _ft is not None else []:
     pt = shapely.geometry.Point(*map(float, to_local(p['lon'], p['lat'])))
     own = [foot[i][0] for i in _ft.query(pt, predicate='dwithin', distance=1.0)]
-    if not own: continue                                # špendlík mimo půdorysy budov: jako dřív
     vl = list(own)                                      # vlastníci místa a díly téže stavby: klik na popisek otevře kartu jen jim (app.html ownerOf)
     for i in _ft.query(pt, predicate='dwithin', distance=35.0):
         b = foot[i][0]
@@ -226,7 +226,7 @@ for p in places if _ft is not None else []:
         if b.get('name') and (b['name'] == p['name'] or any(o.get('name') == b['name'] for o in own)): vl.append(b); continue
         if any(str(b.get('oid')).startswith(o) for o in MISTO_BUDOVY.get(p['name'], [])): vl.append(b); continue
         b.setdefault('np', []).append(p['name'])
-    p['vl'] = sorted(o['id'] for o in vl)
+    if vl: p['vl'] = sorted(o['id'] for o in vl)
 print('budov, které nesou cizí místo jen na obrázku:', sum('np' in b for b, _ in foot))
 for n, oids in MISTO_BUDOVY.items():                  # oid z Overture se po aktualizaci dat může změnit a výjimka by tiše přestala platit
     for o in oids:

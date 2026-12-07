@@ -286,6 +286,13 @@ nemění (dlaždice ověřené bajtově proti stavu před úpravou).
   je posunutý do něj, aby kartu kostela v pohledu 3 nenesl dům Husova 650.
   `np` je v souborech čtverců každého pohledu, proto `postav_ctverec.sh` v otočených pohledech u ostatních čtverců nechává
   dosavadní stromy, ale budovy bere nové (`nastroje/overlay_budovy.py`); dřív vracel celé staré soubory.
+- **Špendlík mimo budovy (7. 12. 2026):** místo, jehož špendlík neleží na žádné budově (vesnice, park, kašna), si už nevezme
+  budova, která špendlík na obrázku jen zakrývá: dostane `"np"` stejně jako u míst s vlastní budovou (`overlay.py`). Kartu takového
+  místa nese jen budova se stejným názvem nebo z `"budovy"`, jinak se ukáže samotná karta místa (popisek, klik vedle budov).
+  V otočených pohledech tak domy přestaly nést kartu vesnice (v pohledech 1–3 dohromady 17 případů: Bašnice, Chlum, Chvalina,
+  Chloumek, Lukavec, Rašín, Vinice, Třebnouševes, Červená Třemešná, Dobrá Voda, Bílsko) a dům u rozhledny kartu rozhledny.
+  Špendlík Kaple Panny Marie Hlohové ležel 11,5 m od kapličky, je posunutý do ní (50.37813, 15.63563, v půdorysu stavby
+  RÚIAN 45921237 na st. p. č. 1876), takže klik na kapličku ukáže její příběh.
 
 ## Nástroje
 

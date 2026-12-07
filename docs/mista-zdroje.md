@@ -220,6 +220,9 @@ zdroj se může mýlit.
 - https://www.horice.org/cestni-obcane/ms-10194
 - https://www.kudyznudy.cz/akce/josef-ladislav-jandera-rodak-ktery-nezapomnel
 - *Ověření (opraveno):* Chyba: „socha byla vysvěcena už roku 1767“. Wikipedie píše jen, že socha U hlohu tu stála před rokem 1767, o vysvěcení nemluví. Opraveno. Doplnil jsem spoluzakladatele, strýce J. J. Kučeru (Wikipedie), protože kapli nepostavil Jandera sám. Profesuru matematiky Wikipedie u kaple neuvádí, dokládá ji kudyznudy.cz („profesor matematiky na pražské univerzitě“), proto je mezi zdroji. Roky 1776–1857, první čestný měšťan 1855 a silnice jsou z horice.org, empír, čtverec, 1826, cholera, hloh, lípy a památka 2016 z Wikipedie. Seznam památek a Wikidata jsem ze zdrojů vyřadil, text nedokládají.
+- *Poloha (7. 12. 2026):* špendlík ležel 11,5 m jihozápadně od kapličky (na travnatém okraji u polní cesty), je posunutý
+  do jejího půdorysu (50.37813, 15.63563): stavba RÚIAN 45921237 na st. p. č. 1876 (v OSM cesta 271456482 s `ref:ruian:building`),
+  souřadnice z `docs/dominanty-podklady.md`. Na ortofotu ČÚZK je kaplička schovaná pod korunou stromu (`docs/KONTROLA.md`).
 
 ## Rozhledna Hořický chlum
 
