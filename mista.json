@@ -69,7 +69,8 @@
   "nazev": "Zámek",
   "lat": 50.370194,
   "lon": 15.635765,
-  "text": "K zámku čp. 1 patří přízemní budova gotické tvrze s klenutými sklepy, kolem které za Smiřických v 16. století vznikl renesanční zámek. Po Bílé hoře ho získal Albrecht z Valdštejna a po něm Strozziové, jejichž nadace podporovala válečné invalidy; jejich erb zdobí vstupní portál. Po požáru roku 1749 byl zámek barokně přestavěn. Roku 1775 ho dobyli vzbouření sedláci a vynutili si lejstro o zrušení poddanství a roboty. Od roku 1945 tu sídlila správa státních lesů, v roce 2017 ho koupilo město a od roku 2018 v něm sídlí Museum Czech Road Racing."
+  "text": "K zámku čp. 1 patří přízemní budova gotické tvrze s klenutými sklepy, kolem které za Smiřických v 16. století vznikl renesanční zámek. Po Bílé hoře ho získal Albrecht z Valdštejna a po něm Strozziové, jejichž nadace podporovala válečné invalidy; jejich erb zdobí vstupní portál. Po požáru roku 1749 byl zámek barokně přestavěn. Roku 1775 ho dobyli vzbouření sedláci a vynutili si lejstro o zrušení poddanství a roboty. Od roku 1945 tu sídlila správa státních lesů, v roce 2017 ho koupilo město a od roku 2018 v něm sídlí Museum Czech Road Racing.",
+  "budovy": ["bf994574"]
  },
  {
   "nazev": "Pivovar",
@@ -91,8 +92,8 @@
  },
  {
   "nazev": "Evangelický kostel",
-  "lat": 50.361814,
-  "lon": 15.631554,
+  "lat": 50.361832,
+  "lon": 15.631634,
   "text": "První evangelické bohoslužby se v Hořicích konaly roku 1871 v bytě, další pak v hostinci. Kazatel František Dvořák navrhl v roce 1881, ke stému výročí tolerančního patentu, založit fond na vlastní modlitebnu. Sbor pak roku 1888 koupil rozestavěný dům od podnikatele Horkého a 2. září ho slavnostně otevřel. V roce 1909 byla modlitebna přistavěna směrem do zahrady. Roku 1925 sbor koupil protější dům čp. 870 pro faru a 13. ledna 1928 se osamostatnil jako farní sbor Českobratrské církve evangelické."
  },
  {

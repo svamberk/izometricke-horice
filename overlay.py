@@ -69,6 +69,7 @@ ONE_BUILDING = set(MESTO.get('jedna_budova', []))      # dominanty se zónami st
 # schválené modely památek: budova, která jinak nemá název, má na kartě název modelu ("karta", jinak "nazev" v pamatky/<slug>.json)
 _schv = json.load(open('pamatky/schvalene.json', encoding='utf-8')) if os.path.exists('pamatky/schvalene.json') else []
 PAM_NAZEV = [(o, d.get('karta') or d['nazev']) for d in (json.load(open(f'pamatky/{s}.json', encoding='utf-8')) for s in _schv) for o in d['oids'] if o]
+PAM_MODEL = [(o, s) for s in _schv for o in json.load(open(f'pamatky/{s}.json', encoding='utf-8'))['oids'] if o]
 
 
 def merge_parts(bs):
@@ -87,6 +88,7 @@ def merge_parts(bs):
 chunks = [c for c in CHUNKS if os.path.exists(f'{chunk_dir(c)}/info_src.json')]
 CKEY = {c: f'c{c[0]}_{c[1]}' for c in chunks}
 streets, grounds, addr_index = [], [], []
+foot = []                 # (budova na kartu, půdorys ve společných souřadnicích): komu patří špendlík místa
 per_chunk = {}
 water = {}
 bus_route = None
@@ -140,6 +142,7 @@ for chunk in chunks:
             'name': name, 'text': text, 'cls': b['cls'], 'floors': b['floors'], 'h': None if church else b['h'], 'roof': b['roof'], 'addr': b['addr'],
             'lon': b['lon'], 'lat': b['lat'], 'k': K,
         }.items() if v not in (None, [], '')})
+        foot.append((buildings[-1], shapely.make_valid(bpoly)))
 
     chimneys += [list(px(x, y, z)[:2]) + [f'{K}:{bid}'] for x, y, z, bid in src['chimneys']]
 
@@ -176,6 +179,7 @@ for chunk in chunks:
 # místa s krátkým popisem (fakta z dat + ověřené zdroje)
 # místa s krátkým příběhem: mista.json [{"nazev", "lat", "lon", "text"}, ...] (fakta z ověřených zdrojů)
 PLACES = [(m['nazev'], m['lat'], m['lon'], m['text']) for m in json.load(open('mista.json', encoding='utf-8'))] if os.path.exists('mista.json') else []
+MISTO_BUDOVY = {m['nazev']: m.get('budovy', []) for m in json.load(open('mista.json', encoding='utf-8'))} if os.path.exists('mista.json') else {}   # "budovy": [oid] další budovy místa (křídlo zámku)
 def gz(x, y):
     for gr in grounds:
         lx, ly = x - gr['cx'], y - gr['cy']
@@ -195,6 +199,38 @@ for name, lat, lon, text in PLACES:
     if c not in CKEY: continue
     OFF = (0.0, 0.0)
     places.append({'name': name, 'text': text, 'lon': lon, 'lat': lat, 'k': CKEY[c], 'xy': list(px(float(x), float(y), gz(x, y))[:2])})
+
+# místo patří budově, v jejímž půdorysu (do 1 m) leží jeho špendlík, a dílům téže stavby (stejné oid, schválený model nebo název,
+# nebo oid v "budovy" místa v mista.json);
+# jiná budova, která špendlík na obrázku jen zakrývá (obrys i s výškou, prohlížeč bere místo podle něj), ho dostane do "np" a kartu si nevezme
+def _v_obrysu(x, y, P):                                # stejně jako inPoly v app.html
+    c, j = False, len(P) - 1
+    for i in range(len(P)):
+        (xi, yi), (xj, yj) = P[i], P[j]
+        if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi) + xi: c = not c
+        j = i
+    return c
+def _model(b): return next((s for o, s in PAM_MODEL if str(b.get('oid')).startswith(o)), None)
+_ft = shapely.STRtree([f for _, f in foot]) if foot else None
+for p in places if _ft is not None else []:
+    pt = shapely.geometry.Point(*map(float, to_local(p['lon'], p['lat'])))
+    own = [foot[i][0] for i in _ft.query(pt, predicate='dwithin', distance=1.0)]
+    if not own: continue                                # špendlík mimo půdorysy budov: jako dřív
+    vl = list(own)                                      # vlastníci místa a díly téže stavby: klik na popisek otevře kartu jen jim (app.html ownerOf)
+    for i in _ft.query(pt, predicate='dwithin', distance=35.0):
+        b = foot[i][0]
+        if any(b is o for o in own) or math.hypot(b['lat'] - p['lat'], (b['lon'] - p['lon']) * math.cos(p['lat'] * math.pi / 180)) * 111320 >= 35 \
+                or not _v_obrysu(p['xy'][0], p['xy'][1], b['hull']): continue
+        if b.get('oid') and any(o.get('oid') == b['oid'] for o in own): vl.append(b); continue
+        if _model(b) and any(_model(o) == _model(b) for o in own): vl.append(b); continue
+        if b.get('name') and (b['name'] == p['name'] or any(o.get('name') == b['name'] for o in own)): vl.append(b); continue
+        if any(str(b.get('oid')).startswith(o) for o in MISTO_BUDOVY.get(p['name'], [])): vl.append(b); continue
+        b.setdefault('np', []).append(p['name'])
+    p['vl'] = sorted(o['id'] for o in vl)
+print('budov, které nesou cizí místo jen na obrázku:', sum('np' in b for b, _ in foot))
+for n, oids in MISTO_BUDOVY.items():                  # oid z Overture se po aktualizaci dat může změnit a výjimka by tiše přestala platit
+    for o in oids:
+        if not any(str(b.get('oid')).startswith(o) for b, _ in foot): print(f'POZOR: "budovy" místa {n} v mista.json: oid {o} nemá žádná budova')
 
 # sousední mapy (upstream izomapa): mesto.json nebo assets/upresneni.json "sousedi": [{nazev, url, lat, lon, cil: [lat, lon], text}]
 _UPS = json.load(open('assets/upresneni.json', encoding='utf-8')) if os.path.exists('assets/upresneni.json') else {}

@@ -272,6 +272,20 @@ nemění (dlaždice ověřené bajtově proti stavu před úpravou).
   modelu (`overlay.py`, `"karta"`, jinak `"nazev"` v `pamatky/<slug>.json`): křídlo a hospodářská budova zámku, přední trakt muzea
   a zvonice v Jeřicích. Když má mít karta jiný název než model (aby seděla s hlavní budovou a příběhem z `mista.json`), je v klíči
   `"karta"`. Do vyhledávání se název modelu nepřidává.
+- **Cizí karta (4. 12. 2026, z izomapa-Hradec):** budova vpředu, která na obrázku jen zakrývá špendlík sousedního místa (obrys pro
+  klikání je i s výškou), už nenese jeho kartu. Místo patří budově, v jejímž půdorysu (do 1 m) špendlík leží, a dílům téže stavby
+  (stejné oid, schválený model, stejný název nebo oid v nepovinném `"budovy"` místa v `mista.json`). Ostatní dostanou v `overlay.py`
+  klíč `"np"` (v každém pohledu zvlášť) a `placeOf` v `app.html` je přeskočí. Opraveno: Čsl. armády 490 a Karlova 493 (karta
+  Synagogy), Husova 34 a 35 a Jungmannova 605 (Kostel Narození Panny Marie), náměstí Jiřího z Poděbrad 159, 163 a 627 (Městské
+  muzeum a galerie), náměstí Jiřího z Poděbrad 343 (Pranýř, v pohledu 1 Radnice) a dům v Libonicích v pohledu 2 (Libonice).
+  Křídlo zámku (oid `bf994574`) má kartu Zámku dál (`"budovy"`). Místa, jejichž špendlík neleží na žádné budově,
+  beze změny; `overlay.py` vypíše varování, když oid z `"budovy"` nemá žádná budova.
+  Klik na popisek místa (popisky dál propouštějí tah mapou) otevře kartu budovy, která místo nese (`"vl"` u místa
+  v `overlay.json`: špendlík v jejím půdorysu nebo díl téže stavby), ne budovy pod popiskem (`app.html`); bez ní samotnou kartu
+  místa, např. u pranýře před radnicí nebo u vesnic. Špendlík Evangelického kostela ležel 3 m vedle kostela (Husova 649),
+  je posunutý do něj, aby kartu kostela v pohledu 3 nenesl dům Husova 650.
+  `np` je v souborech čtverců každého pohledu, proto `postav_ctverec.sh` v otočených pohledech u ostatních čtverců nechává
+  dosavadní stromy, ale budovy bere nové (`nastroje/overlay_budovy.py`); dřív vracel celé staré soubory.
 
 ## Nástroje
 

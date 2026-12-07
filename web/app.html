@@ -928,11 +928,12 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
     } catch { repMsg('Hlášení teď nejde odeslat (bez připojení?). Zkuste to prosím později.', 'err'); }
     $('reportForm').querySelector('button').disabled = false;
   });
-  // speciální místo k budově: špendlík místa leží v obrysu budovy a budova je do 35 m (OSM má jiné názvy, „sv. Jan Křtitel“)
+  // speciální místo k budově: špendlík místa leží v obrysu budovy a budova je do 35 m (OSM má jiné názvy, „sv. Jan Křtitel“);
+  // b.np = místa jiné stavby, jejichž špendlík budova na obrázku jen zakrývá (overlay.py), ta si nebere
   const geoM = (lat, lon, p) => Math.hypot(lat - p.lat, (lon - p.lon) * Math.cos(p.lat * Math.PI / 180)) * 111320;
   function placeOf(b) {
     let best = null, bd = 35;
-    for (const p of OV.places) { const d = geoM(b.lat, b.lon, p); if (d < bd && inPoly(p.xy[0], p.xy[1], b.hull)) { best = p; bd = d; } }
+    for (const p of OV.places) { if (b.np && b.np.includes(p.name)) continue; const d = geoM(b.lat, b.lon, p); if (d < bd && inPoly(p.xy[0], p.xy[1], b.hull)) { best = p; bd = d; } }
     return best;
   }
   function showBuilding(b) {
@@ -971,10 +972,37 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
   }
 
   const vpToImg = (pos) => { const p = viewer.viewport.viewerElementToViewportCoordinates(pos); return [p.x * W, p.y * W]; };
+  // popisek místa propouští tah mapou (pointer-events: none), klik na něj ale otevře kartu místa, ne budovy pod ním
+  function pinAt(cx, cy) {
+    let hitP = null;
+    for (const p of OV.places) {
+      if (!p.el || !shown(p.k)) continue;
+      const r = p.el.getBoundingClientRect();              // skrytý popisek (oddálení, bez popisků) má šířku 0
+      if (r.width && cx >= r.left && cx <= r.right && cy >= r.top && cy <= r.bottom) hitP = p;   // poslední je navrchu
+    }
+    return hitP;
+  }
+  // budova, která kartu místa nese: špendlík v jejím půdorysu nebo díl téže stavby (pl.vl z overlay.py), a placeOf ji vrací; jinak holá karta
+  // (obrys z obrázku nestačí: kartu vesnice nebo kostela by jinak dostal dům, který popisek zrovna zakrývá)
+  function ownerOf(pl) {
+    if (!pl.vl) return null;
+    let best = null, bd = Infinity;
+    for (const b of grid.get(Math.floor(pl.xy[0] / CELL) + ',' + Math.floor(pl.xy[1] / CELL)) || []) {
+      if (!shown(b.k) || !pl.vl.includes(b.id) || !inPoly(pl.xy[0], pl.xy[1], b.hull) || placeOf(b) !== pl) continue;
+      const d = geoM(b.lat, b.lon, pl); if (d < bd) { best = b; bd = d; }
+    }
+    return best;
+  }
   viewer.addHandler('canvas-click', (e) => {
     if (!e.quick) return;
     const v = MHD.drawn.find((q) => Math.hypot(q[0] - e.position.x, q[1] - e.position.y) < 18);
     if (v) { mhdFollow(v[2]); return; }
+    const o = $('osd').getBoundingClientRect(), pl = pinAt(o.left + e.position.x, o.top + e.position.y);
+    if (pl) {
+      const ob = ownerOf(pl);
+      if (ob) showBuilding(ob); else { state.sel = null; showCard({ title: pl.name, text: pl.text, lon: pl.lon, lat: pl.lat, k: pl.k, rows: [] }); }
+      return;
+    }
     const [ix, iy] = vpToImg(e.position);
     const b = hit(ix, iy);
     if (b) showBuilding(b); else showPoint(ix, iy);
@@ -983,8 +1011,9 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
     if (!$('l-hover').checked || e.pointerType === 'touch') { state.hover = null; return; }
     const r = $('osd').getBoundingClientRect();
     const [ix, iy] = vpToImg(new OpenSeadragon.Point(e.clientX - r.left, e.clientY - r.top));
-    state.hover = hit(ix, iy);
-    $('osd').style.cursor = state.hover ? 'pointer' : '';
+    const pl = pinAt(e.clientX, e.clientY);
+    state.hover = pl ? ownerOf(pl) : hit(ix, iy);
+    $('osd').style.cursor = state.hover || pl ? 'pointer' : '';
   });
 
 

@@ -116,7 +116,10 @@ zdroj se může mýlit.
 
 - http://horice.evangnet.cz/files/500.pdf
 - https://web.archive.org/web/2016/http://horice.evangnet.cz/files/500.pdf
+- https://horice.evangnet.cz/files/904.pdf (poloha: sbor koupil domek čp. 649 v dnešní Husově ulici)
 - *Ověření (opraveno):* Podle textu O. Nekvindy se roku 1871 nejdřív scházeli katolíci k četbě Písma a teprve pak přestoupili. První veřejné evangelické bohoslužby byly 25. 3. 1871 v bytě, další v hostinci U města Plzně. První věta je proto zpřesněna. Ostatní sedí s PDF: fond 1881, koupě rozestavěného domu od Horkého 1888, otevření 2. září, přístavba do zahrady 1909, fara čp. 870 v roce 1925, osamostatnění 13. 1. 1928. Ze zdrojů je vyřazena Wikipedie, která žádné z tvrzení nedokládá (má jen infobox s adresou). Poznámka: PDF na webu sboru teď zase funguje (https vrací PDF). 499 znaků.
+- *Poloha (4. 12. 2026):* špendlík je v půdorysu modlitebny čp. 649 (podle 904.pdf; v RÚIAN stavba občanského vybavení),
+  dřív ležel 3 m vedle ní. Adresa Husova 870 na webu sboru a na Wikipedii je fara naproti, ne kostel.
 
 ## Sochařsko-kamenická škola
 

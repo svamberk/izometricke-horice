@@ -2,7 +2,8 @@
 # Přestaví jeden čtverec ve všech čtyřech pohledech (po úpravě dominant nebo pravidel jen v něm) a obnoví data webu:
 # ./postav_ctverec.sh 0,0        (~15 min na pohled)
 # Ostatní čtverce zůstanou, jak jsou: jejich scény jsou ve výchozím pohledu, proto se u otočených pohledů ponechají
-# jejich dosavadní soubory overlay (stromy u lesních silnic se v každém pohledu snižují jinak).
+# jejich dosavadní stromy v souborech overlay (u lesních silnic se v každém pohledu snižují jinak), budovy se vezmou nové
+# (klíč "np" závisí na pohledu a na mista.json, nastroje/overlay_budovy.py).
 set -e
 cd "$(dirname "$0")"
 if [ -f .venv/Scripts/activate ]; then . .venv/Scripts/activate; else . .venv/bin/activate; fi
@@ -19,7 +20,7 @@ for P in 0 1 2 3; do
   python preview.py > /dev/null
   rm -rf build/overlay_zaloha && mkdir -p build/overlay_zaloha && cp $S/overlay/*.json build/overlay_zaloha/
   python overlay.py > /dev/null
-  if [ "$P" != 0 ]; then for f in build/overlay_zaloha/*.json; do [ "$(basename $f)" = "$K.json" ] || cp $f $S/overlay/; done; fi
+  if [ "$P" != 0 ]; then python nastroje/overlay_budovy.py build/overlay_zaloha $S/overlay $K.json; fi
   echo "pohled $P hotový"
 done
 unset IZO_POHLED
