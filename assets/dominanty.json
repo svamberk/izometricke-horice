@@ -1056,12 +1056,12 @@
   "name": "Nárožní dům s věžičkou (čp. 156)",
   "lat": 50.3688264,
   "lon": 15.6322859,
-  "text": "Podle fotek z Wikimedia Commons (2020): bílý nárožní dům na rohu náměstí a Haberské s nárožním arkýřem a věžičkou s modrou cibulovou bání, červenohnědá střecha (podle ortofota ČÚZK).",
+  "text": "Podle fotek z Wikimedia Commons (2020): bílý nárožní dům na rohu náměstí a Haberské s nárožním arkýřem a věžičkou s modrou cibulovou bání, červenohnědá střecha (podle ortofota ČÚZK). Podle snímků Mapillary (2025, CC BY-SA 4.0): fasáda světle modrá, výlohy v přízemí, věžička s cibulovou bání.",
   "spec": {
    "wc": [
-    236,
-    234,
-    228
+    177,
+    201,
+    221
    ],
    "rc": [
     141,
@@ -1078,29 +1078,31 @@
     {
      "at": "pt",
      "w": 3.0,
-     "h": 15.0,
-     "to": 19.6,
-     "top": "helm",
+     "h": 12.0,
+     "to": 15.5,
+     "top": "onion",
      "tc": [
       46,
       110,
       198
-     ],
-     "round": 1
+     ]
     }
-   ]
+   ],
+   "win": 11,
+   "shop": 1,
+   "fh": 4.5
   }
  },
  {
   "name": "Dům čp. 153 (drogerie Teta, vchod do Potravin Švamberk)",
   "lat": 50.3684177,
   "lon": 15.6318085,
-  "text": "Podle fotek výloh od majitele obchodu (nezveřejněné) a dat (půdorys, výška, ortofoto ČÚZK): šedobéžový dům s lodžiemi nad obchody; v severní části vchod do potravin s oranžovými rámy a začátek štítu ESO market „POTRAVINY ŠVAMBERK“ (červený pás s bílými písmeny, modrý pruh). Celý dům podle fotky majitele prodejny (2022, nezveřejněná): funkcionalistický blok s průběžnými betonovými balkony ve 2. a 3. patře, nad nimi zábradlí terasy a cihlově červené horní patro s bílými okny (laser: vršek 14,4 m).",
+  "text": "Podle fotek výloh od majitele obchodu (nezveřejněné) a dat (půdorys, výška, ortofoto ČÚZK): šedobéžový dům s lodžiemi nad obchody; v severní části vchod do potravin s oranžovými rámy a začátek štítu ESO market „POTRAVINY ŠVAMBERK“ (červený pás s bílými písmeny, modrý pruh). Celý dům podle fotky majitele prodejny (2022, nezveřejněná): funkcionalistický blok s průběžnými betonovými balkony ve 2. a 3. patře, nad nimi zábradlí terasy a cihlově červené horní patro s bílými okny (laser: vršek 14,4 m). Podle snímků Mapillary (2025, CC BY-SA 4.0): fasáda světle šedobéžová, horní patro světle růžové, balkony ve výšce pater ze snímků.",
   "spec": {
    "wc": [
-    168,
-    158,
-    142
+    196,
+    186,
+    180
    ],
    "rc": [
     109,
@@ -1109,7 +1111,7 @@
    ],
    "r": "flat",
    "win": 0,
-   "fh": 2.95,
+   "fh": 3.75,
    "shop": 1,
    "face": [
     50.3685,
@@ -1117,10 +1119,10 @@
    ],
    "balconies": [
     {
-     "side": 0.0,
-     "w": 31.3,
-     "z": 3.9,
-     "d": 1.2,
+     "side": -1.5,
+     "w": 28.3,
+     "z": 4.65,
+     "d": 0.5,
      "rail": "solid",
      "col": [
       176,
@@ -1129,10 +1131,10 @@
      ]
     },
     {
-     "side": 0.0,
-     "w": 31.3,
-     "z": 6.85,
-     "d": 1.2,
+     "side": -1.5,
+     "w": 28.3,
+     "z": 7.6,
+     "d": 0.5,
      "rail": "solid",
      "col": [
       176,
@@ -1141,10 +1143,10 @@
      ]
     },
     {
-     "side": 0.0,
-     "w": 31.3,
-     "z": 11.0,
-     "d": 1.2,
+     "side": -1.5,
+     "w": 28.3,
+     "z": 10.35,
+     "d": 0.5,
      "rail": "solid",
      "col": [
       176,
@@ -1261,14 +1263,14 @@
      ]
     }
    ],
-   "h": 11.0,
+   "h": 11.25,
    "nastavba": {
     "inset": 0.0,
     "h": 3.0,
     "wc": [
-     172,
-     96,
-     78
+     207,
+     174,
+     174
     ],
     "rc": [
      110,
@@ -1282,12 +1284,12 @@
   "name": "Potraviny a pekárna Švamberk (čp. 154)",
   "lat": 50.3685939,
   "lon": 15.6319643,
-  "text": "Podle fotek výloh od majitele obchodu (nezveřejněné) a dat (půdorys, výška, ortofoto ČÚZK): výlohy s oranžovými rámy a polepy (zelenina, mléčné výrobky, pečivo, černý panel „MY PEČEME!“, chléb), nad nimi štít ESO market „ŠVAMBERK – PEKÁRNA – ŠVAMBERK“ a lodžie s květinami. Celý dům podle fotky majitele prodejny (2022, nezveřejněná): funkcionalistický blok s průběžnými betonovými balkony ve 2. a 3. patře, nad nimi zábradlí terasy a cihlově červené horní patro s bílými okny (laser: vršek 14,4 m).",
+  "text": "Podle fotek výloh od majitele obchodu (nezveřejněné) a dat (půdorys, výška, ortofoto ČÚZK): výlohy s oranžovými rámy a polepy (zelenina, mléčné výrobky, pečivo, černý panel „MY PEČEME!“, chléb), nad nimi štít ESO market „ŠVAMBERK – PEKÁRNA – ŠVAMBERK“ a lodžie s květinami. Celý dům podle fotky majitele prodejny (2022, nezveřejněná): funkcionalistický blok s průběžnými betonovými balkony ve 2. a 3. patře, nad nimi zábradlí terasy a cihlově červené horní patro s bílými okny (laser: vršek 14,4 m). Podle snímků Mapillary (2025, CC BY-SA 4.0): fasáda světle šedobéžová, horní patro světle růžové, balkony a štít ve výšce pater ze snímků.",
   "spec": {
    "wc": [
-    168,
-    158,
-    142
+    196,
+    186,
+    180
    ],
    "rc": [
     113,
@@ -1296,7 +1298,7 @@
    ],
    "r": "flat",
    "win": 0,
-   "fh": 2.95,
+   "fh": 3.55,
    "shop": 1,
    "face": [
     50.3685,
@@ -1304,10 +1306,10 @@
    ],
    "balconies": [
     {
-     "side": 1.18,
-     "w": 12.55,
-     "z": 3.9,
-     "d": 1.2,
+     "side": 2.03,
+     "w": 10.85,
+     "z": 4.15,
+     "d": 0.5,
      "rail": "solid",
      "col": [
       176,
@@ -1316,10 +1318,10 @@
      ]
     },
     {
-     "side": 1.18,
-     "w": 12.55,
-     "z": 6.85,
-     "d": 1.2,
+     "side": 2.03,
+     "w": 10.85,
+     "z": 7.1,
+     "d": 0.5,
      "rail": "solid",
      "col": [
       176,
@@ -1328,10 +1330,10 @@
      ]
     },
     {
-     "side": 1.18,
-     "w": 12.55,
-     "z": 11.0,
-     "d": 1.2,
+     "side": 2.03,
+     "w": 10.85,
+     "z": 9.85,
+     "d": 0.5,
      "rail": "solid",
      "col": [
       176,
@@ -1342,9 +1344,9 @@
    ],
    "signs": [
     {
-     "side": 1.18,
-     "w": 12.55,
-     "z": 2.85,
+     "side": 2.03,
+     "w": 10.85,
+     "z": 2.35,
      "h": 1.15,
      "d": 0.3,
      "col": [
@@ -1365,7 +1367,7 @@
         208,
         192
        ],
-       1.6
+       1.38
       ],
       [
        [
@@ -1373,7 +1375,7 @@
         105,
         55
        ],
-       1.7
+       1.47
       ],
       [
        [
@@ -1381,7 +1383,7 @@
         125,
         70
        ],
-       1.7
+       1.47
       ],
       [
        [
@@ -1389,7 +1391,7 @@
         38,
         36
        ],
-       2.4
+       2.07
       ],
       [
        [
@@ -1397,7 +1399,7 @@
         120,
         70
        ],
-       3.0
+       2.59
       ],
       [
        [
@@ -1405,7 +1407,7 @@
         120,
         75
        ],
-       2.15
+       1.86
       ]
      ],
      "frame": [
@@ -1416,14 +1418,14 @@
      "pz": 2.3
     }
    ],
-   "h": 11.0,
+   "h": 10.75,
    "nastavba": {
     "inset": 0.0,
     "h": 3.0,
     "wc": [
-     172,
-     96,
-     78
+     207,
+     174,
+     174
     ],
     "rc": [
      110,
@@ -1437,7 +1439,7 @@
   "name": "Dům čp. 155 (podloubí)",
   "lat": 50.3686898,
   "lon": 15.6321314,
-  "text": "Podle fotky majitele prodejny v sousedním domě (2022, nezveřejněná), laseru a ortofota ČÚZK: zelený dům s podloubím do náměstí, krémové oblouky a římsy, bílá okna, břidlicová sedlová střecha s hřebenem souběžně s náměstím (laser: okap ~10 m, hřeben 15,3 m); zadní křídlo do dvora podle dat.",
+  "text": "Podle fotky majitele prodejny v sousedním domě (2022, nezveřejněná), laseru a ortofota ČÚZK: zelený dům s podloubím do náměstí, krémové oblouky a římsy, bílá okna, břidlicová sedlová střecha s hřebenem souběžně s náměstím (laser: okap ~10 m, hřeben 15,3 m); zadní křídlo do dvora podle dat. Podle snímků Mapillary (2025, CC BY-SA 4.0): šalvějově zelená fasáda, podloubí se třemi oblouky, lizény, šedá střecha.",
   "spec": {
    "wc": [
     226,
@@ -1445,15 +1447,15 @@
     204
    ],
    "rc": [
-    104,
-    108,
-    116
+    128,
+    130,
+    136
    ],
    "face": [
     50.3685,
     15.6325
    ],
-   "fh": 3.2,
+   "fh": 4.6,
    "zones": [
     {
      "poly": [
@@ -1478,14 +1480,14 @@
      "r": "gabled",
      "rh": 5.4,
      "wc": [
-      143,
-      196,
-      160
+      174,
+      198,
+      173
      ],
      "rc": [
-      104,
-      108,
-      116
+      128,
+      130,
+      136
      ]
     }
    ],
@@ -1504,11 +1506,11 @@
      "panels": [
       [
        [
-        143,
-        196,
-        160
+        174,
+        198,
+        173
        ],
-       0.6
+       0.9
       ],
       [
        [
@@ -1516,31 +1518,15 @@
         68,
         66
        ],
-       2.4
+       3.8
       ],
       [
        [
-        143,
-        196,
-        160
+        174,
+        198,
+        173
        ],
-       0.75
-      ],
-      [
-       [
-        66,
-        68,
-        66
-       ],
-       2.4
-      ],
-      [
-       [
-        143,
-        196,
-        160
-       ],
-       0.75
+       1.75
       ],
       [
        [
@@ -1548,31 +1534,15 @@
         68,
         66
        ],
-       2.4
+       3.8
       ],
       [
        [
-        143,
-        196,
-        160
+        174,
+        198,
+        173
        ],
-       0.75
-      ],
-      [
-       [
-        66,
-        68,
-        66
-       ],
-       2.4
-      ],
-      [
-       [
-        143,
-        196,
-        160
-       ],
-       0.75
+       1.75
       ],
       [
        [
@@ -1580,23 +1550,15 @@
         68,
         66
        ],
-       2.4
+       3.8
       ],
       [
        [
-        143,
-        196,
-        160
+        174,
+        198,
+        173
        ],
-       0.75
-      ],
-      [
-       [
-        143,
-        196,
-        160
-       ],
-       0.25
+       0.8
       ]
      ],
      "frame": [
@@ -1606,7 +1568,22 @@
      ],
      "pz": 3.3
     }
-   ]
+   ],
+   "lisenes": {
+    "on": [
+     "front"
+    ],
+    "sp": 3.0,
+    "w": 1.4,
+    "d": 0.05,
+    "z0": 5.6,
+    "top": "none",
+    "col": [
+     206,
+     215,
+     207
+    ]
+   }
   }
  },
  {
@@ -2084,5 +2061,1743 @@
    "win": 11,
    "fh": 4.3
   }
+ },
+ {
+  "name": "Dům čp. 147",
+  "lat": 50.3679122,
+  "lon": 15.6315149,
+  "text": "Podle snímků Mapillary (2024–2025, CC BY-SA 4.0), ortofota a laseru ČÚZK: mátově šedá fasáda, výlohy, okap ~9,3 m, nad římsou strmý hnědý plechový pás, za ním plochá střecha.",
+  "spec": {
+   "wc": [
+    210,
+    217,
+    210
+   ],
+   "rc": [
+    145,
+    141,
+    147
+   ],
+   "r": "flat",
+   "h": 9.6,
+   "rh": 0,
+   "win": 11,
+   "face": [
+    50.3678659,
+    15.6316984
+   ],
+   "shop": 1,
+   "zones": [
+    {
+     "poly": [
+      [
+       50.3679453,
+       15.6315726
+      ],
+      [
+       50.3679424,
+       15.631574
+      ],
+      [
+       50.3678657,
+       15.6315364
+      ],
+      [
+       50.3678762,
+       15.6314899
+      ],
+      [
+       50.3679544,
+       15.6315283
+      ]
+     ],
+     "h": 9.3,
+     "r": "gabled",
+     "rh": 2.0,
+     "rc": [
+      120,
+      92,
+      78
+     ]
+    }
+   ],
+   "jedna": 1,
+   "fh": 4.6
+  },
+  "zdroj": "mapillary_2025"
+ },
+ {
+  "name": "Dům čp. 148",
+  "lat": 50.3680095,
+  "lon": 15.6315634,
+  "text": "Podle snímků Mapillary (2024–2025, CC BY-SA 4.0), ortofota a laseru ČÚZK: krémový dům s cihlově červenými poli v patře a okrovým parterem, výlohy a průjezd, okap ~10 m, sedlová střecha souběžně s náměstím, terakotová taška.",
+  "spec": {
+   "wc": [
+    220,
+    182,
+    166
+   ],
+   "rc": [
+    168,
+    85,
+    94
+   ],
+   "r": "gabled",
+   "h": 4.4,
+   "rh": 3.0,
+   "win": 11,
+   "face": [
+    50.3679584,
+    15.6317586
+   ],
+   "shop": 1,
+   "zones": [
+    {
+     "poly": [
+      [
+       50.3680555,
+       15.6316337
+      ],
+      [
+       50.3679453,
+       15.6315726
+      ],
+      [
+       50.3679813,
+       15.6313983
+      ],
+      [
+       50.3680942,
+       15.6314608
+      ]
+     ],
+     "h": 10.0,
+     "r": "gabled",
+     "rh": 5.5,
+     "rc": [
+      182,
+      96,
+      64
+     ]
+    }
+   ],
+   "jedna": 1,
+   "fh": 4.6
+  },
+  "zdroj": "mapillary_2025"
+ },
+ {
+  "name": "Dům čp. 149",
+  "lat": 50.3681106,
+  "lon": 15.63162,
+  "text": "Podle snímků Mapillary (2024–2025, CC BY-SA 4.0), ortofota a laseru ČÚZK: pískově šedá fasáda s cihlovými poli, výlohy, okap ~9,5 m, sedlová střecha souběžně s náměstím.",
+  "spec": {
+   "wc": [
+    204,
+    195,
+    181
+   ],
+   "rc": [
+    171,
+    96,
+    66
+   ],
+   "r": "gabled",
+   "h": 8.75,
+   "rh": 3.75,
+   "win": 11,
+   "face": [
+    50.3680565,
+    15.6318233
+   ],
+   "shop": 1,
+   "zones": [
+    {
+     "poly": [
+      [
+       50.3680953,
+       15.6314624
+      ],
+      [
+       50.3681888,
+       15.6315136
+      ],
+      [
+       50.368161,
+       15.6316368
+      ],
+      [
+       50.3681464,
+       15.6316844
+      ],
+      [
+       50.3680567,
+       15.6316353
+      ]
+     ],
+     "h": 9.5,
+     "r": "gabled",
+     "rh": 5.5,
+     "osa": "napric"
+    }
+   ],
+   "jedna": 1,
+   "fh": 4.6
+  },
+  "zdroj": "mapillary_2025"
+ },
+ {
+  "name": "Dům čp. 646",
+  "lat": 50.368194,
+  "lon": 15.6316735,
+  "text": "Podle snímků Mapillary (2024–2025, CC BY-SA 4.0), ortofota a laseru ČÚZK: společná fasáda s čp. 150, výlohy, okap ~10,3 m, sedlová střecha souběžně s náměstím.",
+  "spec": {
+   "wc": [
+    199,
+    191,
+    186
+   ],
+   "rc": [
+    147,
+    91,
+    78
+   ],
+   "r": "gabled",
+   "h": 9.08,
+   "rh": 2.52,
+   "win": 11,
+   "face": [
+    50.3681327,
+    15.6318757
+   ],
+   "shop": 1,
+   "zones": [
+    {
+     "poly": [
+      [
+       50.3682188,
+       15.6317398
+      ],
+      [
+       50.3681452,
+       15.631683
+      ],
+      [
+       50.3681802,
+       15.6315687
+      ],
+      [
+       50.368201,
+       15.6315826
+      ],
+      [
+       50.3682145,
+       15.6315322
+      ],
+      [
+       50.3682656,
+       15.6315716
+      ]
+     ],
+     "h": 10.3,
+     "r": "gabled",
+     "rh": 5.5,
+     "osa": "napric",
+     "rc": [
+      150,
+      88,
+      72
+     ]
+    }
+   ],
+   "jedna": 1,
+   "fh": 4.6
+  },
+  "zdroj": "mapillary_2025"
+ },
+ {
+  "name": "Dům čp. 150",
+  "lat": 50.3682548,
+  "lon": 15.6317203,
+  "text": "Podle snímků Mapillary (2024–2025, CC BY-SA 4.0), ortofota a laseru ČÚZK: společná fasáda s čp. 646, výlohy, okap ~10,3 m, sedlová střecha souběžně s náměstím.",
+  "spec": {
+   "wc": [
+    203,
+    199,
+    193
+   ],
+   "rc": [
+    139,
+    96,
+    81
+   ],
+   "r": "gabled",
+   "h": 10.3,
+   "rh": 2.54,
+   "win": 11,
+   "face": [
+    50.3681939,
+    15.6319202
+   ],
+   "shop": 1,
+   "zones": [
+    {
+     "poly": [
+      [
+       50.368267,
+       15.6317767
+      ],
+      [
+       50.3682188,
+       15.6317398
+      ],
+      [
+       50.3682674,
+       15.631573
+      ],
+      [
+       50.3683142,
+       15.6316088
+      ]
+     ],
+     "h": 10.3,
+     "r": "gabled",
+     "rh": 5.5,
+     "osa": "napric",
+     "rc": [
+      150,
+      88,
+      72
+     ]
+    }
+   ],
+   "jedna": 1,
+   "fh": 4.6
+  },
+  "zdroj": "mapillary_2025"
+ },
+ {
+  "name": "Dům čp. 157",
+  "lat": 50.3689461,
+  "lon": 15.6323929,
+  "text": "Podle snímků Mapillary (2024–2025, CC BY-SA 4.0), ortofota a laseru ČÚZK: starorůžová fasáda, přízemí, patro a mezipatro, okap ~9 m, nízká šedá střecha za stupňovitou atikou.",
+  "spec": {
+   "wc": [
+    212,
+    161,
+    156
+   ],
+   "rc": [
+    97,
+    110,
+    122
+   ],
+   "r": "hipped",
+   "h": 8.45,
+   "rh": 4.25,
+   "win": 11,
+   "face": [
+    50.3688816,
+    15.6325459
+   ],
+   "zones": [
+    {
+     "poly": [
+      [
+       50.3689898,
+       15.6324817
+      ],
+      [
+       50.3689574,
+       15.6324519
+      ],
+      [
+       50.3689565,
+       15.6324544
+      ],
+      [
+       50.3689056,
+       15.6324018
+      ],
+      [
+       50.3688746,
+       15.6323628
+      ],
+      [
+       50.3689405,
+       15.6322283
+      ],
+      [
+       50.3689699,
+       15.6322654
+      ],
+      [
+       50.3690087,
+       15.6323055
+      ],
+      [
+       50.3690094,
+       15.6323035
+      ],
+      [
+       50.3690481,
+       15.632339
+      ]
+     ],
+     "h": 9.0,
+     "r": "gabled",
+     "rh": 3.5
+    }
+   ],
+   "jedna": 1,
+   "fh": 3.0
+  },
+  "zdroj": "mapillary_2025"
+ },
+ {
+  "name": "Dům čp. 158",
+  "lat": 50.3690307,
+  "lon": 15.6324735,
+  "text": "Podle snímků Mapillary (2024–2025, CC BY-SA 4.0), ortofota a laseru ČÚZK: krémová fasáda, okap ~6,5 m, mansardová střecha z měděně červenohnědého plechu společná s čp. 392.",
+  "spec": {
+   "wc": [
+    213,
+    202,
+    181
+   ],
+   "rc": [
+    175,
+    175,
+    170
+   ],
+   "r": "flat",
+   "h": 3.5,
+   "rh": 0,
+   "win": 11,
+   "face": [
+    50.3689659,
+    15.6326307
+   ],
+   "zones": [
+    {
+     "poly": [
+      [
+       50.3689898,
+       15.6324817
+      ],
+      [
+       50.3690526,
+       15.6323269
+      ],
+      [
+       50.3691075,
+       15.6323841
+      ],
+      [
+       50.3690413,
+       15.6325354
+      ]
+     ],
+     "h": 6.5,
+     "r": "gabled",
+     "rh": 5.0,
+     "osa": "napric",
+     "rc": [
+      150,
+      82,
+      58
+     ]
+    }
+   ],
+   "jedna": 1,
+   "fh": 3.25
+  },
+  "zdroj": "mapillary_2025"
+ },
+ {
+  "name": "Dům čp. 392",
+  "lat": 50.3690809,
+  "lon": 15.6325257,
+  "text": "Podle snímků Mapillary (2024–2025, CC BY-SA 4.0), ortofota a laseru ČÚZK: světle šedobéžová fasáda, průjezd, okap ~6,5 m, mansardová střecha společná s čp. 158.",
+  "spec": {
+   "wc": [
+    213,
+    204,
+    197
+   ],
+   "rc": [
+    150,
+    150,
+    150
+   ],
+   "r": "flat",
+   "h": 3.5,
+   "rh": 0,
+   "win": 11,
+   "face": [
+    50.3690171,
+    15.6326812
+   ],
+   "zones": [
+    {
+     "poly": [
+      [
+       50.3690906,
+       15.6325864
+      ],
+      [
+       50.3690413,
+       15.6325354
+      ],
+      [
+       50.3691061,
+       15.6323826
+      ],
+      [
+       50.3691573,
+       15.6324357
+      ]
+     ],
+     "h": 6.5,
+     "r": "gabled",
+     "rh": 5.0,
+     "osa": "napric",
+     "rc": [
+      150,
+      82,
+      58
+     ]
+    }
+   ],
+   "jedna": 1,
+   "fh": 3.25
+  },
+  "zdroj": "mapillary_2025"
+ },
+ {
+  "name": "Dům čp. 159",
+  "lat": 50.3691666,
+  "lon": 15.632612,
+  "text": "Podle snímků Mapillary (2024–2025, CC BY-SA 4.0), ortofota a laseru ČÚZK: světle modrá fasáda, výlohy a průjezd, okap ~8 m, nízký šedý svah do náměstí bez štítu.",
+  "spec": {
+   "wc": [
+    183,
+    199,
+    214
+   ],
+   "rc": [
+    139,
+    139,
+    144
+   ],
+   "r": "flat",
+   "h": 8.0,
+   "rh": 0,
+   "win": 11,
+   "face": [
+    50.3691043,
+    15.6327671
+   ],
+   "shop": 1,
+   "zones": [
+    {
+     "poly": [
+      [
+       50.3692134,
+       15.6327087
+      ],
+      [
+       50.3690906,
+       15.6325864
+      ],
+      [
+       50.3691218,
+       15.6325171
+      ],
+      [
+       50.3692383,
+       15.6326332
+      ]
+     ],
+     "h": 8.0,
+     "r": "gabled",
+     "rh": 2.0,
+     "rc": [
+      105,
+      108,
+      114
+     ]
+    }
+   ],
+   "jedna": 1,
+   "fh": 4.0
+  },
+  "zdroj": "mapillary_2025"
+ },
+ {
+  "name": "Dům čp. 627",
+  "lat": 50.3694212,
+  "lon": 15.6328556,
+  "text": "Podle snímků Mapillary (2024–2025, CC BY-SA 4.0), ortofota a laseru ČÚZK: lososová fasáda, průjezd, okap ~8,2 m, antracitová sedlová střecha souběžně s náměstím.",
+  "spec": {
+   "wc": [
+    227,
+    171,
+    151
+   ],
+   "rc": [
+    85,
+    91,
+    104
+   ],
+   "r": "gabled",
+   "h": 8.9,
+   "rh": 4.25,
+   "win": 11,
+   "face": [
+    50.3693577,
+    15.6330147
+   ],
+   "zones": [
+    {
+     "poly": [
+      [
+       50.3694507,
+       15.6326692
+      ],
+      [
+       50.3694426,
+       15.6326885
+      ],
+      [
+       50.3695046,
+       15.6327448
+      ],
+      [
+       50.3694471,
+       15.6329339
+      ],
+      [
+       50.3693651,
+       15.6328574
+      ],
+      [
+       50.3694298,
+       15.6326478
+      ]
+     ],
+     "h": 8.9,
+     "r": "gabled",
+     "rh": 4.5,
+     "osa": "napric",
+     "rc": [
+      70,
+      74,
+      82
+     ]
+    }
+   ],
+   "jedna": 1,
+   "fh": 4.45
+  },
+  "zdroj": "mapillary_2025"
+ },
+ {
+  "name": "Dům čp. 163",
+  "lat": 50.3695127,
+  "lon": 15.6329404,
+  "text": "Podle snímků Mapillary (2024–2025, CC BY-SA 4.0), ortofota a laseru ČÚZK: modrošedá fasáda, 5 os, okap ~8,3 m, tmavá sedlová střecha souběžně s náměstím.",
+  "spec": {
+   "wc": [
+    194,
+    202,
+    209
+   ],
+   "rc": [
+    76,
+    83,
+    93
+   ],
+   "r": "gabled",
+   "h": 8.1,
+   "rh": 4.5,
+   "win": 11,
+   "face": [
+    50.3694497,
+    15.6331029
+   ],
+   "zones": [
+    {
+     "poly": [
+      [
+       50.369553,
+       15.6330316
+      ],
+      [
+       50.3694424,
+       15.6329295
+      ],
+      [
+       50.369504,
+       15.6327277
+      ],
+      [
+       50.3695564,
+       15.6327753
+      ],
+      [
+       50.3695446,
+       15.6328053
+      ],
+      [
+       50.3696028,
+       15.6328607
+      ]
+     ],
+     "h": 8.3,
+     "r": "gabled",
+     "rh": 5.0,
+     "rc": [
+      52,
+      55,
+      60
+     ]
+    }
+   ],
+   "jedna": 1,
+   "fh": 4.15
+  },
+  "zdroj": "mapillary_2025"
+ },
+ {
+  "name": "Dům čp. 164",
+  "lat": 50.3696041,
+  "lon": 15.6330215,
+  "text": "Podle snímků Mapillary (2024–2025, CC BY-SA 4.0), ortofota a laseru ČÚZK: krémová fasáda, průjezd, okap ~8,6 m s atikou, mělký světle šedý svah do náměstí.",
+  "spec": {
+   "wc": [
+    221,
+    212,
+    204
+   ],
+   "rc": [
+    143,
+    126,
+    128
+   ],
+   "r": "gabled",
+   "h": 7.88,
+   "rh": 2.52,
+   "win": 11,
+   "face": [
+    50.3695413,
+    15.6331889
+   ],
+   "zones": [
+    {
+     "poly": [
+      [
+       50.3696308,
+       15.6330918
+      ],
+      [
+       50.3695518,
+       15.6330256
+      ],
+      [
+       50.3695786,
+       15.6329361
+      ],
+      [
+       50.3696576,
+       15.6330024
+      ]
+     ],
+     "h": 9.5,
+     "r": "gabled",
+     "rh": 1.8,
+     "rc": [
+      205,
+      205,
+      205
+     ]
+    }
+   ],
+   "jedna": 1,
+   "fh": 4.6
+  },
+  "zdroj": "mapillary_2025"
+ },
+ {
+  "name": "Dům čp. 166",
+  "lat": 50.3696975,
+  "lon": 15.63311,
+  "text": "Podle snímků Mapillary (2024–2025, CC BY-SA 4.0), ortofota a laseru ČÚZK: starorůžová fasáda, výlohy, okap ~9,4 m, sedlová střecha souběžně s náměstím, hnědočervená taška.",
+  "spec": {
+   "wc": [
+    209,
+    169,
+    163
+   ],
+   "rc": [
+    168,
+    92,
+    54
+   ],
+   "r": "gabled",
+   "h": 8.77,
+   "rh": 4.5,
+   "win": 11,
+   "face": [
+    50.3696312,
+    15.6332743
+   ],
+   "shop": 1,
+   "zones": [
+    {
+     "poly": [
+      [
+       50.3697353,
+       15.6332047
+      ],
+      [
+       50.3696273,
+       15.6330933
+      ],
+      [
+       50.3696593,
+       15.6329898
+      ],
+      [
+       50.3696798,
+       15.6330128
+      ],
+      [
+       50.369709,
+       15.6329143
+      ],
+      [
+       50.3698028,
+       15.6330112
+      ]
+     ],
+     "h": 8.8,
+     "r": "gabled",
+     "rh": 6.0,
+     "osa": "napric",
+     "rc": [
+      130,
+      70,
+      55
+     ]
+    }
+   ],
+   "jedna": 1,
+   "fh": 4.4,
+   "simp": 1.5
+  },
+  "zdroj": "mapillary_2025"
+ },
+ {
+  "name": "Dům čp. 167",
+  "lat": 50.3698602,
+  "lon": 15.633277,
+  "text": "Podle snímků Mapillary (2024–2025, CC BY-SA 4.0), ortofota a laseru ČÚZK: lososová fasáda, okap ~10 m, sedlová střecha souběžně s náměstím, červená taška.",
+  "spec": {
+   "wc": [
+    223,
+    195,
+    182
+   ],
+   "rc": [
+    177,
+    99,
+    61
+   ],
+   "r": "gabled",
+   "h": 10.0,
+   "rh": 4.03,
+   "win": 11,
+   "face": [
+    50.3697859,
+    15.6334537
+   ],
+   "zones": [
+    {
+     "poly": [
+      [
+       50.3698078,
+       15.6332737
+      ],
+      [
+       50.3698423,
+       15.6331823
+      ],
+      [
+       50.3698797,
+       15.6330944
+      ],
+      [
+       50.3699478,
+       15.6331646
+      ],
+      [
+       50.3698826,
+       15.6333507
+      ]
+     ],
+     "h": 10.0,
+     "r": "gabled",
+     "rh": 5.5,
+     "osa": "napric"
+    }
+   ],
+   "jedna": 1,
+   "fh": 4.6
+  },
+  "zdroj": "mapillary_2025"
+ },
+ {
+  "name": "Dům čp. 200",
+  "lat": 50.3697859,
+  "lon": 15.6332008,
+  "text": "Podle snímků Mapillary (2024–2025, CC BY-SA 4.0), ortofota a laseru ČÚZK: secesní krémová fasáda s vlnitou atikou, výlohy, okap ~8 m, sedlová střecha souběžně s náměstím.",
+  "spec": {
+   "wc": [
+    213,
+    209,
+    198
+   ],
+   "rc": [
+    156,
+    90,
+    71
+   ],
+   "r": "gabled",
+   "h": 8.0,
+   "rh": 4.03,
+   "win": 11,
+   "face": [
+    50.3696483,
+    15.6332907
+   ],
+   "shop": 1,
+   "zones": [
+    {
+     "poly": [
+      [
+       50.3698078,
+       15.6332737
+      ],
+      [
+       50.3697343,
+       15.6331987
+      ],
+      [
+       50.3697553,
+       15.6331386
+      ],
+      [
+       50.3697933,
+       15.6330484
+      ],
+      [
+       50.3698644,
+       15.633121
+      ]
+     ],
+     "h": 8.0,
+     "r": "gabled",
+     "rh": 5.0,
+     "osa": "napric"
+    }
+   ],
+   "jedna": 1,
+   "fh": 4.0
+  },
+  "zdroj": "mapillary_2025"
+ },
+ {
+  "name": "Dům čp. 226",
+  "lat": 50.3696215,
+  "lon": 15.6337283,
+  "text": "Podle snímků Mapillary (2024–2025, CC BY-SA 4.0), ortofota a laseru ČÚZK: nárožní světle žlutý dům s 8 osami a portálem se sochou, okap ~7,5 m, světle šedá valbová střecha.",
+  "spec": {
+   "wc": [
+    230,
+    220,
+    190
+   ],
+   "rc": [
+    200,
+    200,
+    196
+   ],
+   "r": "hipped",
+   "h": 7.5,
+   "rh": 4.5,
+   "win": 11,
+   "face": [
+    50.3696483,
+    15.6332907
+   ],
+   "fh": 3.75
+  },
+  "zdroj": "mapillary_2025"
+ },
+ {
+  "name": "Dům čp. 227",
+  "lat": 50.3695518,
+  "lon": 15.6336801,
+  "text": "Podle snímků Mapillary (2024–2025, CC BY-SA 4.0), ortofota a laseru ČÚZK: okrově béžová fasáda, 2 patra, okap ~11,5 m, světle šedá sedlová střecha souběžně s náměstím (nižší jistota).",
+  "spec": {
+   "wc": [
+    200,
+    178,
+    146
+   ],
+   "rc": [
+    148,
+    148,
+    153
+   ],
+   "r": "gabled",
+   "h": 11.5,
+   "rh": 3.52,
+   "win": 11,
+   "face": [
+    50.3696483,
+    15.6332907
+   ],
+   "shop": 1,
+   "zones": [
+    {
+     "poly": [
+      [
+       50.3695896,
+       15.6337139
+      ],
+      [
+       50.3695585,
+       15.6338233
+      ],
+      [
+       50.3694979,
+       15.6337815
+      ],
+      [
+       50.3695265,
+       15.6336165
+      ],
+      [
+       50.3695991,
+       15.6336664
+      ]
+     ],
+     "h": 11.5,
+     "r": "gabled",
+     "rh": 4.5,
+     "osa": "napric",
+     "rc": [
+      190,
+      190,
+      186
+     ]
+    }
+   ],
+   "jedna": 1,
+   "fh": 3.83
+  },
+  "zdroj": "mapillary_2025"
+ },
+ {
+  "name": "Dům čp. 228",
+  "lat": 50.3694453,
+  "lon": 15.6336058,
+  "text": "Podle snímků Mapillary (2024–2025, CC BY-SA 4.0), ortofota a laseru ČÚZK: okrová fasáda, okap ~7,5 m, tmavá sedlová střecha souběžně s náměstím (nižší jistota).",
+  "spec": {
+   "wc": [
+    208,
+    172,
+    130
+   ],
+   "rc": [
+    114,
+    78,
+    87
+   ],
+   "r": "gabled",
+   "h": 7.25,
+   "rh": 4.5,
+   "win": 11,
+   "face": [
+    50.369589,
+    15.6332336
+   ],
+   "zones": [
+    {
+     "poly": [
+      [
+       50.3695201,
+       15.6336523
+      ],
+      [
+       50.3694815,
+       15.6337857
+      ],
+      [
+       50.3693464,
+       15.6336909
+      ],
+      [
+       50.3693864,
+       15.6335182
+      ],
+      [
+       50.3695265,
+       15.6336165
+      ]
+     ],
+     "h": 7.5,
+     "r": "gabled",
+     "rh": 5.0,
+     "rc": [
+      60,
+      58,
+      62
+     ]
+    }
+   ],
+   "jedna": 1,
+   "fh": 3.75
+  },
+  "zdroj": "mapillary_2025"
+ },
+ {
+  "name": "Dům čp. 229",
+  "lat": 50.3693152,
+  "lon": 15.6335154,
+  "text": "Podle snímků Mapillary (2024–2025, CC BY-SA 4.0), ortofota a laseru ČÚZK: bílá fasáda se starorůžovými poli, červeně krytý obloukový vikýř, okap ~7,5 m, rezavě hnědá střecha souběžně s náměstím.",
+  "spec": {
+   "wc": [
+    215,
+    190,
+    170
+   ],
+   "rc": [
+    148,
+    111,
+    111
+   ],
+   "r": "gabled",
+   "h": 7.3,
+   "rh": 4.5,
+   "win": 11,
+   "face": [
+    50.3694658,
+    15.6331181
+   ],
+   "shop": 1,
+   "zones": [
+    {
+     "poly": [
+      [
+       50.3693696,
+       15.6335912
+      ],
+      [
+       50.3693459,
+       15.633675
+      ],
+      [
+       50.3692205,
+       15.6335889
+      ],
+      [
+       50.3692659,
+       15.6334354
+      ],
+      [
+       50.3693864,
+       15.6335182
+      ]
+     ],
+     "h": 7.5,
+     "r": "gabled",
+     "rh": 5.0,
+     "rc": [
+      150,
+      80,
+      60
+     ]
+    }
+   ],
+   "jedna": 1,
+   "fh": 3.75
+  },
+  "zdroj": "mapillary_2025"
+ },
+ {
+  "name": "Dům čp. 230",
+  "lat": 50.3691869,
+  "lon": 15.6334219,
+  "text": "Podle snímků Mapillary (2024–2025, CC BY-SA 4.0), ortofota a laseru ČÚZK: sytě žlutá fasáda se 4 osami, výlohy, okap ~7,5 m, rezavě hnědá střecha souběžně s náměstím.",
+  "spec": {
+   "wc": [
+    243,
+    217,
+    138
+   ],
+   "rc": [
+    164,
+    151,
+    157
+   ],
+   "r": "gabled",
+   "h": 7.5,
+   "rh": 4.5,
+   "win": 11,
+   "face": [
+    50.3693505,
+    15.6330078
+   ],
+   "shop": 1,
+   "zones": [
+    {
+     "poly": [
+      [
+       50.3692347,
+       15.6335417
+      ],
+      [
+       50.3692056,
+       15.6335186
+      ],
+      [
+       50.3691916,
+       15.6335667
+      ],
+      [
+       50.3690902,
+       15.6334891
+      ],
+      [
+       50.3691317,
+       15.6333326
+      ],
+      [
+       50.3692659,
+       15.6334354
+      ]
+     ],
+     "h": 7.5,
+     "r": "gabled",
+     "rh": 5.0,
+     "rc": [
+      150,
+      80,
+      60
+     ]
+    }
+   ],
+   "jedna": 1,
+   "fh": 3.75
+  },
+  "zdroj": "mapillary_2025"
+ },
+ {
+  "name": "Dům čp. 231",
+  "lat": 50.3690624,
+  "lon": 15.6333268,
+  "text": "Podle snímků Mapillary (2024–2025, CC BY-SA 4.0), ortofota a laseru ČÚZK: světle krémová fasáda se 4 osami, výlohy, okap ~7 m, tmavě hnědá střecha souběžně s náměstím.",
+  "spec": {
+   "wc": [
+    250,
+    226,
+    192
+   ],
+   "rc": [
+    152,
+    146,
+    150
+   ],
+   "r": "gabled",
+   "h": 7.0,
+   "rh": 4.5,
+   "win": 11,
+   "face": [
+    50.3692351,
+    15.632895
+   ],
+   "shop": 1,
+   "zones": [
+    {
+     "poly": [
+      [
+       50.3690169,
+       15.6332451
+      ],
+      [
+       50.3691317,
+       15.6333326
+      ],
+      [
+       50.3691097,
+       15.6334156
+      ],
+      [
+       50.3690873,
+       15.6334868
+      ],
+      [
+       50.3689709,
+       15.6333982
+      ]
+     ],
+     "h": 7.0,
+     "r": "gabled",
+     "rh": 5.0,
+     "rc": [
+      105,
+      72,
+      60
+     ]
+    }
+   ],
+   "jedna": 1,
+   "fh": 3.5
+  },
+  "zdroj": "mapillary_2025"
+ },
+ {
+  "name": "Dům čp. 232",
+  "lat": 50.3689405,
+  "lon": 15.6332357,
+  "text": "Podle snímků Mapillary (2024–2025, CC BY-SA 4.0), ortofota a laseru ČÚZK: tmavě olivová fasáda se světlejší korunní římsou, 3 osy, okap ~8,7 m, tmavě hnědá střecha souběžně s náměstím.",
+  "spec": {
+   "wc": [
+    125,
+    128,
+    72
+   ],
+   "rc": [
+    130,
+    95,
+    75
+   ],
+   "r": "gabled",
+   "h": 8.6,
+   "rh": 4.5,
+   "win": 11,
+   "face": [
+    50.3691184,
+    15.6327807
+   ],
+   "zones": [
+    {
+     "poly": [
+      [
+       50.3689443,
+       15.6334969
+      ],
+      [
+       50.3688163,
+       15.6333955
+      ],
+      [
+       50.368886,
+       15.6331442
+      ],
+      [
+       50.3690205,
+       15.6332431
+      ]
+     ],
+     "h": 8.7,
+     "r": "gabled",
+     "rh": 6.2,
+     "osa": "napric",
+     "rc": [
+      138,
+      93,
+      63
+     ]
+    }
+   ],
+   "jedna": 1,
+   "fh": 4.35
+  },
+  "zdroj": "mapillary_2025"
+ },
+ {
+  "name": "Dům čp. 234",
+  "lat": 50.3688484,
+  "lon": 15.6331675,
+  "text": "Podle snímků Mapillary (2024–2025, CC BY-SA 4.0), ortofota a laseru ČÚZK: úzký cihlově červený dům s trojdílným oknem v patře, okap ~8 m, hnědá střecha souběžně s náměstím.",
+  "spec": {
+   "wc": [
+    218,
+    140,
+    120
+   ],
+   "rc": [
+    138,
+    95,
+    77
+   ],
+   "r": "gabled",
+   "h": 8.1,
+   "rh": 3.17,
+   "win": 11,
+   "face": [
+    50.3690351,
+    15.632699
+   ],
+   "zones": [
+    {
+     "poly": [
+      [
+       50.3688909,
+       15.6331479
+      ],
+      [
+       50.3688212,
+       15.6333992
+      ],
+      [
+       50.368761,
+       15.6333548
+      ],
+      [
+       50.3687851,
+       15.633239
+      ],
+      [
+       50.3687925,
+       15.633243
+      ],
+      [
+       50.3688317,
+       15.6331034
+      ]
+     ],
+     "h": 8.1,
+     "r": "gabled",
+     "rh": 5.6,
+     "osa": "napric",
+     "rc": [
+      145,
+      99,
+      79
+     ]
+    }
+   ],
+   "jedna": 1,
+   "fh": 4.05
+  },
+  "zdroj": "mapillary_2025"
+ },
+ {
+  "name": "Dům čp. 235",
+  "lat": 50.368769,
+  "lon": 15.6331191,
+  "text": "Podle snímků Mapillary (2024–2025, CC BY-SA 4.0), ortofota a laseru ČÚZK: světle okrová fasáda se 3 osami a růžovohnědými šambránami, okap ~7,7 m, nízká červenohnědá střecha souběžně s náměstím.",
+  "spec": {
+   "wc": [
+    235,
+    208,
+    152
+   ],
+   "rc": [
+    133,
+    74,
+    58
+   ],
+   "r": "gabled",
+   "h": 7.7,
+   "rh": 3.02,
+   "win": 11,
+   "face": [
+    50.368962,
+    15.6326269
+   ],
+   "zones": [
+    {
+     "poly": [
+      [
+       50.368794,
+       15.6332482
+      ],
+      [
+       50.3687626,
+       15.633232
+      ],
+      [
+       50.3687601,
+       15.633241
+      ],
+      [
+       50.3686889,
+       15.6332023
+      ],
+      [
+       50.3687229,
+       15.6330492
+      ],
+      [
+       50.3688331,
+       15.6331091
+      ]
+     ],
+     "h": 7.7,
+     "r": "gabled",
+     "rh": 4.3,
+     "rc": [
+      155,
+      86,
+      50
+     ]
+    }
+   ],
+   "jedna": 1,
+   "fh": 3.85
+  },
+  "zdroj": "mapillary_2025"
+ },
+ {
+  "name": "Dům čp. 236",
+  "lat": 50.3686312,
+  "lon": 15.6330453,
+  "text": "Podle snímků Mapillary (2024–2025, CC BY-SA 4.0), ortofota a laseru ČÚZK: pískově okrová fasáda s lizénami, 5 polí, vlys a korunní římsa, okap ~8,9 m, vysoká střecha se 4 střešními okny souběžně s náměstím.",
+  "spec": {
+   "wc": [
+    196,
+    178,
+    134
+   ],
+   "rc": [
+    180,
+    76,
+    69
+   ],
+   "r": "gabled",
+   "h": 8.9,
+   "rh": 4.5,
+   "win": 11,
+   "face": [
+    50.3688452,
+    15.6325092
+   ],
+   "zones": [
+    {
+     "poly": [
+      [
+       50.3685571,
+       15.6329614
+      ],
+      [
+       50.3687229,
+       15.6330492
+      ],
+      [
+       50.3686676,
+       15.6333067
+      ],
+      [
+       50.3686031,
+       15.633275
+      ],
+      [
+       50.3686015,
+       15.6332824
+      ],
+      [
+       50.368502,
+       15.6332297
+      ]
+     ],
+     "h": 8.9,
+     "r": "gabled",
+     "rh": 7.0,
+     "osa": "napric",
+     "rc": [
+      157,
+      97,
+      90
+     ]
+    }
+   ],
+   "jedna": 1,
+   "fh": 4.45
+  },
+  "zdroj": "mapillary_2025"
+ },
+ {
+  "name": "Dům čp. 237",
+  "lat": 50.3684638,
+  "lon": 15.6329663,
+  "text": "Podle snímků Mapillary (2024–2025, CC BY-SA 4.0), ortofota a laseru ČÚZK: lomeně bílá fasáda s bílými parapetními panely, asi 5 os, okap ~8,7 m, červenohnědá střecha souběžně s náměstím, za ní plochá plechová část.",
+  "spec": {
+   "wc": [
+    222,
+    208,
+    192
+   ],
+   "rc": [
+    200,
+    198,
+    200
+   ],
+   "r": "flat",
+   "h": 8.7,
+   "rh": 0,
+   "win": 11,
+   "face": [
+    50.3686967,
+    15.6323622
+   ],
+   "zones": [
+    {
+     "poly": [
+      [
+       50.3685179,
+       15.6331491
+      ],
+      [
+       50.3683592,
+       15.6330831
+      ],
+      [
+       50.3683844,
+       15.6328896
+      ],
+      [
+       50.3685571,
+       15.6329614
+      ]
+     ],
+     "h": 8.7,
+     "r": "gabled",
+     "rh": 5.4,
+     "rc": [
+      167,
+      88,
+      62
+     ]
+    }
+   ],
+   "jedna": 1,
+   "fh": 4.35
+  },
+  "zdroj": "mapillary_2025"
+ },
+ {
+  "name": "Dům čp. 146",
+  "lat": 50.3678126,
+  "lon": 15.6314661,
+  "text": "Podle snímků Mapillary (2024–2025, CC BY-SA 4.0), ortofota a laseru ČÚZK: nárožní dům s lékárnou, světle šedomodrá fasáda (tvar střechy podle dat).",
+  "spec": {
+   "wc": [
+    209,
+    216,
+    224
+   ],
+   "rc": [
+    73,
+    86,
+    98
+   ],
+   "r": "gabled",
+   "h": 11.06,
+   "rh": 4.53,
+   "win": 11,
+   "face": [
+    50.3677509,
+    15.6314987
+   ],
+   "shop": 1,
+   "fh": 4.6
+  },
+  "zdroj": "mapillary_2025"
+ },
+ {
+  "name": "Dům čp. 238",
+  "lat": 50.3683219,
+  "lon": 15.6329089,
+  "text": "Podle snímků Mapillary (2024–2025, CC BY-SA 4.0), ortofota a laseru ČÚZK: světle žlutá fasáda s pásem velkých oken, okap ~8 m, terakotová střecha souběžně s náměstím.",
+  "spec": {
+   "wc": [
+    228,
+    212,
+    160
+   ],
+   "rc": [
+    162,
+    87,
+    59
+   ],
+   "r": "gabled",
+   "h": 8.0,
+   "rh": 4.5,
+   "win": 11,
+   "face": [
+    50.3685672,
+    15.6322383
+   ],
+   "zones": [
+    {
+     "poly": [
+      [
+       50.368368,
+       15.6330161
+      ],
+      [
+       50.3683553,
+       15.6330959
+      ],
+      [
+       50.3683414,
+       15.6330906
+      ],
+      [
+       50.3683447,
+       15.6330736
+      ],
+      [
+       50.3682979,
+       15.6330526
+      ],
+      [
+       50.3682953,
+       15.6330728
+      ],
+      [
+       50.3682467,
+       15.633054
+      ],
+      [
+       50.3682725,
+       15.6328463
+      ],
+      [
+       50.3683844,
+       15.6328896
+      ]
+     ],
+     "h": 8.0,
+     "r": "gabled",
+     "rh": 5.6,
+     "osa": "napric",
+     "rc": [
+      170,
+      90,
+      62
+     ]
+    }
+   ],
+   "jedna": 1,
+   "fh": 4.0
+  },
+  "zdroj": "mapillary_2025"
  }
 ]

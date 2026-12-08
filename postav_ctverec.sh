@@ -15,6 +15,8 @@ for P in 0 1 2 3; do
   [ -f $S/tiles.json ] || continue                    # pohled není postavený
   python prep.py $D $C > /dev/null; echo "pohled $P scéna $C"
   ./render_chunk.sh $C; ./render_chunk.sh $C lampy okna
+  # IZO_ZIVE + IZO_ZIVE_MASKA (složka se seznam.json přestavěných domů): přesná maska domů z téže scény (nastroje/zive_maska.py)
+  if [ -n "$IZO_ZIVE_MASKA" ] && [ "$C" = "0,0" ]; then python nastroje/zive_maska.py "$IZO_ZIVE_MASKA"; fi
   if [ "$C" = "0,0" ]; then python dzi.py; else python dzi.py --chunk $C; fi
   python nastroje/noc.py $C                           # noční okna podle hodin
   python preview.py > /dev/null

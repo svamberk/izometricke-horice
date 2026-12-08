@@ -74,6 +74,13 @@ Automaticky z dat vyjde celé město. Ručně je potřeba:
 - **Zamčené palety:** `dzi.py` drží barvy zveřejněné mapy z `assets/palety.json` a nové barvy převede na nejbližší staré. Po změně
   barev (`wc`, `rc`, jiné střechy) smaž klíče přestavěného čtverce (`tiles/c0_1/summer`, `p1/tiles/summer`) a přestav ho.
   `nastroje/zamkni_paletu.py` přepisuje celý soubor, spouštěj ho jen s kompletním `build/`, který odpovídá zveřejněné mapě.
+  Když do zamčené palety přidáš barvy, `dzi.py` s `IZO_ZIVE=<záloha zveřejněného webu s palety.json a site/>` nechá nezměněná
+  místa přesně jako na webu (jinak nové barvy přebarví i domy, na které se nesahalo; viz `docs/ZMENY.md`, náměstí 7. 12. 2026).
+  K tomu `IZO_ZIVE_DOMY=<json {"domy": [id budov ve scéně]}>` s přestavěnými domy, aby dostaly novou paletu celé.
+  Přesnější je `IZO_ZIVE_MASKA=<složka se seznam.json {"jmena": [dominanty]}>` (jen čtverec 0,0): `postav_ctverec.sh` pustí
+  `nastroje/zive_maska.py` a novou barvu dostanou přesně pixely těch domů (`build/zive_maska`, `docs/ZMENY.md` 8. 12. 2026).
+- **Hřebeny a ruční úpravy budov:** směr hřebene z laseru je v `assets/dmp_hreben.json` (`python dmp_hreben.py` po změně dat).
+  V `upresneni.json` `b` dál `"c"` (ruční třída budovy), `"osa": "napric"` (otočit hřeben), `"r"` (tvar střechy).
 
 Rychlá kontrola jednoho místa bez celého čtverce:
 `python prep.py data_c0_-1 0,-1` a `node render.mjs mpp=0.2 dir=build/c0_-1 out=build/test season=summer alpha=1 "tiles=7_3;7_4"`.

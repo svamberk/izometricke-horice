@@ -59,7 +59,9 @@ def upload(host, nrc, src='site', workers=4):
             st = os.stat(p)
             if state.get(rel) == [st.st_size, int(st.st_mtime)]: continue
             files.append((rel, p, st.st_size, int(st.st_mtime)))
-    last = [x for x in files if x[0] == 'index.html']; files = [x for x in files if x[0] != 'index.html']
+    # tiles.json a spol. nesou verzi dlaždic (?v=): až po dlaždicích, jinak by si prohlížeč pod novou verzí uložil staré
+    ridici = lambda rel: rel == 'index.html' or rel.split('/')[-1] in ('tiles.json', 'overlay.json', 'search.json') and rel.count('/') <= 1
+    last = sorted((x for x in files if ridici(x[0])), key=lambda x: (x[0] == 'index.html', x[0])); files = [x for x in files if not ridici(x[0])]
     files.sort(key=lambda x: x[0])
     total = sum(x[2] for x in files + last); print(f'k nahrání {len(files) + len(last)} souborů, {total / 1e6:.0f} MB', flush=True)
     q = Queue(); [q.put(x) for x in files]

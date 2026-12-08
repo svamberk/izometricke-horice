@@ -9,7 +9,7 @@ python nastroje/noc.py 0,0 1,0    jen vybrané (ostatní v tiles.json zůstanou)
 Po přerenderování jednoho čtverce: ./render_chunk.sh i,j lampy okna a python nastroje/noc.py i,j, jinak v něm zůstanou stará noční okna.
 Otočené pohledy: IZO_POHLED=1..3 čte tiles_*_pN a píše do site/pN/ (města bez pohledů mají jen výchozí).
 
-Třídy budov: assets/svetla.json [{"lat", "lon", "trida": "skola|ms|urad|zus|byt", "nazev"}], bez souboru je všechno domácnost.
+Třídy budov: assets/svetla.json [{"lat", "lon", "trida": "skola|ms|urad|zus|byt", "nazev"}], bez souboru i bez záznamu je budova domácnost; haly, stodoly, kůlny a drobné stavby bez adresy ('tma' v info_src.json z prep.py) nesvítí.
 Prázdné dlaždice se neukládají: v tiles.json je v "plne" seznam existujících po úrovních, za ostatní prohlížeč načte společnou tiles/prazdna.webp.
 """
 import json, math, os, shutil, sys, time
@@ -44,10 +44,9 @@ def v_polygonu(x, y, ring):
 def nacti_tridy():
     """{čtverec: {id budovy: vrstva}}: třída platí pro všechny díly budovy se stejným oid, i v sousedních čtvercích,
     a pro záznamy navázané na budovu (nástavba, model nahrazující budovu: "dily" v info_src.json)"""
-    if not os.path.exists(SEZNAM): return {c: {} for c in geo.CHUNKS}
     info = {c: json.load(open(f'{geo.chunk_dir(c)}/info_src.json', encoding='utf-8')) for c in geo.CHUNKS if os.path.exists(f'{geo.chunk_dir(c)}/info_src.json')}
     oid = {}
-    for e in json.load(open(SEZNAM, encoding='utf-8')):
+    for e in (json.load(open(SEZNAM, encoding='utf-8')) if os.path.exists(SEZNAM) else []):
         if e['trida'] not in TRIDY: sys.exit(f'svetla.json: neznámá třída {e["trida"]} ({e["nazev"]})')
         x, y = geo.to_local(e['lon'], e['lat'])
         hit = {b['oid'] for c, I in info.items() for b in I['buildings']
@@ -61,6 +60,12 @@ def nacti_tridy():
         po = {b['id']: b['oid'] for b in I['buildings']}
         T[c] = {i: oid[o] for i, o in po.items() if oid.get(o)}
         T[c].update({int(n): oid[po[r]] for n, r in I.get('dily', {}).items() if oid.get(po.get(r))})
+        # haly, stodoly, kůlny a drobné stavby bez adresy ('tma' z prep.py) v noci nesvítí: třída 3 není v žádné vrstvě
+        tma = {b['id'] for b in I['buildings'] if b.get('tma')}
+        for i in tma:
+            if po[i] not in oid: T[c].setdefault(i, 3)       # třída ze svetla.json (i 'byt' = 0) má přednost
+        for n, r in I.get('dily', {}).items():
+            if r in tma and po[r] not in oid: T[c].setdefault(int(n), 3)
     return T
 
 

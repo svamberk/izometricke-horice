@@ -50,6 +50,9 @@ for _o in OBL.values():
 DMP = json.load(open('assets/dmp_vysky.json')) if os.path.exists('assets/dmp_vysky.json') else {}
 if os.path.exists('assets/dmp_rucne.json'): DMP.update({k: v for k, v in json.load(open('assets/dmp_rucne.json')).items() if not k.startswith('_')})   # ověřená měření z kontrolního seznamu
 DMP.update(UP.get('dmp', {}))                                 # ruční doplnění měření
+# směr hřebene z DMP 1G (dmp_hreben.py): id -> (úhel hřebene v rad v lokálních souřadnicích, soudržnost); jen jednoznačná měření
+HREBEN = {k: (v[0], v[1]) for k, v in (json.load(open('assets/dmp_hreben.json')).items() if os.path.exists('assets/dmp_hreben.json') else [])
+          if v[1] >= 0.6 and v[2] >= 20}
 # vlastní modely památek (pamatky/, kreslí je render.html): skutečný vršek modelu pro obrys při najetí myší
 # (pamatky/pred_po.mjs zapíše pamatky/vrsky.json; oid v seznamu stačí začátkem). Do dlaždic jdou jen modely schválené
 # v dashboardu (pamatky/schvalene.json), proto i vršky jen jejich.
@@ -222,11 +225,21 @@ NOTREE_LU = {'pitch', 'track', 'playground', 'stadium', 'school', 'industrial', 
 lu = load('land_use')
 lu['area'] = lu.geom.map(lambda g: g.area)
 lu = lu.sort_values('area', ascending=False)
+def lu_kind(r, vychozi=None):
+    """druh plochy: ruční ze satelit.json, jinak podle třídy; tenisové kurty bez povrchu a antuka (clay) jsou antukové"""
+    if SAT['lu'].get(r.id): return SAT['lu'][r.id]
+    if r['class'] == 'pitch':
+        st = dict(r.source_tags) if r.source_tags is not None and not isinstance(r.source_tags, float) else {}
+        if st.get('surface') == 'clay' or ('tennis' in str(st.get('sport', '')).split(';') and not st.get('surface') and not isinstance(r.surface, str)):
+            return 'track'
+    return LU.get(r['class'], vychozi)
 for _, r in lu.iterrows():
-    k = SAT['lu'].get(r.id) or LU.get(r['class'])
+    k = lu_kind(r)
     if k: fill(r.geom, C[k], block=r['class'] in NOTREE_LU)
+AREAL = shapely.prepared.prep(shapely.unary_union([g for c_, g in zip(lu['class'], lu.geom) if c_ in ('industrial', 'farmyard')] or [Point(1e9, 1e9)]))
+DVUR = shapely.prepared.prep(shapely.unary_union([g for c_, g in zip(lu['class'], lu.geom) if c_ == 'farmyard'] or [Point(1e9, 1e9)]))
 # pitch: bílé čáry hřiště. Překrývající se hřiště z dat se sloučí (jinak se čáry kříží); čáry jen u zhruba obdélníkových
-pitch_polys = [p for _, r in lu.iterrows() if r['class'] == 'pitch' and SAT['lu'].get(r.id, 'pitch') in ('pitch', 'track', 'court_blue')
+pitch_polys = [p for _, r in lu.iterrows() if r['class'] == 'pitch' and lu_kind(r, 'pitch') in ('pitch', 'track', 'court_blue')
                for p in polys(r.geom.intersection(DRAWBOX)) if p.area > 30]
 for p in polys(shapely.unary_union(pitch_polys)) if pitch_polys else []:
     o = p.minimum_rotated_rectangle
@@ -287,7 +300,7 @@ for g in ZORNA:
     if np.linalg.norm(e1) < np.linalg.norm(e2): e1, e2 = e2, e1
     u = e1 / np.linalg.norm(e1)
     if u[0] < 0 or (u[0] == 0 and u[1] < 0): u = -u              # stejná orientace ve všech čtvercích
-    v = np.array([-u[1], u[0]]); c0 = np.array(g.centroid.coords[0]); key0 = wkey(c0[0] + CX, c0[1] + CY)
+    v = np.array([-u[1], u[0]]); c0 = np.array(g.centroid.coords[0]); key0 = wkey(c0[0], c0[1])   # c0 je v souřadnicích čtverce, wkey sama přičte CX, CY
     for p in polys(g.intersection(DRAWBOX)):
         if p.area < 400: continue
         pc = np.array(p.exterior.coords) - c0; pu_, pv_ = pc @ u, pc @ v
@@ -399,6 +412,11 @@ def rwidth(r):
 RCLS = {'track': 'dirt', 'path': 'dirt', 'bridleway': 'dirt', 'footway': 'footway', 'cycleway': 'footway',
         'steps': 'paved', 'pedestrian': 'cobble'}
 DRIVE = {'motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'living_street', 'service'}
+def povrch(r):
+    s_ = r.get('road_surface')
+    if s_ is None or isinstance(s_, float) or len(s_) == 0: return None
+    return max(s_, key=lambda x: (x['between'][1] - x['between'][0]) if x['between'] is not None else 1.0)['value']
+ZPEV = shapely.unary_union([r.geom.buffer(0.3) for _, r in seg.iterrows() if r['class'] in ('track', 'path') and povrch(r) in ('paved', 'paving_stones')] or [Point(1e9, 1e9)])
 roads = []
 for _, r in seg.iterrows():
     c = r['class']
@@ -554,7 +572,9 @@ for _, g, c, w, _n in roads:
         line(g, C['dirt'], 3.2, block=True); line(g, C['rail'], 1.4); continue
     if plocha(g, c): line(g, C['parking'], w, block=w >= 3); continue
     g, gp = pisek(g, c)
-    line(g, C[RCLS.get(c, 'road')], w, block=w >= 3)
+    k_ = RCLS.get(c, 'road')
+    if c in ('track', 'path') and g.within(ZPEV): k_ = 'road' if c == 'track' else 'footway'   # zpevněná cesta v datech
+    line(g, C[k_], w, block=w >= 3)
     if gp is not None: line(gp, C['footway'], w, block=True)
 # středová přerušovaná čára
 for _, g, c, w, _n in roads:
@@ -686,7 +706,10 @@ ROOF_P = [(168, 68, 47), (150, 60, 44), (142, 58, 42), (107, 59, 47), (74, 74, 8
 ROOF_F = [(141, 141, 141), (122, 122, 122), (156, 154, 146), (110, 112, 116)]
 PITCHED_CLS = {'church', 'house', 'detached', 'semidetached_house', 'residential', 'terrace', 'farm', 'chapel', 'bungalow',
                'villa', 'cabin', 'religious', 'civic', 'hut', 'barn', 'farm_auxiliary', 'kindergarten', 'allotment_house'}
+TMA_CLS = {'barn', 'farm_auxiliary', 'cowshed', 'stable', 'sty', 'shed', 'garage', 'garages', 'carport', 'industrial', 'warehouse',
+           'transformer_tower', 'service', 'storage_tank', 'greenhouse', 'hut', 'allotment_house'}   # v noci bez rozsvícených oken
 FARM_CLS = {'barn', 'farm_auxiliary', 'cowshed', 'stable', 'sty'}    # stodoly, kravíny: hala s nízkou sedlovou střechou
+RADNICE = to_local(15.632159, 50.367554)          # radnice (dominanta): domy dál než 1750 m jsou ve vsích
 FLAT_CLS = {'garage', 'garages', 'apartments', 'industrial', 'warehouse', 'commercial', 'retail', 'school',
             'university', 'hospital', 'office', 'carport', 'parking', 'service', 'transportation', 'sports_hall',
             'sports_centre', 'greenhouse', 'roof'}
@@ -737,8 +760,9 @@ def max_rect(M):
     return best[1]
 
 
-def roof_parts(p, ang):
-    """rozloží půdorys na obdélníky (tvar L/T/U) -> [[cx, cy, úhel, L, W], ...]"""
+def roof_parts(p, ang, prvni=False):
+    """rozloží půdorys na obdélníky (tvar L/T/U) -> [[cx, cy, úhel, L, W], ...]; hřeben podél delší strany obdélníku,
+    s prvni=True má největší obdélník hřeben ve směru ang (řadový dům: souběžně s ulicí)"""
     cs = 0.6
     c0 = p.centroid
     q = shapely.affinity.rotate(p, -ang, origin=c0, use_radians=True)
@@ -758,8 +782,8 @@ def roof_parts(p, ang):
         if min(w_, h_) < 3.0: M[r0:r1 + 1, c0_:c1 + 1] = False; continue
         cx = (xs[c0_] + xs[c1]) / 2; cy = (ys[r0] + ys[r1]) / 2
         pt = shapely.affinity.rotate(Point(cx, cy), ang, origin=c0, use_radians=True)
-        a = ang if w_ >= h_ else ang + math.pi / 2
-        out.append([round(pt.x, 2), round(pt.y, 2), round(a, 4), round(max(w_, h_), 2), round(min(w_, h_), 2)])
+        a = ang if w_ >= h_ or (prvni and not out) else ang + math.pi / 2
+        out.append([round(pt.x, 2), round(pt.y, 2), round(a, 4), round(w_ if a == ang else h_, 2), round(h_ if a == ang else w_, 2)])
         M[r0:r1 + 1, c0_:c1 + 1] = False
     return out
 
@@ -964,6 +988,70 @@ def panel_like(pb):
     hs = [bh[i] for i in nb_ if bh[i]]
     if hs and (max(hs) - min(hs) > 3.5 or min(hs) < 11): return False
     return True
+def spolecne_zdi(p):
+    """společné zdi se sousedy (bod 0,6 m za hranou leží v jiné budově) -> (délka, osa zdí v rad, soudržnost směru 0..1,
+    zdi z obou stran: dům uprostřed řady, ne konec řady, přístavek ani křídlo)"""
+    nb = [bpolys[i] for i in btree.query(p.buffer(1.0)) if bpolys[i].intersection(p).area < 0.5 * p.area]
+    S, v, zd = 0.0, 0j, []
+    if not nb: return 0.0, 0.0, 0.0, False
+    cs = list(p.exterior.coords)
+    for (x0, y0), (x1, y1) in zip(cs, cs[1:]):
+        L = math.hypot(x1 - x0, y1 - y0)
+        if L < 1.0: continue
+        nx, ny = (y1 - y0) / L, -(x1 - x0) / L               # vnější normála (půdorys je proti směru hodin)
+        k = sum(1 for t in (0.2, 0.5, 0.8) if any(g.contains(Point(x0 + (x1 - x0) * t + nx * 0.6, y0 + (y1 - y0) * t + ny * 0.6)) for g in nb))
+        a2 = 2 * math.atan2(y1 - y0, x1 - x0)
+        if k: S += L * k / 3; v += L * k / 3 * complex(math.cos(a2), math.sin(a2)); zd.append((nx, ny, L * k / 3))
+    if not S: return 0.0, 0.0, 0.0, False
+    wa = math.atan2(v.imag, v.real) / 2
+    n0 = (-math.sin(wa), math.cos(wa))                        # normála převládajícího směru zdí
+    st = [sum(w for nx, ny, w in zd if s * (nx * n0[0] + ny * n0[1]) > 0.5) for s in (1, -1)]
+    return S, wa, abs(v) / S, min(st) >= 2.0
+
+
+def uhel_rozdil(a, b): return abs((a - b + math.pi / 2) % math.pi - math.pi / 2)
+
+
+def smer_hrebene(p, rid, jeden):
+    """směr hřebene šikmé střechy -> (úhel nebo None = podle delší strany, přistavěný dům). Laser (dmp_hreben.py) u domů
+    s jedním obdélníkem, u jiných tvarů jen silné měření (soudržnost 0,9). Jinak dům uprostřed řady (společné zdi z obou
+    stran) kolmo na ně: řadové domy mají hřeben souběžně s ulicí (laser souhlasí u 384 z 385), delší strana obdélníku
+    dávala hlubokým parcelám štít do ulice (pila štítů). Se zdí jen z jedné strany (konec řady, přístavek, křídlo) souhlasí
+    laser jen v polovině případů, zůstává delší strana. Úhel je vždy osa obdélníku půdorysu: laser i zdi vybírají jen
+    podél/napříč, šum měření ani šikmá štítová zeď střechu proti zdem nepootočí."""
+    S, wa, koh, obe = spolecne_zdi(p)
+    oc = list(p.minimum_rotated_rectangle.exterior.coords)
+    a0 = math.atan2(oc[1][1] - oc[0][1], oc[1][0] - oc[0][0])
+    osa = lambda a: min((a0, a0 + math.pi / 2), key=lambda b: uhel_rozdil(a, b))
+    las = HREBEN.get(rid)
+    if las is not None and (jeden or las[1] >= 0.9): return osa(las[0]), S >= 4
+    if S >= 4 and koh >= 0.7 and obe: return osa(wa + math.pi / 2), S >= 4
+    return None, S >= 4
+
+
+def trakty(p, ra, D=11.0, sam=False):
+    """díly šikmé střechy s hřebenem ve směru ra. Přistavěný dům hlubší než D + 4 m má přední trakt hloubky D u ulice
+    (strana blíž k silnici) s hřebenem souběžně s ulicí a za ním díly podle roof_parts (dvorní křídla s vlastním hřebenem).
+    Ostatní domy (sam: samostatné, statky s přístavky, haly) trakty nemají: obdélník má jednu střechu přes celou hloubku
+    (ortofoto: statky, školy, fary)."""
+    c0 = p.centroid
+    q = shapely.affinity.rotate(p, -ra, origin=c0, use_radians=True)
+    x0, y0, x1, y1 = q.bounds
+    if sam or y1 - y0 <= D + 4:
+        if q.area / max((x1 - x0) * (y1 - y0), 1e-6) > 0.9:     # jako dřív u obdélníku: jinak by střecha přesahovala do dvora
+            pt = shapely.affinity.rotate(Point((x0 + x1) / 2, (y0 + y1) / 2), ra, origin=c0, use_radians=True)
+            return [[round(pt.x, 2), round(pt.y, 2), round(ra, 4), round(x1 - x0, 2), round(y1 - y0, 2)]]
+        return roof_parts(p, ra, prvni=True)
+    zpet = lambda g: shapely.affinity.rotate(g, ra, origin=c0, use_radians=True)
+    d0, d1 = (float(drive_tree.query_nearest(zpet(Point((x0 + x1) / 2, y)), return_distance=True)[1][0]) for y in (y0, y1))
+    pas = box(x0 - 1, y0, x1 + 1, y0 + D) if d0 <= d1 else box(x0 - 1, y1 - D, x1 + 1, y1)
+    out = []
+    for g, prvni in ((q.intersection(pas), True), (q.difference(pas), False)):
+        for u in polys(g):
+            if u.area > 20: out += roof_parts(zpet(u), ra, prvni=prvni)
+    return out
+
+
 def garage_row(p):
     """řada aspoň 3 navazujících malých budov bez typu (do 45 m²) = garáže (OSM je často nemá označené)"""
     seen, todo = set(), [i for i in btree.query(p.buffer(0.8)) if barea[i] < 45 and bpolys[i].intersects(p.buffer(0.8))]
@@ -973,6 +1061,11 @@ def garage_row(p):
         seen.add(i); q = bpolys[i].buffer(0.8)
         todo += [j for j in btree.query(q) if j not in seen and barea[j] < 45 and bpolys[j].intersects(q)]
     return len(seen) >= 3
+def bez_zbytku(g):
+    """tenké zbytky podél okrajů zón (užší než 0,5 m) pryč, jinak se po zaokrouhlení kříží a střechy se prolínají"""
+    return g.buffer(-0.25, join_style=2).buffer(0.25, join_style=2)
+
+
 def zone_split(pieces, zones):
     """části dominanty podle zón ze satelitu (pořadí = priorita) -> (díly, zóna dílu nebo None)"""
     out, zof = [], []
@@ -981,11 +1074,11 @@ def zone_split(pieces, zones):
         for z in zones:
             if '_P' not in z: z['_P'] = Polygon([to_local(lon, lat) for lat, lon in z['poly']]).buffer(0)
             q = rem.intersection(z['_P'])
-            for g in polys(q):
+            for g in polys(bez_zbytku(q)):
                 for u in unhole(g):
                     if u.area > 4: out.append(u); zof.append(z)
             rem = rem.difference(z['_P'])
-        for g in polys(rem):
+        for g in polys(bez_zbytku(rem)):
             for u in unhole(g):
                 if u.area > 4: out.append(u); zof.append(None)
     return out, zof
@@ -1102,6 +1195,7 @@ for _, r in bld.iterrows():
         rep = next((d for q, d in REPL if p.buffer(1.0).contains(q)), None)
         bid = len(buildings)
         c = r['class'] if isinstance(r['class'], str) else ''
+        c = SAT['b'].get(r.id, {}).get('c', c)          # ruční třída (upresneni.json b: "c"), např. hala vedená v OSM jako dům
         nm = sname(r)
         key = r.id; area = p.area
         if not c and area < 45 and garage_row(p): c = 'garages'
@@ -1115,22 +1209,28 @@ for _, r in bld.iterrows():
         hits = addr_tree.query(p.buffer(1.5))
         adrs = sorted({addr_txt[i] for i in hits if p.buffer(1.5).contains(addr_pts[i])})
         rs = ROOF_MAP.get(r.roof_shape if isinstance(r.roof_shape, str) else '', None)
+        # šikmá střecha z dat, kterou laser nevyvrací (hřeben aspoň 1 m nad mediánem): řadové domy nejsou paneláky
+        sikma_dat = rs not in (None, 'flat') and (r.id not in DMP or DMP[r.id][1] - DMP[r.id][0] >= 1.0)
         # paneláky a vyšší bytové domy mají ploché střechy
-        if not lm and (c == 'apartments' or (floors and floors >= 5) or (hgt and hgt >= 14)): rs = 'flat'
+        if not lm and not sikma_dat and (c == 'apartments' or (floors and floors >= 5) or (hgt and hgt >= 14)): rs = 'flat'
         tenement = panel = False
+        areal = AREAL.contains(cen)                     # průmyslový areál nebo zemědělský dvůr: haly, ne obytné domy
+        ves = math.hypot(cen.x - RADNICE[0], cen.y - RADNICE[1]) > 1750   # vsi kolem města: žádné městské činžáky s výlohami
         if URBAN and not lm:
             pb = p.buffer(0.8)
             attached = sum(1 for i in btree.query(pb) if bpolys[i].intersects(pb)) >= 2
             tall = (floors and floors >= 9) or (hgt and hgt >= 28)
-            if attached and panel_like(pb): rs = 'flat'; panel = True
-            elif attached and not tall and area < 1500 and L_obb_ok(p) and density(cen) >= 0.12 and c in ('', 'residential', 'apartments', 'house', 'civic', 'commercial', 'retail', 'hotel', 'office', 'yes', 'school'):
+            if attached and not areal and not sikma_dat and c not in ('industrial', 'warehouse') and c not in FARM_CLS and panel_like(pb): rs = 'flat'; panel = True
+            elif attached and not areal and not ves and not tall and area < 1500 and L_obb_ok(p) and density(cen) >= 0.12 and c in ('', 'residential', 'apartments', 'house', 'civic', 'commercial', 'retail', 'hotel', 'office', 'yes', 'school'):
                 tenement = True
                 rs0 = ROOF_MAP.get(r.roof_shape if isinstance(r.roof_shape, str) else '', None)
                 rs = rs0 if rs0 and rs0 != 'flat' else ('gabled' if h01(key + 't') < 0.75 else 'hipped')   # podle fotek centra: hlavně sedlové se štíty
         # tvar střechy podle měření DMP: plochá střecha má vršek (p90) skoro stejně vysoko jako medián, šikmá má hřeben výš
-        if not lm and r.id in DMP and area > 80 and DMP[r.id][0] >= 6 and DMP[r.id][1] - DMP[r.id][0] < 0.4:
+        # (od 30 m², když plochou střechu mají i data: malé řadové domy, ne náhodná šikmá střecha činžáku)
+        if not lm and r.id in DMP and (area > 80 or (area > 30 and ROOF_MAP.get(r.roof_shape if isinstance(r.roof_shape, str) else '') == 'flat')) \
+                and DMP[r.id][0] >= 6 and DMP[r.id][1] - DMP[r.id][0] < 0.4:
             rs = 'flat'
-            if tenement or (DMP[r.id][0] >= 11 and c in ('', 'residential', 'apartments', 'yes')): tenement = False; panel = True
+            if tenement or (DMP[r.id][0] >= 11 and not areal and c in ('', 'residential', 'apartments', 'yes')): tenement = False; panel = True
         if lm == 'radnice': rs = 'hipped'
         if URBAN and not lm and rs not in (None, 'flat') and area > 2500: rs = 'flat'
         if c == 'roof': rs = 'flat'                     # přístřešek (nástupiště, zastávka): střecha na sloupech
@@ -1145,12 +1245,17 @@ for _, r in bld.iterrows():
                 and not (floors and floors >= 6) and not (hgt and hgt >= 18):
             rs = 'hipped' if h01(key + 't') < 0.6 else 'gabled'
         if rs is None:
-            if c in FLAT_CLS or area > 650: rs = 'flat'
-            elif c in PITCHED_CLS or (not c and 25 < area < 400): rs = 'gabled' if h01(key) < 0.62 else 'hipped'
+            _d = DMP.get(r.id)
+            if c not in FLAT_CLS and area >= 400 and not (c in PITCHED_CLS and area < 650) and _d and _d[1] - _d[0] >= 1.15:
+                _o = p.minimum_rotated_rectangle.exterior.coords
+                _l1, _l2 = math.dist(_o[0], _o[1]), math.dist(_o[1], _o[2])
+                rs = 'hipped' if max(_l1, _l2) / max(min(_l1, _l2), 0.1) < 1.3 else 'gabled'
+            elif c in FLAT_CLS or area > 650: rs = 'flat'
+            elif c in PITCHED_CLS or (not c and area < 400 and (area > 25 or (area >= 12 and _d and _d[1] - _d[0] >= 0.8))): rs = 'gabled' if h01(key) < 0.62 else 'hipped'
             else: rs = 'flat'
         if not lm and so.get('r'): rs = so['r']; tenement = panel = False
         # zemědělské haly a kruhové půdorysy (sila, nádrže, jímky) nejsou činžáky ani paneláky
-        farm = c in FARM_CLS and area > 150 and not lm
+        farm = (c in FARM_CLS or (DVUR.contains(cen) and c in ('', 'yes', 'house', 'residential') and not adrs)) and area > 150 and not lm
         rnd = not lm and area < 600 and 4 * math.pi * area / p.length ** 2 > 0.88
         if rnd: rs = 'flat'; tenement = panel = False
         elif farm:
@@ -1162,12 +1267,27 @@ for _, r in bld.iterrows():
         if np.linalg.norm(e1) < np.linalg.norm(e2): e1, e2 = e2, e1
         L, Wd = float(np.linalg.norm(e1)), float(np.linalg.norm(e2))
         ang = math.atan2(e1[1], e1[0])
+        if not lm and not dsp and rs == 'hipped' and ROOF_MAP.get(r.roof_shape if isinstance(r.roof_shape, str) else '') != 'hipped' \
+                and not so.get('r') and L / max(Wd, 0.1) >= 1.8: rs = 'gabled'
         parts = []
         if rs != 'flat':
-            parts = [[round(obb.centroid.x, 2), round(obb.centroid.y, 2), round(ang, 4), round(L, 2), round(Wd, 2)]] \
-                if area / max(obb.area, 1) > 0.9 else roof_parts(p, ang)
+            ra, prist = (None, False) if dsp or lm or panel or farm or rnd else smer_hrebene(p, r.id, area / max(obb.area, 1) > 0.9)
+            if ra is not None:
+                parts = trakty(p, ra, sam=not (prist and tenement))   # trakty jen u městských domů v řadě, ne u statků s přístavky
+                if prist and rs == 'hipped' and ROOF_MAP.get(r.roof_shape if isinstance(r.roof_shape, str) else '') != 'hipped' \
+                        and not so.get('r'): rs = 'gabled'   # valba mezi sousedy by dělala zářezy (i náhodná valba činžáku)
+            if not parts:
+                parts = [[round(obb.centroid.x, 2), round(obb.centroid.y, 2), round(ang, 4), round(L, 2), round(Wd, 2)]] \
+                    if area / max(obb.area, 1) > 0.9 else roof_parts(p, ang)
             if not parts: rs = 'flat'
-        roofh = min(max(pp[4] for pp in parts) / 2 * math.tan(math.radians(40)), 7.0) if parts else 0.0
+            if parts and not lm and so.get('osa') == 'napric':   # ruční otočení hřebene (upresneni.json b)
+                parts = [[q[0], q[1], round(q[2] + math.pi / 2, 4), q[4], q[3]] for q in parts]
+            # valba s hřebenem přes kratší stranu (laser, zdi, ruční osa) by byla jehlan: valba z dat nebo ruční zůstane podél
+            # delší strany, jinak je to sedlo ve směru z laseru
+            if parts and rs == 'hipped' and not lm and not dsp and parts[0][3] * 1.15 < parts[0][4]:
+                if ROOF_MAP.get(r.roof_shape if isinstance(r.roof_shape, str) else '') != 'hipped' and not so.get('r'): rs = 'gabled'
+                else: parts = [[q[0], q[1], round(q[2] + math.pi / 2, 4), q[4], q[3]] if q[3] < q[4] else q for q in parts]
+        roofh =min(max(pp[4] for pp in parts) / 2 * math.tan(math.radians(40)), 7.0) if parts else 0.0
         if farm or (c in ('industrial', 'warehouse') and area > 400 and not lm): roofh = min(roofh, 3.5)   # velké haly: mírný sklon
         if tenement:
             roofh = min(roofh, 6.5)
@@ -1177,7 +1297,7 @@ for _, r in bld.iterrows():
         else:
             total = {'garage': 2.6, 'garages': 2.6, 'shed': 2.4, 'carport': 2.4, 'apartments': 16, 'industrial': 7,
                      'warehouse': 7, 'school': 12, 'university': 14, 'civic': 9, 'commercial': 9, 'retail': 6}.get(c)
-            if total is None: total = 2.8 if area < 30 else (6.0 + roofh) if area < 300 else 9.0
+            if total is None: total = 2.8 if area < 30 else (3.0 + roofh) if area < 80 and not rnd else (6.0 + roofh) if area < 300 else 9.0
         if dsp and 'rh' in dsp and parts: roofh = float(dsp['rh'])
         eave = max(2.2, total - roofh) if rs != 'flat' else max(2.2, total)
         if dsp and 'h' in dsp: eave = float(dsp['h'])
@@ -1190,6 +1310,7 @@ for _, r in bld.iterrows():
         else: style = 0
         if tenement: style = 11
         if panel: style = 1
+        if areal and not lm and not dsp and c in ('', 'yes', 'house', 'residential') and not adrs and area > 300: style = 3   # hala v areálu
         if farm: style = 15
         if rnd: style = 5
         if r.id in DMP and not dsp and not lm and c not in ('garage', 'garages', 'carport', 'shed', 'roof'):
@@ -1200,6 +1321,8 @@ for _, r in bld.iterrows():
                 # šikmá střecha: body laseru leží rovnoměrně mezi okapem a hřebenem -> výška střechy ~ 2,5 × (p90 − medián)
                 roofh = min(roofh, max(1.5, 2.5 * (top - med)))
                 total = max(top, med + 1); eave = max(2.2, total - roofh)
+        if style == 1 and not panel and r.id in DMP and not dsp and not lm and c != 'apartments' and not (floors and floors >= 4) and total <= 11:
+            style = 3 if c in ('industrial', 'warehouse', 'commercial', 'retail') else 0
         if c == 'roof': style = 12; total = hgt if hgt and hgt < 12 else 4.5; eave = total
         if c in ('retail', 'commercial') and area > 1500 and not tenement: style = 3     # obchodní centra: pásy oken
         pal = TEN_WALLS if style == 11 else PANEL if style == 1 else WALLS
@@ -1315,6 +1438,8 @@ for _, r in bld.iterrows():
             if 'rc' in zs: b['rc'] = tuple(zs['rc'])
             if 'wc' in zs: b['wc'] = tuple(zs['wc'])
             if 'win' in zs: b['s'] = zs['win']
+            if z and zs.get('r', 'flat') != 'flat' and not b['parts']:   # hlavní spec plochý: hřeben zóny z jejího vlastního půdorysu
+                b['parts'] = [[round(obb.centroid.x, 2), round(obb.centroid.y, 2), round(ang, 4), round(L, 2), round(Wd, 2)]]                     if area / max(obb.area, 1) > 0.9 else roof_parts(p, ang)
             if z and zs.get('r', 'flat') != 'flat' and b['parts']:   # zóna se šikmou střechou (křídlo s vlastním hřebenem)
                 b['r'] = zs['r']; b['rh'] = round(float(zs.get('rh', b['rh'])), 2)
                 if zs.get('osa') == 'napric': b['parts'] = [[q[0], q[1], round(q[2] + math.pi / 2, 4), q[4], q[3]] for q in b['parts']]   # hřeben napříč delší osou
@@ -1337,7 +1462,9 @@ for _, r in bld.iterrows():
         if pam_ is not None: top_ = pam_
         binfo.append({'id': bid, 'oid': key, 'name': nm, 'cls': CLS_CZ.get(c, 'budova'), 'floors': floors,
                       'h': round(total, 1), 'roof': rs, 'addr': adrs, 'lon': round(float(lon), 6), 'lat': round(float(lat), 6),
-                      'ring': ring_, 'top': round(top_, 2), 'base': round(base, 2), **({'pam': 1} if pam_ is not None else {})})
+                      'ring': ring_, 'top': round(top_, 2), 'base': round(base, 2), **({'pam': 1} if pam_ is not None else {}),
+                      **({'dz': 1} if dom0 and dom0['spec'].get('zones') and dom0['spec'].get('jedna') else {}),
+                      **({'tma': 1} if not lm and not dsp and (style in (2, 15) or (style == 3 and c not in ('commercial', 'retail')) or c in TMA_CLS or (area < 40 and not adrs)) else {})})   # 'jedna': díly zón jsou na mapě jedna budova (overlay je sloučí)
 for nb in NAST: nb['id'] = len(buildings); buildings.append(nb)
 # samostatné stavby dominant (zřícenina, rozhledna): jen věž na bodu dominanty
 for d in DOMS:
@@ -1425,7 +1552,9 @@ for _, r in inf.iterrows():
 lamp_tree = shapely.STRtree(lamp_pts) if lamp_pts else None
 bm_arr = np.asarray(bmask)
 for l, w, c, n in drive_lines:
-    if c in ('service', 'motorway'): continue          # dálnice bez lamp
+    if c == 'motorway': continue                       # dálnice bez lamp
+    if c == 'service' and (l.length < 100 or sum(1 for i in btree.query(l, predicate='dwithin', distance=25) if bpolys[i].area >= 40)
+                           < max(5, 3 * l.length / 100)): continue   # účelová cesta jen ve vsi (podél ní obytné domy)
     d, side = 12.0, 1
     while d < l.length - 5:
         q = l.interpolate(d)
@@ -1436,6 +1565,7 @@ for l, w, c, n in drive_lines:
         px_, py_ = pix(x, y)
         ok = AREA.contains(Point(x, y)) and 0 <= px_ < TWE and 0 <= py_ < TWE and bm_arr[py_, px_] == 0
         ok = ok and len(btree.query(Point(x, y), predicate='dwithin', distance=40)) > 0   # jen v zástavbě, ne podél silnic v polích a lesích
+        ok = ok and sum(1 for i in btree.query(Point(x, y), predicate='dwithin', distance=60) if bpolys[i].area >= 40) >= 3   # ne u samoty
         if ok and lamp_tree is not None:
             i = lamp_tree.nearest(Point(x, y)); ok = lamp_pts[i].distance(Point(x, y)) > 18
         if ok and not any(abs(x - s[0]) < 12 and abs(y - s[1]) < 12 for s in props['lamp'][-6:]):

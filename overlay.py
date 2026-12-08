@@ -76,11 +76,12 @@ def merge_parts(bs):
     """díly jedné budovy -> jeden záznam s obalem půdorysu (největší díl dá název a ostatní údaje)"""
     out, parts = [], {}
     for b in bs:
-        if b['name'] in ONE_BUILDING: parts.setdefault(b['oid'], []).append(b)
+        if b['name'] in ONE_BUILDING or (b.get('dz') and b.get('oid')): parts.setdefault(b['oid'], []).append(b)   # dz: díly domu rozděleného zónami dominanty
         else: out.append(b)
     for ps in parts.values():
         hull = MultiPoint([q for b in ps for q in b['ring']]).convex_hull
-        out.append({**max(ps, key=lambda b: shapely.geometry.Polygon(b['ring']).area), 'ring': [list(q) for q in hull.exterior.coords[:-1]],
+        hl = max(ps, key=lambda b: (bool(b.get('dz') and b['addr']), shapely.geometry.Polygon(b['ring']).area))   # u zón údaje z dílu s adresou (přední trakt)
+        out.append({**hl, 'ring': [list(q) for q in hull.exterior.coords[:-1]],
                     'addr': sorted({a for b in ps for a in b['addr']}), 'base': min(b['base'] for b in ps), 'top': max(b['top'] for b in ps)})
     return out
 
