@@ -80,7 +80,7 @@ Automaticky z dat vyjde celé město. Ručně je potřeba:
   Přesnější je `IZO_ZIVE_MASKA=<složka se seznam.json {"jmena": [dominanty]}>` (jen čtverec 0,0): `postav_ctverec.sh` pustí
   `nastroje/zive_maska.py` a novou barvu dostanou přesně pixely těch domů (`build/zive_maska`, `docs/ZMENY.md` 8. 12. 2026).
 - **Hřebeny a ruční úpravy budov:** směr hřebene z laseru je v `assets/dmp_hreben.json` (`python dmp_hreben.py` po změně dat).
-  V `upresneni.json` `b` dál `"c"` (ruční třída budovy), `"osa": "napric"` (otočit hřeben), `"r"` (tvar střechy).
+  V `upresneni.json` `b` dál `"c"` (ruční třída budovy), `"osa": "napric"` (otočit hřeben), `"osa": "data"` (hřeben podle laseru a půdorysu, bez pravidla hřebene podél), `"r"` (tvar střechy).
 
 Rychlá kontrola jednoho místa bez celého čtverce:
 `python prep.py data_c0_-1 0,-1` a `node render.mjs mpp=0.2 dir=build/c0_-1 out=build/test season=summer alpha=1 "tiles=7_3;7_4"`.

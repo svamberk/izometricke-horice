@@ -423,6 +423,32 @@ přestavěná ve všech čtyřech pohledech.
 - Do OpenStreetMap patří (pravidlem se neopravují): chybějící domy, které mají jen obrysy ML (Bašnice, Chlum, Lukavec),
   dvojité obrysy (Bašnice 67, Dobrá Voda 91) a zbořené budovy.
 
+## Hřeben podél úzkých křídel, z Kořenic (11. 12. 2026)
+
+- **Pravidlo z Kořenic (10. 12. 2026):** díl šikmé střechy s rozponem přes 16 m a 2,5× delší než hřeben dostane hřeben podél,
+  i když laser měří hřeben napříč (u členitého domu laser často měří hřeben sousedního křídla a úzké křídlo by mělo obří
+  volný štít). Jako ostatní pravidla hřebene neplatí pro dominanty a modely.
+- **Spolu s ním i pravidlo z ostatních map (9. 12. 2026):** díl s rozponem přes 25 m o polovinu delším než hřeben se otočí
+  podél, jen ne proti laseru (jeden díl). V Hořicích se týká jediné budovy, té se týká i nové pravidlo.
+- **Kontrola na ortofotu ČÚZK** u všech budov, kterým by pravidlo otočilo hřeben, ve čtyřech mapách (Blatno žádnou takovou
+  nemá): u každé dva nezávislé posudky (pohled na střechu a měření směru hřebene), při neshodě třetí.
+
+| Mapa | budov | lépe | hůř | smíšené | plochá střecha | nejasné |
+|---|---|---|---|---|---|---|
+| Hradec | 48 | 9 | 28 | 6 | 4 | 1 |
+| Bohuňov | 11 | 5 | 2 | 1 | 1 | 2 |
+| Hořice | 10 | 5 | 3 | 1 | 1 | 0 |
+| Lázně Bělohrad | 7 | 2 | 3 | 2 | 0 | 0 |
+
+  Na vsi pravidlo spíš pomáhá; ve městě je typická chyba uliční dům a dvorní křídlo v jednom půdorysu Overture: laser měří
+  hřeben správně a pravidlo by ho pokazilo.
+- **Výjimky:** budova s ruční osou v `assets/upresneni.json` (`b` → `"osa"`) pravidlo s 16 m přeskočí; nová hodnota
+  `"osa": "data"` = hřeben, jak ho dají laser a půdorys. Dostalo ji všech 5 budov, u kterých kontrola pravidlo
+  nepotvrdila (hůř, smíšené, plochá střecha, nejasné), takže se mění jen 5 ověřených budov. Budovy, které přibudou
+  v datech, pravidlo dostanou bez kontroly.
+- **Ověření scén:** čtverce s kandidáty postavené s předchozím a s novým `prep.py` se liší jen v těch 5 budovách
+  (čtverce -1,-1; 0,0; 1,-1), nic jiného se nezměnilo.
+
 ## Nástroje
 
 - `nastroje/dom_info.py` – podklady k dominantě (půdorys, laser, ortofoto, výřez renderu).

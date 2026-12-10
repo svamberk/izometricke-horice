@@ -1280,6 +1280,15 @@ for _, r in bld.iterrows():
                 parts = [[round(obb.centroid.x, 2), round(obb.centroid.y, 2), round(ang, 4), round(L, 2), round(Wd, 2)]] \
                     if area / max(obb.area, 1) > 0.9 else roof_parts(p, ang)
             if not parts: rs = 'flat'
+            if not lm and not dsp:   # díl s hřebenem napříč, rozponem přes 25 m a o polovinu delší (křídlo statku, dvorní křídlo): hřeben podél,
+                _las = HREBEN.get(r.id) if len(parts) == 1 else None   # jen ne proti laseru (jeden díl, směr souhlasí s měřením)
+                parts = [[q[0], q[1], round(q[2] + math.pi / 2, 4), q[4], q[3]] if (q[4] > max(1.5 * q[3], 25)
+                         and not (_las and uhel_rozdil(q[2], _las[0]) < 0.35)) or (q[4] > max(2.5 * q[3], 16) and not so.get('osa'))
+                         else q for q in parts]
+                # rozpon přes 16 m a 2,5× delší než hřeben vždy podél, i proti laseru: úzké křídlo by mělo obří volný štít
+                # (laser měří hřeben sousedního křídla; kontrola na Bohuňově 10. 12. 2026: z 12 chybných opraví 10, z 16 správných pokazí 2).
+                # Ve městě často neplatí (uliční dům a dvorní křídlo v jednom půdorysu; Hradec 11. 12. 2026: 9 opraví, 28 pokazí), proto
+                # ho přeskočí budova s ruční osou (upresneni.json b "osa"; "data" = hřeben jak ho dají laser a půdorys)
             if parts and not lm and so.get('osa') == 'napric':   # ruční otočení hřebene (upresneni.json b)
                 parts = [[q[0], q[1], round(q[2] + math.pi / 2, 4), q[4], q[3]] for q in parts]
             # valba s hřebenem přes kratší stranu (laser, zdi, ruční osa) by byla jehlan: valba z dat nebo ruční zůstane podél
