@@ -449,6 +449,20 @@ přestavěná ve všech čtyřech pohledech.
 - **Ověření scén:** čtverce s kandidáty postavené s předchozím a s novým `prep.py` se liší jen v těch 5 budovách
   (čtverce -1,-1; 0,0; 1,-1), nic jiného se nezměnilo.
 
+## Řez zeminou v otočených pohledech (11. 12. 2026)
+
+Řez zeminou po obvodu mapy (`render.html`) tmavil stěny podle osy světa: západní a východní stěnu o 18 %, severní a jižní ne.
+Ve výchozím pohledu od JZ to odpovídá slunci (jižní stěna vpravo je na slunci, západní vlevo ve stínu), v pohledu od SV také,
+ale v pohledech od SZ a od JV bylo světlo prohozené proti stěnám domů. Nově se tmaví stěna odvrácená od slunce
+(`dot(vN, uSun) < 0`), slunce se otáčí s kamerou. Zkouška na čtverci -1,0: výchozí pohled 180 ze 180 dlaždic beze změny,
+od SV 3 osamocené pixely (zadní řez prosvítající škvírou terénu), od SZ a JV prohozené stěny řezu.
+
+Přestavěné jsou jen denní varianty okrajových čtverců p1 (severní a západní okraj: -1,-1, -1,0, -1,1, 0,1, 1,1) a p3 (jižní
+a východní: -1,-1, 0,-1, 1,-1, 1,0, 1,1). Noční vrstvy kreslí řez černě, vánoční vrstva ho nekreslí. Zamčené palety těch
+čtverců neměly světlé nebo tmavé odstíny řezu (nejbližší barva by se lišila až o 25 v RGB), proto `build/qa_nastroje/rez_paleta.py`
+přidal do 40 klíčů `assets/palety.json` 6–16 barev řezu a `dzi.py` běžel s `IZO_ZIVE` (dosavadní dlaždice těch čtverců
+v `build/zive_rez`): mimo řez zůstaly dlaždice pixel po pixelu jako dřív. Postup `build/qa/opravy/prestavba_rez.sh`.
+
 ## Nástroje
 
 - `nastroje/dom_info.py` – podklady k dominantě (půdorys, laser, ortofoto, výřez renderu).
