@@ -463,6 +463,30 @@ a východní: -1,-1, 0,-1, 1,-1, 1,0, 1,1). Noční vrstvy kreslí řez černě,
 přidal do 40 klíčů `assets/palety.json` 6–16 barev řezu a `dzi.py` běžel s `IZO_ZIVE` (dosavadní dlaždice těch čtverců
 v `build/zive_rez`): mimo řez zůstaly dlaždice pixel po pixelu jako dřív. Postup `build/qa/opravy/prestavba_rez.sh`.
 
+## Tmavá čára řezu na švech čtverců (11. 12. 2026, verze dlaždic `202612112005`)
+
+Na každém švu dvou okrajových čtverců běžela řezem zeminou tenká tmavá svislá čára (ve složené mapě 2 px). Příčina: obrys
+v post shaderu `render.html` (barva × 0,5 u pixelu, za kterým je pozadí). Terén souseda v pásu u švu se kreslí jen do hloubky,
+řez ne, takže poslední sloupec řezu každého čtverce dostal obrys. Oprava v `render.html`: řez souseda v pásu u švu se kreslí také
+jen do hloubky, a to jen tam, kde soused je (rohy mapy obrys mají dál). Zkouška: mění se jen sloupec švu, průhlednost ne.
+
+Hotové dlaždice opravil bez nového renderu `build/qa_nastroje/sev_oprava.py` (hledání `sev_pruzkum.py`, použití
+`sev_pouzij.py`, rozdíl dvou zkoušek `sev_rozdil.py`):
+- najde viditelné konce řezu na švech (4 švy, tedy 8 sloupců na pohled); šev nalezený v kterémkoli období opraví ve všech,
+  rohy mapy a sloupce zakryté bližším čtvercem nechá;
+- plná úroveň: pixel švu dostane barvu, která pokračuje texturou tří vnitřních sloupců po jejich místním sklonu (vodorovné
+  vrstvy rovně, šikmé šrafy o řádek dál). Barva obrysu se k volbě nepoužívá, zamčená paleta ji slila do pár barev. Spodní obrys
+  vnitřního sloupce se bere jen na spodní řádek švu;
+- nižší úrovně: stopa změněných pixelů stejným pokračováním z vnitřních sloupců téže úrovně (její paleta), když je do 24 RGB
+  od BOX zmenšeniny opravené plné úrovně (geometrie `dzi.py`), jinak ta zmenšenina. Průhlednost beze změny.
+
+Kontrola: tři kola nezávislé revize s ověřováním. První verze nechávala na L14 tečkovaný sloupec, na šikmých šrafách zuby
+a v p2 c0_1 v létě 24 tmavých px, druhá (volba řádku podle obrysu) dělala na vodorovných vrstvách svislé čárky, třetí prošla.
+Správnost pokračování ověřena i proti čerstvému renderu s opraveným `render.html` v Kořenicích (stejný `render.html`). Zbývá pár
+jednotlivých pixelů na šikmých hranicích vrstev a na horní hraně terénu (neviditelné). 1057 dlaždic denních období ve všech
+4 pohledech; `assets/palety.json` beze změny. Záloha webu před opravou:
+`E:/Users/jaros/Claude-project/izomapa-Horice-zaloha/pred_sev_20261211`.
+
 ## Nástroje
 
 - `nastroje/dom_info.py` – podklady k dominantě (půdorys, laser, ortofoto, výřez renderu).
